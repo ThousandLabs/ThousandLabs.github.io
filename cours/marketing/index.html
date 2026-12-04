@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Introduction au Marketing Management — Thousand Labs</title>
+<link rel="icon" href="../../logo-icone.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&family=Inter:wght@400;600&display=swap">
+<style>
+html,body{margin:0;height:100%;background:#0F1828;overflow:hidden;font-family:'Inter',Arial,sans-serif;}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:0 0;box-shadow:0 20px 60px rgba(0,0,0,.4);}
+#stage > section{position:absolute;inset:0;width:1920px;height:1080px;box-sizing:border-box;overflow:hidden;display:none;}
+#stage > section.on{display:flex;}
+#stage *{box-sizing:border-box;}
+section { padding:128px; background:#FAF8F4; color:#1B2A41; font-family:'Inter', Arial, sans-serif; display:flex; flex-direction:column; }
+section.alt { background:#F1ECE4; }
+section.dark { background:#1B2A41; color:#FAF8F4; }
+section.center { justify-content:center; }
+
+.eyebrow { font-family:'Inter', Arial, sans-serif; font-size:24px; font-weight:600; letter-spacing:0.12em; text-transform:uppercase; color:#B9530F; margin:0 0 20px 0; }
+.dark .eyebrow { color:#F29A5C; }
+
+h1 { font-family:'Space Grotesk', Arial, sans-serif; font-size:112px; line-height:1.05; font-weight:700; margin:0; color:#1B2A41; }
+h2 { font-family:'Space Grotesk', Arial, sans-serif; font-size:64px; line-height:1.1; font-weight:700; margin:0 0 48px 0; color:#1B2A41; }
+h3 { font-family:'Space Grotesk', Arial, sans-serif; font-size:36px; line-height:1.2; font-weight:600; margin:0 0 14px 0; color:#1B2A41; }
+.dark h1, .dark h2, .dark h3 { color:#FAF8F4; }
+
+p { font-size:30px; line-height:1.45; color:#4A5568; margin:0 0 20px 0; }
+li { font-size:30px; line-height:1.45; color:#4A5568; margin-bottom:10px; }
+.dark p, .dark li { color:#C9D3E0; }
+.lead { font-size:40px; line-height:1.4; color:#1B2A41; }
+.dark .lead { color:#FAF8F4; }
+.small { font-size:26px; }
+
+.bar { width:120px; height:8px; background:#E36B1E; margin:40px 0; }
+
+.row { display:flex; gap:40px; }
+.cards { display:flex; gap:32px; }
+.grid2 { display:grid; grid-template-columns:1fr 1fr; gap:32px; }
+.grid3 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:32px; }
+.card { flex:1; background:#FFFDF9; border-top:6px solid #E36B1E; border-radius:8px; padding:36px 40px; }
+.alt .card { background:#FAF8F4; }
+.dark .card { background:#24375A; border-top-color:#F29A5C; }
+.card .txt { font-size:26px; line-height:1.45; color:#4A5568; margin:0; }
+.dark .card .txt { color:#C9D3E0; }
+.card .ex { font-size:24px; line-height:1.4; color:#B9530F; font-weight:600; margin:16px 0 0 0; }
+.dark .card .ex { color:#F29A5C; }
+.card .tag { font-family:'Space Grotesk', Arial, sans-serif; font-size:56px; font-weight:700; color:#E36B1E; margin:0 0 8px 0; line-height:1; }
+
+.note { font-size:26px; line-height:1.45; color:#1B2A41; background:#F7E3D3; border-left:6px solid #E36B1E; padding:20px 28px; margin:32px 0 0 0; }
+
+.formula { font-family:'Space Grotesk', Arial, sans-serif; font-size:34px; line-height:1.3; background:#1B2A41; color:#FAF8F4; padding:24px 36px; border-radius:8px; margin:0; }
+.formula b { color:#F29A5C; }
+
+table { border-collapse:collapse; width:100%; }
+th { font-family:'Space Grotesk', Arial, sans-serif; font-size:26px; text-align:left; background:#1B2A41; color:#FAF8F4; padding:16px 22px; }
+td { font-size:24px; line-height:1.4; padding:14px 22px; border-bottom:2px solid #E2DCD2; color:#1B2A41; vertical-align:top; }
+td.k { font-weight:600; color:#B9530F; }
+
+.big { font-family:'Space Grotesk', Arial, sans-serif; font-size:160px; font-weight:700; color:#E36B1E; line-height:1; margin:0 0 24px 0; }
+
+@keyframes rise { from { opacity:0; transform:translateY(24px); } }
+.cards > div, .grid2 > div, .grid3 > div, .steps > div { animation:rise 0.5s ease-out both; }
+.cards > div:nth-child(2), .grid2 > div:nth-child(2), .grid3 > div:nth-child(2), .steps > div:nth-child(2) { animation-delay:0.1s; }
+.cards > div:nth-child(3), .grid2 > div:nth-child(3), .grid3 > div:nth-child(3), .steps > div:nth-child(3) { animation-delay:0.2s; }
+.cards > div:nth-child(4), .grid2 > div:nth-child(4), .grid3 > div:nth-child(4), .steps > div:nth-child(4) { animation-delay:0.3s; }
+.cards > div:nth-child(5), .grid3 > div:nth-child(5) { animation-delay:0.4s; }
+.cards > div:nth-child(6), .grid3 > div:nth-child(6) { animation-delay:0.5s; }
+
+.steps { display:flex; gap:24px; align-items:stretch; }
+.step { flex:1; background:#FFFDF9; border-radius:8px; padding:32px 32px; border:2px solid #E2DCD2; }
+.step .num { font-family:'Space Grotesk', Arial, sans-serif; font-size:48px; font-weight:700; color:#E36B1E; margin:0 0 12px 0; line-height:1; }
+.step .txt { font-size:26px; line-height:1.4; color:#1B2A41; margin:0; }
+.arrow { font-size:48px; color:#E36B1E; align-self:center; margin:0; }
+
+.pyr { display:flex; flex-direction:column; align-items:center; gap:10px; width:820px; }
+.lvl { height:84px; display:flex; align-items:center; justify-content:center; border-radius:6px; }
+.lvl .lt { font-family:'Space Grotesk', Arial, sans-serif; font-size:28px; font-weight:600; color:#1B2A41; margin:0; }
+.lvl .lt.light { color:#FAF8F4; }
+
+.ui{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:10px;background:rgba(27,42,65,.92);padding:8px 12px;border-radius:999px;z-index:10;}
+.ui button{background:none;border:0;color:#FAF8F4;width:40px;height:40px;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;}
+.ui button:hover{background:rgba(255,255,255,.12);}
+.ui span{color:#FAF8F4;font-size:15px;min-width:64px;text-align:center;font-variant-numeric:tabular-nums;}
+.credit{position:fixed;top:10px;right:14px;font-size:12px;color:#8FA0B8;text-decoration:none;z-index:10;}
+.credit:hover{color:#F29A5C;}
+</style>
+</head>
+<body>
+<a class="credit" href="https://thousandlabs.github.io/">Thousand Labs</a>
+<div id="stage">
+<section id="cover" class="dark center" data-transition="fade">
+<p class="eyebrow">Cours de 1re année</p>
+<h1>Introduction au<br>Marketing Management</h1>
+<div class="bar"></div>
+<p class="lead">Animé par Mme Rychie</p>
+</section>
+<section id="sommaire">
+<p class="eyebrow">Sommaire</p>
+<h2>Plan du cours</h2>
+<div class="grid2">
+<div class="card"><h3>Première partie : Introduction au marketing</h3><p class="txt">Chapitre 1 : Concepts fondamentaux</p><p class="txt">Chapitre 2 : Historique du marketing</p></div>
+<div class="card"><h3>Deuxième partie : Le marché</h3><p class="txt">Chapitre 3 : Analyse du marché</p><p class="txt">Chapitre 4 : Comportement du consommateur</p><p class="txt">Chapitre 5 : Public cible</p></div>
+</div>
+</section>
+<section id="p1" class="dark center" data-transition="fade">
+<p class="eyebrow">Première partie</p>
+<h1>Introduction au marketing</h1>
+<div class="bar"></div>
+<p class="lead">Chapitre 1 : Les concepts fondamentaux</p>
+</section>
+<section id="besoin">
+<p class="eyebrow">Chapitre 1 · Concepts fondamentaux</p>
+<h2>Le besoin</h2>
+<div class="row" style="align-items:flex-start;">
+<div style="width:800px;">
+<p class="lead">État de manque ressenti par une personne, qui appelle une réponse et la pousse à agir pour le satisfaire.</p>
+<p>Le marketing ne crée pas de besoins : ils existent déjà.</p>
+<p>La typologie la plus connue est celle d’Abraham Maslow (psychologue américain, 1908-1970), représentée par la pyramide de Maslow.</p>
+</div>
+<div class="pyr">
+<div class="lvl" style="width:380px;background:#E36B1E;"><p class="lt">Accomplissement</p></div>
+<div class="lvl" style="width:490px;background:#EFA06A;"><p class="lt">Estime</p></div>
+<div class="lvl" style="width:600px;background:#F5C49F;"><p class="lt">Appartenance</p></div>
+<div class="lvl" style="width:710px;background:#DDE3EA;"><p class="lt">Sécurité</p></div>
+<div class="lvl" style="width:820px;background:#1B2A41;"><p class="lt light">Besoins physiologiques</p></div>
+</div>
+</div>
+</section>
+<section id="desir">
+<p class="eyebrow">Chapitre 1 · Concepts fondamentaux</p>
+<h2>Le désir et le produit</h2>
+<div class="cards">
+<div class="card"><h3>Le désir</h3><p class="txt">Moyen privilégié de satisfaire un besoin. Le besoin devient désir quand un objet ou une situation précise lui correspond.</p><p class="txt">La préférence est un désir encore plus spécifique.</p><p class="ex">Ex. : j’ai besoin de me déplacer, je désire une voiture.</p></div>
+<div class="card"><h3>Le produit</h3><p class="txt">Toute entité perçue comme capable de satisfaire un besoin ou un désir. C’est une proposition de valeur : un bien ou un service.</p></div>
+</div>
+<p class="note">À retenir : l’élément clé d’un produit est le service qu’il rend, et c’est ce service que le responsable marketing doit vendre.</p>
+</section>
+<section id="bien-service">
+<p class="eyebrow">Chapitre 1 · Concepts fondamentaux</p>
+<h2>Le bien et le service</h2>
+<div class="cards">
+<div class="card"><h3>Le bien</h3><p class="txt">Entité matérielle, tangible et palpable qui permet de répondre à un besoin.</p><p class="ex">Ex. : un sac, un bonbon, un parfum, une voiture.</p></div>
+<div class="card"><h3>Le service</h3><p class="txt">Activité ou prestation soumise à un échange, essentiellement intangible, sans transfert de propriété. Il peut être associé ou non à un produit physique.</p></div>
+</div>
+<h3 style="margin-top:48px;">Les 4 caractéristiques des services</h3>
+<div class="steps">
+<div class="step"><p class="txt">Intangibilité</p></div>
+<div class="step"><p class="txt">Indivisibilité</p></div>
+<div class="step"><p class="txt">Variabilité</p></div>
+<div class="step"><p class="txt">Périssabilité</p></div>
+</div>
+</section>
+<section id="demande">
+<p class="eyebrow">Chapitre 1 · Concepts fondamentaux</p>
+<h2>Consommateur, acheteur et demande</h2>
+<div class="cards">
+<div class="card"><h3>Le consommateur</h3><p class="txt">Personne qui consomme effectivement un produit ou utilise un service, qu’elle l’ait acheté ou non.</p></div>
+<div class="card"><h3>L’acheteur</h3><p class="txt">Personne qui effectue l’acte d’achat, généralement avec ses propres moyens.</p></div>
+<div class="card"><h3>La demande</h3><p class="txt">Volonté de certains consommateurs d’acheter un produit ou un service, soutenue par un pouvoir d’achat.</p></div>
+</div>
+</section>
+<section id="demande-types" class="alt">
+<p class="eyebrow">Chapitre 1 · Concepts fondamentaux</p>
+<h2>Les 4 situations de la demande</h2>
+<div class="grid2">
+<div class="card"><h3>Latente</h3><p class="txt">Le désir est manifeste alors que le produit n’existe pas encore.</p><p class="ex">Ex. : le vaccin contre le sida</p></div>
+<div class="card"><h3>Irrégulière ou saisonnière</h3><p class="txt">Produits dont la demande varie selon les périodes.</p><p class="ex">Ex. : le parapluie</p></div>
+<div class="card"><h3>Soutenue</h3><p class="txt">Demande constante du public pour un produit.</p><p class="ex">Ex. : le riz au Sénégal</p></div>
+<div class="card"><h3>Indésirable</h3><p class="txt">Produits susceptibles de nuire à la santé.</p><p class="ex">Ex. : la drogue</p></div>
+</div>
+</section>
+<section id="offre-echange">
+<p class="eyebrow">Chapitre 1 · Concepts fondamentaux</p>
+<h2>L’offre et l’échange</h2>
+<div class="row">
+<div style="width:640px;">
+<h3>L’offre</h3>
+<p class="small">Les organisations répondent aux besoins en élaborant des propositions de valeur : un ensemble de bénéfices offerts aux clients.</p>
+<p class="small">Elle prend la forme de biens, de services, d’informations ou d’expériences.</p>
+</div>
+<div style="flex:1;">
+<h3>L’échange : obtenir un objet désiré en remettant quelque chose en retour</h3>
+<p class="small" style="color:#1B2A41;font-weight:600;">5 conditions :</p>
+<ol>
+<li style="font-size:26px;">Au moins deux parties</li>
+<li style="font-size:26px;">Chaque partie possède quelque chose qui a de la valeur pour l’autre</li>
+<li style="font-size:26px;">Chaque partie peut communiquer et livrer ce qui est échangé</li>
+<li style="font-size:26px;">Chaque partie est libre d’accepter ou de rejeter l’offre</li>
+<li style="font-size:26px;">Chaque partie juge l’échange adapté à son problème</li>
+</ol>
+</div>
+</div>
+</section>
+<section id="marche">
+<p class="eyebrow">Chapitre 1 · Concepts fondamentaux</p>
+<h2>Le marché</h2>
+<p class="lead" style="margin-bottom:40px;">Le lieu d’échange par excellence, où s’exerce l’activité économique. Il existe quand 3 conditions sont réunies :</p>
+<div class="cards">
+<div class="card"><p class="tag">1</p><p class="txt">Un besoin clairement défini, exprimé et identifié</p></div>
+<div class="card"><p class="tag">2</p><p class="txt">Une demande solvable : vouloir et pouvoir d’achat</p></div>
+<div class="card"><p class="tag">3</p><p class="txt">Un groupe d’offreurs</p></div>
+</div>
+<p class="note">Si la 3e condition manque, on parle d’un marché en devenir.</p>
+</section>
+<section id="environnement" class="dark center">
+<p class="eyebrow">Chapitre 1 · Concepts fondamentaux</p>
+<h2>L’environnement</h2>
+<p class="lead" style="width:1400px;">Pour le marketing, c’est l’ensemble des facteurs qui constituent des menaces ou des opportunités pour l’entreprise et son marché : les variables incontournables du marketing.</p>
+<p style="width:1400px;">Au sens large, il désigne les conditions naturelles ou culturelles qui agissent sur les organismes vivants et les activités humaines. Il se divise en micro-environnement et macro-environnement.</p>
+</section>
+<section id="image-marque">
+<p class="eyebrow">Chapitre 1 · Concepts fondamentaux</p>
+<h2>L’image et la marque</h2>
+<div class="cards">
+<div class="card"><h3>L’image</h3><p class="txt">Ensemble des perceptions qu’un acheteur a des différentes marques sur chacun de leurs attributs. Pour une marque donnée, ces perceptions forment son image.</p></div>
+<div class="card"><h3>La marque</h3><p class="txt">Nom, terme, signe, symbole, dessin ou combinaison de ces éléments qui identifie les biens et services d’un vendeur et les différencie des concurrents. C’est aussi une promesse faite à l’acheteur.</p></div>
+</div>
+<h3 style="margin-top:44px;">Les 3 fonctions de la marque</h3>
+<div class="steps">
+<div class="step"><p class="txt">Identification unique</p></div>
+<div class="step"><p class="txt">Différenciation par rapport aux autres</p></div>
+<div class="step"><p class="txt">Association à certaines valeurs</p></div>
+</div>
+</section>
+<section id="satisfaction" class="alt">
+<p class="eyebrow">Chapitre 1 · Concepts fondamentaux</p>
+<h2>La satisfaction</h2>
+<p style="width:1500px;">Jugement d’un client sur une expérience de consommation, né de la comparaison entre ses attentes et les performances du produit. Émotion ou appréciation rationnelle, elle dépend toujours d’un écart.</p>
+<div class="cards" style="margin-top:24px;">
+<div class="card"><p class="tag">Perf &gt; Att</p><h3>Enthousiaste</h3><p class="txt">Très satisfait</p></div>
+<div class="card"><p class="tag">Perf = Att</p><h3>Satisfait</h3><p class="txt">Seuil de satisfaction</p></div>
+<div class="card"><p class="tag">Perf &lt; Att</p><h3>Mécontent</h3><p class="txt">Insatisfait</p></div>
+</div>
+</section>
+<section id="qualite">
+<p class="eyebrow">Chapitre 1 · Concepts fondamentaux</p>
+<h2>La qualité et la fidélisation</h2>
+<div class="cards">
+<div class="card"><h3>La qualité</h3><p class="txt">Effort mené dans toute l’entreprise pour améliorer sans cesse produits, services et procédures. Elle englobe les caractéristiques d’un produit qui affectent sa capacité à satisfaire des besoins exprimés ou implicites.</p></div>
+<div class="card"><h3>La fidélisation</h3><p class="txt">L’acte majeur pour atteindre l’objectif de l’entreprise : être rentable pour être pérenne.</p></div>
+</div>
+<h3 style="margin-top:44px;">Le cercle vertueux</h3>
+<div class="steps">
+<div class="step"><p class="txt">Qualité</p></div>
+<p class="arrow">→</p>
+<div class="step"><p class="txt">Satisfaction</p></div>
+<p class="arrow">→</p>
+<div class="step"><p class="txt">Fidélisation</p></div>
+<p class="arrow">→</p>
+<div class="step"><p class="txt">Profit</p></div>
+</div>
+</section>
+<section id="crm" class="dark center">
+<p class="eyebrow">Chapitre 1 · Concepts fondamentaux</p>
+<h2>CRM ou GRC</h2>
+<p class="small" style="color:#F29A5C;font-weight:600;">Customer Relationship Management · Gestion de la relation client</p>
+<p class="lead" style="width:1450px;">Collecter, stocker et analyser l’ensemble des données clients pour mieux les connaître, les sélectionner et leur proposer des produits ou services adaptés à leur profil unique.</p>
+</section>
+<section id="benchmarking">
+<p class="eyebrow">Chapitre 1 · Concepts fondamentaux</p>
+<h2>Le benchmarking</h2>
+<p class="lead" style="width:1500px;">Se comparer continuellement à « l’autre » : pas seulement le concurrent, mais l’entreprise réputée la meilleure dans un processus ou une fonction donnée.</p>
+<p class="note" style="width:1500px;">Le but n’est pas la simple comparaison : il s’agit de s’améliorer en étudiant les meilleurs sur leurs « best practices », qu’ils soient du même secteur ou d’un autre.</p>
+</section>
+<section id="benchmark-schema" class="alt">
+<p class="eyebrow">Chapitre 1 · Concepts fondamentaux</p>
+<h2>Le benchmarking en un schéma</h2>
+<div style="position:relative;width:1664px;height:600px;">
+<div class="card" style="position:absolute;left:0;top:0;width:600px;"><h3>S’applique à</h3><p class="txt">un prix, un procédé, un processus</p></div>
+<div class="card" style="position:absolute;left:1064px;top:0;width:600px;"><h3>S’appuie sur</h3><p class="txt">une analyse détaillée de l’existant</p></div>
+<div class="card" style="position:absolute;left:0;top:380px;width:600px;"><h3>Se fait dans</h3><p class="txt">un contexte précis d’amélioration de la performance</p></div>
+<div class="card" style="position:absolute;left:1064px;top:380px;width:600px;"><h3>Implique</h3><p class="txt">une recherche systématique des meilleures pratiques</p></div>
+<div style="position:absolute;left:632px;top:240px;width:400px;height:120px;background:#1B2A41;border-radius:60px;display:flex;align-items:center;justify-content:center;"><p style="font-family:'Space Grotesk', Arial, sans-serif;font-size:34px;font-weight:700;color:#FAF8F4;margin:0;letter-spacing:0.06em;">BENCHMARKING</p></div>
+</div>
+</section>
+<section id="historique">
+<p class="eyebrow">Chapitre 2 · Historique du marketing</p>
+<h2>De la vente au marché</h2>
+<div class="cards">
+<div class="card"><h3>Définition première</h3><p class="txt">L’ensemble des moyens dont dispose une entreprise pour vendre ses produits à ses clients de manière rentable. Un domaine encore restreint.</p></div>
+<div class="card"><h3>Conception traditionnelle</h3><p class="ex" style="margin:0 0 12px 0;">Fin du XIXe siècle</p><p class="txt">Marketing = vente. Priorité à la production : techniques, capital, organisation du travail. Marché de vendeurs.</p></div>
+<div class="card"><h3>Conception moderne</h3><p class="ex" style="margin:0 0 12px 0;">XXe siècle, après la Seconde Guerre mondiale</p><p class="txt">Société d’abondance. La vente devient la préoccupation essentielle ; le client, une ressource rare. Marché d’acheteurs.</p></div>
+</div>
+</section>
+<section id="extension" class="alt">
+<p class="eyebrow">Chapitre 2 · Historique du marketing</p>
+<h2>L’extension du marketing</h2>
+<p style="width:1600px;">Avant de fabriquer, il faut s’assurer qu’une clientèle existe : on part de l’analyse du marché pour décider quoi produire et à quel prix vendre.</p>
+<div class="grid2" style="margin-top:12px;">
+<div class="card"><h3>Marketing stratégique</h3><p class="txt">Étude de marché, choix de la cible, fixation du prix, choix des canaux de distribution, stratégie de communication</p></div>
+<div class="card"><h3>Marketing opérationnel</h3><p class="txt">Campagnes de pub et de promo, actions des vendeurs, marketing direct, distribution, merchandising, SAV</p></div>
+<div class="card"><h3>Secteurs d’activité</h3><p class="txt">Biens de grande consommation, biens durables, services, biens industriels</p></div>
+<div class="card"><h3>Structures concernées</h3><p class="txt">Entreprises commerciales, organisations sociales, caritatives, religieuses, partis politiques et individus</p></div>
+</div>
+</section>
+<section id="def-recente" class="dark center">
+<p class="eyebrow">Chapitre 2 · Définition récente</p>
+<p class="lead" style="width:1500px;font-size:44px;">Le marketing est l’ensemble des actions qui, dans une économie de marché, visent à prévoir, constater et stimuler les besoins des consommateurs, puis à adapter l’appareil productif et commercial de l’entreprise aux besoins détectés.</p>
+<div class="bar"></div>
+<p class="lead">Market + « -ing » = le marché en mouvement</p>
+</section>
+<section id="p2" class="dark center" data-transition="fade">
+<p class="eyebrow">Deuxième partie</p>
+<h1>Le marché</h1>
+<div class="bar"></div>
+<p class="lead">L’analyse du marché : ses caractéristiques, sa demande et son offre</p>
+</section>
+<section id="caracteristiques">
+<p class="eyebrow">Analyse du marché · Section 1</p>
+<h2>Les 5 caractéristiques d’un marché</h2>
+<div class="grid3">
+<div class="card"><h3>Sa taille</h3><p class="txt">Régional, national ou international</p></div>
+<div class="card"><h3>Son ancienneté</h3><p class="txt">Émergent (nouveau) ou en maturité (ancien)</p></div>
+<div class="card"><h3>Son potentiel</h3><p class="txt">Saturé : l’offre potentielle dépasse la demande potentielle. Ouvert : la demande potentielle dépasse l’offre.</p></div>
+<div class="card"><h3>Son dynamisme</h3><p class="txt">Demande croissante, stagnante ou en déclin</p></div>
+<div class="card"><h3>Ses ramifications</h3><p class="txt">Sur le plan horizontal et sur le plan vertical</p></div>
+</div>
+</section>
+<section id="ramifications" class="alt">
+<p class="eyebrow">Analyse du marché · Section 1</p>
+<h2>Les ramifications du marché</h2>
+<p class="lead" style="margin-bottom:40px;">Un produit n’évolue jamais seul : son marché est relié à d’autres.</p>
+<div class="cards">
+<div class="card"><h3>Plan horizontal</h3><p class="txt">Les produits de substitution et les produits complémentaires</p></div>
+<div class="card"><h3>Plan vertical</h3><p class="txt">Les filières</p></div>
+</div>
+</section>
+<section id="acteurs-demande">
+<p class="eyebrow">Section 2 · La demande (marché = demande = clients)</p>
+<h2>Les acteurs de la demande</h2>
+<div class="grid2">
+<div class="card"><h3>Les acheteurs</h3><p class="txt">Ceux qui effectuent l’acte d’achat (voir chapitre 1)</p></div>
+<div class="card"><h3>Les consommateurs</h3><p class="txt">Ceux qui consomment ou utilisent le produit (voir chapitre 1)</p></div>
+<div class="card"><h3>Les conseillers</h3><p class="txt">Ils influencent l’achat sans que leur avis soit impératif.</p><p class="ex">Ex. : les revues spécialisées</p></div>
+<div class="card"><h3>Les prescripteurs</h3><p class="txt">Ils recommandent ou imposent le choix du produit.</p><p class="ex">Ex. : le médecin, l’architecte</p></div>
+</div>
+</section>
+<section id="dimension-demande" class="alt">
+<p class="eyebrow">Section 2 · La demande</p>
+<h2>La dimension de la demande</h2>
+<div class="grid2">
+<div class="card"><p class="tag">MAE</p><h3>Marché actuel de l’entreprise</h3><p class="txt">Ceux qui consomment nos produits ou services (stratégie défensive).</p></div>
+<div class="card"><p class="tag">MAC</p><h3>Marché actuel de la concurrence</h3><p class="txt">Ceux qui consomment les produits des concurrents.</p></div>
+<div class="card"><p class="tag">NCR</p><h3>Non-consommateurs relatifs</h3><p class="txt">Ne consomment ni nos produits ni ceux des concurrents, mais pourraient le faire un jour.</p></div>
+<div class="card"><p class="tag">NCA</p><h3>Non-consommateurs absolus</h3><p class="txt">Ne consomment pas et, sauf miracle, ne consommeront jamais.</p></div>
+</div>
+</section>
+<section id="parts-marche">
+<p class="eyebrow">Section 2 · Évaluer la taille du marché</p>
+<h2>La part de marché de l’entreprise</h2>
+<table>
+<tr><th></th><th>En volume</th><th>En valeur</th></tr>
+<tr><td class="k">Part de marché absolue</td><td>Volume des ventes de l’entreprise ÷ volume des ventes global du marché</td><td>CA de l’entreprise ÷ CA global du marché</td></tr>
+<tr><td class="k">Part de marché relative</td><td>Volume des ventes de l’entreprise ÷ volume des ventes de son principal concurrent</td><td>CA de l’entreprise ÷ CA de son principal concurrent</td></tr>
+</table>
+<p class="note">CA = chiffre d’affaires. La part relative compare l’entreprise à son principal concurrent, et non à tout le marché.</p>
+</section>
+<section id="mpe" class="alt">
+<p class="eyebrow">Section 2 · Évaluer la taille du marché</p>
+<h2>Marché potentiel, actuel et global</h2>
+<div style="display:flex;flex-direction:column;gap:28px;">
+<div class="row" style="align-items:center;"><p class="formula" style="width:900px;"><b>MAP</b> = MAE + MAC</p><p style="margin:0;"><b style="color:#1B2A41;">Marché actuel de la profession</b><br>Stratégie concurrentielle</p></div>
+<div class="row" style="align-items:center;"><p class="formula" style="width:900px;"><b>MPE</b> = MAE + MAC + NCR</p><p style="margin:0;"><b style="color:#1B2A41;">Marché potentiel de l’entreprise</b><br>Stratégie offensive</p></div>
+<div class="row" style="align-items:center;"><p class="formula" style="width:900px;"><b>MGE</b> = MAE + MAC + NCR + NCA</p><p style="margin:0;"><b style="color:#1B2A41;">Marché global de l’entreprise</b><br>= MAP + NCR + NCA = MPE + NCA</p></div>
+</div>
+</section>
+<section id="acteurs-offre">
+<p class="eyebrow">Section 2 · L’offre (marché = offre = produits)</p>
+<h2>Les acteurs de l’offre</h2>
+<div class="cards">
+<div class="card"><p class="tag">a</p><h3>Les fournisseurs</h3></div>
+<div class="card"><p class="tag">b</p><h3>Les producteurs</h3></div>
+<div class="card"><p class="tag">c</p><h3>Les intermédiaires</h3></div>
+<div class="card"><p class="tag">d</p><h3>Les concurrents</h3></div>
+</div>
+</section>
+<section id="concurrence" class="alt">
+<p class="eyebrow">Typologies du marché de l’offre</p>
+<h2>Selon le degré de concurrence</h2>
+<table>
+<tr><th>Structure</th><th>Type de marché</th><th>Définition</th><th>Exemple</th></tr>
+<tr><td class="k">Non concentré</td><td>Concurrence</td><td>De nombreuses entreprises proposent le même bien ou service</td><td>Prêt-à-porter, télécentres</td></tr>
+<tr><td class="k">Concentré</td><td>Oligopole simple</td><td>Peu d’offreurs face à un grand nombre de demandeurs</td><td>Automobile</td></tr>
+<tr><td class="k">Concentré</td><td>Oligopole bilatéral</td><td>Peu d’offreurs face à peu de demandeurs</td><td>Construction de navettes spatiales</td></tr>
+<tr><td class="k">Très concentré</td><td>Monopole</td><td>Une seule entreprise propose le bien ou service</td><td>Distribution de l’électricité au Sénégal</td></tr>
+</table>
+</section>
+<section id="nature">
+<p class="eyebrow">Typologies du marché de l’offre</p>
+<h2>Selon la nature du produit échangé</h2>
+<div class="grid3">
+<div class="card"><h3>Produits banals</h3><p class="txt">Sans spécificité particulière, achetés très fréquemment</p></div>
+<div class="card"><h3>Produits anomaux</h3><p class="txt">Achat et consommation peu fréquents</p><p class="ex">Ex. : les biens de luxe</p></div>
+<div class="card"><h3>Produits agricoles</h3><p class="txt">Issus du sol, de l’agriculture</p></div>
+<div class="card"><h3>Biens de production</h3><p class="txt">Servent à produire d’autres biens et ne sont pas détruits au premier usage</p><p class="ex">Ex. : machines, ordinateurs, camions de livraison</p></div>
+<div class="card"><h3>Marché des services</h3><p class="txt">Marché de prestations</p></div>
+</div>
+</section>
+<section id="temps" class="alt">
+<p class="eyebrow">Typologies du marché de l’offre</p>
+<h2>Selon le temps</h2>
+<div class="steps">
+<div class="step"><p class="num">1</p><h3>Marché vierge</h3><p class="txt">Le client doit s’adapter à un produit qui ne fait pas encore partie de ses habitudes.</p></div>
+<div class="step"><p class="num">2</p><h3>Marché neuf</h3><p class="txt">Produit reconnu et accepté, leaders d’opinion touchés, clientèle élargie.</p></div>
+<div class="step"><p class="num">3</p><h3>Marché mûr</h3><p class="txt">Habitudes installées, début de saturation : le client ne découvre plus, il rachète.</p></div>
+<div class="step"><p class="num">4</p><h3>Marché ancien</h3><p class="txt">Clientèle saturée : « tout le monde en a ».</p></div>
+</div>
+</section>
+<section id="dimension-offre">
+<p class="eyebrow">Section 2 · La dimension de l’offre</p>
+<h2>Les 4 marchés autour d’un produit</h2>
+<table>
+<tr><th>Marché</th><th>Définition</th><th>Ex. 1 : peinture</th><th>Ex. 2 : stylo à bille</th></tr>
+<tr><td class="k">Principal</td><td>Produits semblables et directement concurrents</td><td>Autres peintures</td><td>Autres stylos à bille</td></tr>
+<tr><td class="k">Environnant</td><td>Produits différents mais qui satisfont les mêmes besoins (substituables)</td><td>Papier peint</td><td>Encre, feutre, crayon</td></tr>
+<tr><td class="k">Support</td><td>Produits nécessaires à la consommation du nôtre (complémentaires)</td><td>Revêtements muraux</td><td>Papier</td></tr>
+<tr><td class="k">Générique</td><td>Tous les produits, quelle que soit leur nature, qui répondent au même besoin</td><td>Décoration</td><td>Marché de l’écriture</td></tr>
+</table>
+<p class="note">Avant l’analyse : connaître les spécifications techniques du produit et les besoins qu’il satisfait. Chaque besoin est une hypothèse à analyser séparément.</p>
+</section>
+<section id="ch3" class="dark center" data-transition="fade">
+<p class="eyebrow">Le marché · Public cible</p>
+<h1>Le public cible</h1>
+<div class="bar"></div>
+<p class="lead">Segmentation · Ciblage · Positionnement</p>
+</section>
+<section id="segmentation">
+<p class="eyebrow">I · La segmentation</p>
+<h2>Découper le marché en segments homogènes</h2>
+<p class="lead" style="width:1500px;">Une fois le marché cible déterminé, on découpe ce marché global et hétérogène de consommateurs, actuels ou potentiels, en sous-groupes homogènes : les segments.</p>
+<div class="cards" style="margin-top:24px;">
+<div class="card"><h3>Objectif 1</h3><p class="txt">Les consommateurs d’un même segment ont des attitudes, attentes, motivations ou comportements similaires.</p></div>
+<div class="card"><h3>Objectif 2</h3><p class="txt">L’entreprise peut leur appliquer des stratégies marketing adaptées.</p></div>
+</div>
+</section>
+<section id="facteurs" class="alt">
+<p class="eyebrow">I · La segmentation</p>
+<h2>Ce qui influence la segmentation</h2>
+<p style="width:1500px;">Son grand avantage : toucher plus efficacement les consommateurs avec une offre qui correspond mieux à leurs attentes. Sa finesse dépend de la situation de l’entreprise et de ses objectifs.</p>
+<div class="cards" style="margin-top:16px;">
+<div class="card"><h3>L’état du marché</h3><p class="txt">Nouveau marché, issu d’une découverte ou d’une innovation (quasi-monopole), ou marché en maturité : croissance faible, nouveaux acheteurs rares, concurrence intense, prolifération des produits.</p></div>
+<div class="card"><h3>L’hétérogénéité de la demande</h3><p class="txt">Plus les attentes des clients diffèrent, plus la segmentation doit être fine.</p><p class="ex">Ex. : barres chocolatées Mars, Coca-Cola</p></div>
+</div>
+</section>
+<section id="criteres">
+<p class="eyebrow">I · La segmentation</p>
+<h2>Les principaux critères de segmentation</h2>
+<div class="cards">
+<div class="card"><h3>Descriptifs</h3><p class="txt"><b>Géographiques :</b> zone et type d’habitat, taille d’agglomération, climat</p><p class="txt" style="margin-top:12px;"><b>Sociodémographiques :</b> âge, sexe, taille du foyer, revenu, éducation, CSP, génération, origine, propriétaire ou locataire, situation familiale, langue</p><p class="txt" style="margin-top:12px;"><b>Physiques :</b> taille, poids, particularités</p></div>
+<div class="card"><h3>Psychographiques</h3><p class="txt">Style de vie et valeurs, attitudes et activités, opinions</p><p class="txt" style="margin-top:12px;">Personnalité : ambition, autorité…</p><p class="txt" style="margin-top:12px;">Motivations</p></div>
+<div class="card"><h3>Comportementaux</h3><p class="txt">Moment de consommation, situation d’achat (pour soi, cadeau…), position dans le processus d’achat, niveau d’utilisation, avantages recherchés, niveau de fidélité, prix</p></div>
+</div>
+</section>
+<section id="seg-efficace" class="alt">
+<p class="eyebrow">I · La segmentation</p>
+<h2>Une segmentation efficace</h2>
+<p style="width:1500px;">Elle décrit le marché et la diversité de la demande pour guider le ciblage, le positionnement et des politiques marketing distinctes. Les segments doivent être :</p>
+<div class="grid3" style="margin-top:16px;">
+<div class="card"><h3>Mesurables</h3></div>
+<div class="card"><h3>Identifiables</h3></div>
+<div class="card"><h3>Pertinents</h3></div>
+<div class="card"><h3>Significatifs</h3><p class="txt">assez larges</p></div>
+<div class="card"><h3>Exploitables</h3></div>
+<div class="card"><h3>Accessibles</h3></div>
+</div>
+</section>
+<section id="ciblage">
+<p class="eyebrow">II · Le ciblage</p>
+<h2>Choisir les cibles prioritaires</h2>
+<p style="width:1500px;">Autant de segments, autant de cibles potentielles. Choisir une ou plusieurs cibles prioritaires est une décision stratégique fondamentale : elle peut à elle seule faire le succès ou l’échec de l’entreprise.</p>
+<h3 style="margin-top:16px;">L’attrait d’un segment dépend de :</h3>
+<div class="cards">
+<div class="card"><h3>La capacité à répondre aux besoins</h3><p class="txt">Selon la technologie de l’entreprise et sa connaissance du marché</p></div>
+<div class="card"><h3>La cohérence avec l’image de marque</h3><p class="txt">Bic visant le très haut de gamme, ou une marque de luxe visant le grand public, se dépositionnerait.</p></div>
+<div class="card"><h3>Le potentiel du segment</h3><p class="txt">Croissance du marché cible, importance de la concurrence</p></div>
+</div>
+</section>
+<section id="couverture" class="alt">
+<p class="eyebrow">II · Le ciblage</p>
+<h2>Les stratégies de couverture de la demande</h2>
+<div class="grid2">
+<div class="card"><h3>Marketing indifférencié</h3><p class="txt">Une seule offre pour tout le marché</p><p class="ex">Ex. : le standard GSM, le bonbon à la menthe, Coca-Cola (en partie)</p></div>
+<div class="card"><h3>Marketing différencié</h3><p class="txt">Une offre par segment, souvent en phase de maturité</p><p class="ex">Ex. : Nescafé (variétés, formats, cappuccino)</p></div>
+<div class="card"><h3>Marketing concentré</h3><p class="txt">Un seul segment visé</p><p class="ex">Ex. : Ryanair et ses vols « low cost »</p></div>
+<div class="card"><h3>Micromarketing</h3><p class="txt">Marketing individualisé (one-to-one) grâce au CRM, presque du sur-mesure</p></div>
+</div>
+</section>
+<section id="positionnement" class="dark">
+<p class="eyebrow">III · Le positionnement</p>
+<h2>La place dans l’esprit du consommateur</h2>
+<div class="cards">
+<div class="card"><h3>Définition</h3><p class="txt">La place qu’on veut donner à la marque et au produit dans l’esprit du consommateur, pour se différencier des concurrents. Il repose sur la perception des clients et sur quelques caractéristiques vraiment distinctives.</p></div>
+<div class="card"><h3>Un bon positionnement</h3><p class="txt">Correspond aux attentes d’une ou plusieurs cibles pour qui il a de la valeur, et permet au consommateur de percevoir et retenir les caractéristiques principales de la marque et du produit.</p></div>
+</div>
+</section>
+<section id="demarche">
+<p class="eyebrow">III · Le positionnement</p>
+<h2>La démarche de positionnement</h2>
+<div class="steps">
+<div class="step"><p class="num">1</p><p class="txt">Situer la concurrence</p></div>
+<div class="step"><p class="num">2</p><p class="txt">Choisir une catégorie de produit selon le public visé</p></div>
+<div class="step"><p class="num">3</p><p class="txt">Attribuer au produit des caractéristiques distinctives</p></div>
+<div class="step"><p class="num">4</p><p class="txt">Choisir une stratégie (une seule par produit) et un plan de marchéage (6P) qui mènent au positionnement</p></div>
+</div>
+</section>
+</div>
+<div class="ui">
+<button id="prev" aria-label="Slide précédente"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+<span id="count">1 / 1</span>
+<button id="next" aria-label="Slide suivante"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></button>
+<button id="fs" aria-label="Plein écran"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3"/></svg></button>
+</div>
+<script>
+(function(){
+var stage=document.getElementById('stage'),s=[].slice.call(stage.children),i=0,c=document.getElementById('count');
+function fit(){var k=Math.min(innerWidth/1920,(innerHeight-70)/1080);stage.style.transform='scale('+k+') translate(-50%,-50%)';stage.style.marginTop=(-35)+'px';}
+function show(n){i=Math.max(0,Math.min(s.length-1,n));s.forEach(function(e,j){e.classList.toggle('on',j===i);});c.textContent=(i+1)+' / '+s.length;history.replaceState(null,'','#'+(i+1));}
+document.getElementById('prev').onclick=function(){show(i-1);};
+document.getElementById('next').onclick=function(){show(i+1);};
+document.getElementById('fs').onclick=function(){var d=document.documentElement;if(document.fullscreenElement){document.exitFullscreen();}else if(d.requestFullscreen){d.requestFullscreen();}};
+addEventListener('keydown',function(e){if(['ArrowRight','PageDown',' ','Enter'].indexOf(e.key)>-1){e.preventDefault();show(i+1);}else if(['ArrowLeft','PageUp','Backspace'].indexOf(e.key)>-1){e.preventDefault();show(i-1);}else if(e.key==='Home'){show(0);}else if(e.key==='End'){show(s.length-1);}});
+var x0=null;addEventListener('touchstart',function(e){x0=e.touches[0].clientX;},{passive:true});
+addEventListener('touchend',function(e){if(x0===null)return;var d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>40){show(d<0?i+1:i-1);}x0=null;});
+stage.addEventListener('click',function(e){if(e.target.closest('a'))return;show(e.clientX>innerWidth/2?i+1:i-1);});
+addEventListener('resize',fit);fit();addEventListener('hashchange',function(){var n=parseInt(location.hash.slice(1),10);if(!isNaN(n))show(n-1);});
+var h=parseInt(location.hash.slice(1),10);show(isNaN(h)?0:h-1);
+})();
+</script>
+</body>
+</html>
