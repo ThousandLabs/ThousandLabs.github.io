@@ -7,7 +7,7 @@ Page d'accueil de Thousand Labs. Dès l'arrivée, le visiteur choisit entre « N
 Nos applis (prix affichés sur chaque carte, essai gratuit de 48 h) :
 
 - [ScoreUp](https://thousandlabs.github.io/ScoreUp/) : révisions (QCM, examens chronométrés, exercices corrigés) ; offre Examens 2 000 F pour 1 mois, à vie 5 000 F
-- [Grand Line](https://thousandlabs.github.io/grand-line/) : apprentissage de l'anglais du niveau A1 au C2 (3 000 F)
+- [Grand Line](https://thousandlabs.github.io/Grand-Line/) : apprentissage de l'anglais du niveau A1 au C2 (3 000 F)
 - [Budget Flow](https://thousandlabs.github.io/Budget-Flow/) : finances personnelles et petits projets
 - [Nexus Track](https://thousandlabs.github.io/Nexus-Track/) : suivi des ventes et répartition des gains
 - [Power Log](https://thousandlabs.github.io/Power-Log/) : consommation d'électricité Woyofal / Senelec
