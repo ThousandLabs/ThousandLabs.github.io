@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L'évolution du marketing avant 1929 – Groupe 9</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--nuit:#1b2a41;--rouille:#b0521e;--peche:#e9a577;--creme:#f6f1e7;--papier:#fbf8f2;--gris:#5b6472;--trait:#d9d0bf}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#0f1826;overflow:hidden;font-family:Inter,system-ui,sans-serif;color:var(--nuit)}
+#scene{position:absolute;left:50%;top:50%;width:1600px;height:900px;transform-origin:center center}
+.slide{position:absolute;inset:0;background:var(--papier);padding:70px 96px 90px;display:none;flex-direction:column;overflow:hidden}
+.slide.on{display:flex;animation:entre .45s ease}
+@keyframes entre{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
+.sur{font-size:20px;letter-spacing:.18em;text-transform:uppercase;color:var(--rouille);font-weight:600;margin-bottom:14px}
+h1,h2{font-family:"EB Garamond",Georgia,serif;font-weight:700;line-height:1.05}
+h2{font-size:68px;margin-bottom:14px}
+.filet{width:120px;height:4px;background:var(--rouille);margin:6px 0 40px}
+.ic{width:100px;height:100px;stroke:var(--nuit);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.ic .a{stroke:var(--rouille)}
+.grille{display:grid;gap:34px;flex:1}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g2{grid-template-columns:repeat(2,1fr)}
+.carte{background:#fff;border:1px solid var(--trait);border-radius:18px;padding:34px 34px 30px;display:flex;flex-direction:column;gap:14px}
+.carte h3{font-family:"EB Garamond",Georgia,serif;font-size:46px;font-weight:700}
+.carte .mots{display:flex;flex-direction:column;gap:12px;font-size:31px;color:#2b3445}
+.carte .mots span::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--rouille);margin-right:14px;vertical-align:middle}
+.pied{position:absolute;left:96px;right:96px;bottom:34px;display:flex;justify-content:space-between;font-size:17px;color:var(--gris);letter-spacing:.05em}
+/* frise */
+.frise{display:grid;gap:22px;flex:1}
+.etape{display:flex;align-items:center;gap:26px;background:#fff;border:1px solid var(--trait);border-radius:16px;padding:18px 28px}
+.etape .an{font-family:"EB Garamond",Georgia,serif;font-size:44px;font-weight:700;color:var(--rouille);min-width:130px}
+.etape .ic{width:62px;height:62px;flex:none}
+.etape .tx{font-size:28px;line-height:1.25}
+.etape .tx b{font-weight:600}
+/* sombre */
+.sombre{background:var(--nuit);color:var(--creme)}
+.sombre .sur{color:var(--peche)}
+.sombre .ic{stroke:var(--creme)} .sombre .ic .a{stroke:var(--peche)}
+.sombre .pied{color:#8f9bb0}
+.centre{align-items:center;justify-content:center;text-align:center}
+.citation{font-family:"EB Garamond",Georgia,serif;font-style:italic;font-size:46px;line-height:1.25}
+.source{font-size:22px;color:var(--gris);margin-top:12px;letter-spacing:.05em}
+/* navigation */
+#nav{position:fixed;right:18px;bottom:16px;display:flex;gap:10px;z-index:9}
+#nav button{width:58px;height:58px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(27,42,65,.85);color:#fff;cursor:pointer;display:grid;place-items:center}
+#nav button:hover{background:var(--rouille)}
+#nav svg{width:26px;height:26px;stroke:#fff;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+#barre{position:fixed;left:0;top:0;height:5px;background:var(--rouille);transition:width .3s;z-index:9}
+#sommaire{position:fixed;inset:0;background:rgba(15,24,38,.94);display:none;z-index:20;padding:50px;overflow:auto}
+#sommaire.on{display:block}
+#sommaire ol{list-style:none;max-width:900px;margin:auto;display:grid;gap:10px;counter-reset:n}
+#sommaire li{background:#fff;border-radius:12px;padding:16px 22px;font-size:20px;cursor:pointer;counter-increment:n;display:flex;gap:16px}
+#sommaire li::before{content:counter(n);color:var(--rouille);font-weight:600;min-width:28px}
+#sommaire li:hover{background:var(--creme)}
+</style>
+</head>
+<body>
+<div id="barre"></div>
+<div id="scene">
+
+<!-- 1 TITRE -->
+<section class="slide sombre centre" data-titre="Titre">
+  <div class="sur">ISM · Les fondamentaux du marketing · Groupe 9 – Thème 1</div>
+  <svg class="ic" viewBox="0 0 64 64" style="width:120px;height:120px;margin:20px 0 26px"><path d="M8 52h48"/><path d="M14 52V34M26 52V24M38 52V30M50 52V14" class="a"/><path d="M12 26l12-10 12 8 16-14"/><path d="M46 10h6v6"/></svg>
+  <h1 style="font-size:104px;max-width:1200px">L'évolution du marketing avant 1929</h1>
+  <div style="width:140px;height:4px;background:var(--peche);margin:36px auto"></div>
+  <p style="font-size:30px">Mouhamed Sy · Mamadou Sene · Demba Sow · Babacar Sy</p>
+  <p style="font-size:24px;color:#c9d2de;margin-top:14px">Sous la direction de Dr Rychie Agnamatsie</p>
+</section>
+
+<!-- 2 PLAN -->
+<section class="slide" data-titre="Plan">
+  <div class="sur">Plan</div><h2>Notre parcours</h2><div class="filet"></div>
+  <div class="frise" style="grid-template-rows:repeat(6,1fr);gap:14px">
+    <div class="etape"><div class="an">0</div><div class="tx"><b>Introduction</b> — Mouhamed Sy</div></div>
+    <div class="etape"><div class="an">I</div><div class="tx"><b>Les origines</b> : de l'Antiquité au XVIIIe siècle — Mouhamed Sy</div></div>
+    <div class="etape"><div class="an">II</div><div class="tx"><b>L'ère de la production</b> (XIXe siècle) — Mamadou Sene</div></div>
+    <div class="etape"><div class="an">III</div><div class="tx"><b>1900-1914</b> : taylorisme, fordisme, une discipline — Demba Sow</div></div>
+    <div class="etape"><div class="an">III</div><div class="tx"><b>Les années 1920 et le krach</b> — Babacar Sy</div></div>
+    <div class="etape"><div class="an">IV</div><div class="tx"><b>Facteurs, limites et conclusion</b> — Babacar Sy</div></div>
+  </div>
+</section>
+
+<!-- 3 INTRO -->
+<section class="slide" data-titre="Introduction">
+  <div class="sur">Introduction · Mouhamed Sy</div><h2>Market + ing</h2><div class="filet"></div>
+  <div class="grille g3">
+    <div class="carte">
+      <svg class="ic" viewBox="0 0 64 64"><path d="M10 26h44l-4 26H14z"/><path d="M22 26l6-14M42 26l-6-14" class="a"/><path d="M24 36v8M32 36v8M40 36v8"/></svg>
+      <h3>Le mot</h3><div class="mots"><span><i>market</i> = le marché</span><span><i>-ing</i> = l'action</span><span>« Aller vers le marché »</span></div>
+    </div>
+    <div class="carte">
+      <svg class="ic" viewBox="0 0 64 64"><path d="M8 24h20l6 6"/><path d="M56 40H36l-6-6"/><path d="M22 18l6 6-6 6M42 34l-6 6 6 6" class="a"/></svg>
+      <h3>L'idée centrale</h3><div class="mots"><span>Philip Kotler</span><span>Créer et échanger</span><span>L'<b>échange</b></span></div>
+    </div>
+    <div class="carte">
+      <svg class="ic" viewBox="0 0 64 64"><rect x="10" y="12" width="44" height="42" rx="4"/><path d="M10 24h44M22 8v8M42 8v8"/><path d="M24 34l16 12M40 34L24 46" class="a"/></svg>
+      <h3>La rupture</h3><div class="mots"><span>24 octobre 1929</span><span>Jeudi noir</span><span>Wall Street</span></div>
+    </div>
+  </div>
+  <p style="margin-top:30px;font-family:'EB Garamond',Georgia,serif;font-size:36px;font-style:italic;text-align:center">Du simple échange à une véritable discipline : comment ?</p>
+</section>
+
+<!-- 4 ORIGINES -->
+<section class="slide" data-titre="I. Les origines">
+  <div class="sur">I · Mouhamed Sy</div><h2>Les origines : de l'Antiquité au XVIIIe siècle</h2><div class="filet"></div>
+  <div class="grille g3">
+    <div class="carte">
+      <svg class="ic" viewBox="0 0 64 64"><path d="M26 8h12M28 8v8c-10 4-14 14-12 24 2 8 8 14 16 16 8-2 14-8 16-16 2-10-2-20-12-24V8"/><path d="M27 14c-6 0-9 4-9 8M37 14c6 0 9 4 9 8"/><path d="M24 34h16" class="a"/></svg>
+      <h3>Antiquité</h3><div class="mots"><span>Troc, puis monnaie</span><span>Enseignes</span><span>Murs de Pompéi</span><span>Marques sur amphores</span></div>
+    </div>
+    <div class="carte">
+      <svg class="ic" viewBox="0 0 64 64"><path d="M8 26L32 10l24 16"/><path d="M8 26h48" class="a"/><path d="M8 26c0 5 6 5 6 0 0 5 6 5 6 0 0 5 6 5 6 0 0 5 6 5 6 0 0 5 6 5 6 0 0 5 6 5 6 0 0 5 6 5 6 0" class="a"/><path d="M14 32v22M50 32v22M8 54h48"/><path d="M24 54V42h16v12"/></svg>
+      <h3>Moyen Âge</h3><div class="mots"><span>Foires de Champagne</span><span>Crieurs</span><span>Corporations, poinçon</span><span>Tombouctou, Gao</span></div>
+    </div>
+    <div class="carte">
+      <svg class="ic" viewBox="0 0 64 64"><rect x="14" y="8" width="36" height="12" rx="2"/><path d="M32 20v10"/><rect x="10" y="30" width="44" height="8" rx="2" class="a"/><path d="M16 38v16h32V38"/><path d="M22 46h20M22 50h12"/></svg>
+      <h3>Imprimerie</h3><div class="mots"><span>Gutenberg, vers 1450</span><span>Affiches, prospectus</span><span><i>La Gazette</i>, 1631</span><span>Gorée, Saint-Louis</span></div>
+    </div>
+  </div>
+  <p style="margin-top:28px;text-align:center;font-size:30px;color:var(--rouille);font-weight:600;letter-spacing:.02em">Être vu · Être reconnu · Inspirer confiance</p>
+</section>
+
+<!-- 5 REVOLUTION INDUSTRIELLE -->
+<section class="slide sombre" data-titre="II. L'ère de la production">
+  <div class="sur">II · Mamadou Sene</div><h2>La révolution industrielle : l'ère de la production</h2><div class="filet" style="background:var(--peche)"></div>
+  <div style="display:flex;gap:70px;align-items:center;flex:1">
+    <svg viewBox="0 0 220 180" style="width:470px;flex:none;stroke:var(--creme);fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round">
+      <path d="M10 170h200"/><path d="M20 170V90l40 25V90l40 25V90l40 25V60h50v110"/>
+      <path d="M150 60V30h18v30M178 60V40h14v20"/>
+      <path d="M156 22c4-8 14-8 16-16M184 32c6-6 14-4 18-12" style="stroke:var(--peche)"/>
+      <rect x="40" y="135" width="18" height="18"/><rect x="80" y="135" width="18" height="18"/><rect x="120" y="135" width="18" height="18"/><rect x="160" y="120" width="18" height="30" style="stroke:var(--peche)"/>
+    </svg>
+    <div style="flex:1">
+      <p class="citation">« L'offre crée sa propre demande. »</p>
+      <p class="source" style="color:#c9d2de">Jean-Baptiste Say, 1803</p>
+      <div style="margin-top:46px;display:grid;grid-template-columns:1fr 1fr;gap:18px 30px;font-size:30px">
+        <span>Machine à vapeur</span><span>Chemins de fer</span><span>De l'atelier à l'usine</span><span>Produire plus, moins cher</span>
+      </div>
+      <p style="margin-top:40px;font-size:30px;color:var(--peche);font-weight:600">Demande &gt; offre : tout se vend.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 6 PUBLICITE -->
+<section class="slide" data-titre="II. Publicité, magasins, marques">
+  <div class="sur">II · Mamadou Sene</div><h2>Publicité, grands magasins et marques</h2><div class="filet"></div>
+  <div class="grille g2" style="gap:18px 34px;grid-template-rows:repeat(3,1fr)">
+    <div class="etape"><div class="an">1836</div><svg class="ic" viewBox="0 0 64 64"><rect x="10" y="12" width="44" height="40" rx="3"/><path d="M18 22h28" class="a"/><path d="M18 30h12M18 36h12M18 42h12"/><rect x="34" y="30" width="12" height="12"/></svg><div class="tx"><b><i>La Presse</i></b> : la pub paie le journal</div></div>
+    <div class="etape"><div class="an">1869</div><svg class="ic" viewBox="0 0 64 64"><path d="M10 28v10l28 10V18z"/><path d="M38 22c8 2 8 20 0 22" class="a"/><path d="M16 40l4 14h8l-2-10"/></svg><div class="tx"><b>N. W. Ayer &amp; Son</b> : l'agence moderne</div></div>
+    <div class="etape"><div class="an">1841</div><svg class="ic" viewBox="0 0 64 64"><rect x="10" y="18" width="44" height="34" rx="3"/><path d="M24 18v-6h16v6"/><path d="M10 32h44" class="a"/></svg><div class="tx"><b>Volney Palmer</b> : première agence</div></div>
+    <div class="etape"><div class="an">1872</div><svg class="ic" viewBox="0 0 64 64"><path d="M12 12h30l10 10v30H12z"/><path d="M42 12v10h10"/><path d="M20 30h24M20 38h24M20 46h14" class="a"/></svg><div class="tx"><b>Montgomery Ward</b> : vente par catalogue</div></div>
+    <div class="etape"><div class="an">1852</div><svg class="ic" viewBox="0 0 64 64"><path d="M8 24l6-12h36l6 12z"/><path d="M8 24c0 6 10 6 10 0 0 6 10 6 10 0 0 6 10 6 10 0 0 6 10 6 10 0 0 6 8 6 8 0" class="a"/><path d="M12 30v22h40V30"/><path d="M26 52V40h12v12"/></svg><div class="tx"><b>Le Bon Marché</b> : prix fixes, entrée libre</div></div>
+    <div class="etape"><div class="an">1886</div><svg class="ic" viewBox="0 0 64 64"><path d="M27 8h10v8c0 4 6 6 6 14v24H21V30c0-8 6-10 6-14z"/><rect x="21" y="32" width="22" height="12" class="a"/></svg><div class="tx"><b>Coca-Cola</b> : l'essor des marques</div></div>
+  </div>
+</section>
+
+<!-- 7 TAYLOR FORD -->
+<section class="slide" data-titre="III. Taylorisme et fordisme">
+  <div class="sur">III · Demba Sow</div><h2>Taylorisme et fordisme</h2><div class="filet"></div>
+  <div style="display:flex;gap:56px;flex:1">
+    <div class="frise" style="flex:1;grid-template-rows:repeat(4,1fr);gap:16px">
+      <div class="etape"><div class="an">1908</div><svg class="ic" viewBox="0 0 64 64"><path d="M6 42v-8l8-2 8-12h20l8 12 8 2v8z"/><circle cx="18" cy="44" r="6" class="a"/><circle cx="46" cy="44" r="6" class="a"/><path d="M24 32h22"/></svg><div class="tx"><b>Ford T</b></div></div>
+      <div class="etape"><div class="an">1911</div><svg class="ic" viewBox="0 0 64 64"><circle cx="32" cy="36" r="20"/><path d="M28 8h8M32 8v8"/><path d="M32 36V24M32 36l8 6" class="a"/></svg><div class="tx"><b>Taylor</b> : le travail chronométré</div></div>
+      <div class="etape"><div class="an">1913</div><svg class="ic" viewBox="0 0 64 64"><path d="M6 46h52"/><circle cx="12" cy="52" r="4"/><circle cx="32" cy="52" r="4"/><circle cx="52" cy="52" r="4"/><rect x="10" y="30" width="12" height="12" class="a"/><rect x="26" y="30" width="12" height="12" class="a"/><rect x="42" y="30" width="12" height="12" class="a"/><path d="M24 18h16M36 14l4 4-4 4"/></svg><div class="tx"><b>Chaîne de montage</b></div></div>
+      <div class="etape"><div class="an">1914</div><svg class="ic" viewBox="0 0 64 64"><rect x="8" y="18" width="48" height="28" rx="4"/><circle cx="32" cy="32" r="7" class="a"/><path d="M14 24h4M46 40h4"/></svg><div class="tx"><b>5 dollars par jour</b> : l'ouvrier devient client</div></div>
+    </div>
+    <div style="width:520px;background:var(--nuit);color:var(--creme);border-radius:18px;padding:50px 44px;display:flex;flex-direction:column;justify-content:center">
+      <p class="citation" style="font-size:42px">« N'importe quelle couleur, pourvu que ce soit le noir. »</p>
+      <p class="source" style="color:#c9d2de;margin-top:20px">Henry Ford</p>
+      <p style="margin-top:34px;font-size:27px;color:var(--peche);font-weight:600">Un seul produit : on reste dans l'ère de la production.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 8 DISCIPLINE -->
+<section class="slide" data-titre="III. Une discipline">
+  <div class="sur">III · Demba Sow</div><h2>Le marketing devient une discipline</h2><div class="filet"></div>
+  <div class="grille g2" style="gap:18px 34px;grid-template-rows:repeat(3,1fr)">
+    <div class="etape"><div class="an">1902</div><svg class="ic" viewBox="0 0 64 64"><path d="M4 24l28-12 28 12-28 12z"/><path d="M16 30v12c8 8 24 8 32 0V30"/><path d="M56 26v14" class="a"/></svg><div class="tx"><b>Premier cours</b>, université du Michigan</div></div>
+    <div class="etape"><div class="an">1912</div><svg class="ic" viewBox="0 0 64 64"><path d="M14 8h28l8 8v40H14z"/><path d="M22 22h20M22 30h20M22 38h12" class="a"/></svg><div class="tx"><b>Arch Shaw</b> : un texte fondateur</div></div>
+    <div class="etape"><div class="an">1904</div><svg class="ic" viewBox="0 0 64 64"><path d="M8 54h48M12 54V28M24 54V28M40 54V28M52 54V28"/><path d="M6 28l26-16 26 16z" class="a"/></svg><div class="tx"><b>Wharton</b> : « Le marketing des produits »</div></div>
+    <div class="etape"><div class="an">1914</div><svg class="ic" viewBox="0 0 64 64"><path d="M32 16c-6-4-16-6-24-4v40c8-2 18 0 24 4 6-4 16-6 24-4V12c-8-2-18 0-24 4z"/><path d="M32 16v40" class="a"/></svg><div class="tx"><b>Butler</b> : <i>Marketing Methods</i></div></div>
+    <div class="etape"><div class="an">1911</div><svg class="ic" viewBox="0 0 64 64"><circle cx="28" cy="28" r="16"/><path d="M40 40l14 14" class="a"/><path d="M20 32v-6M28 32v-10M36 32v-4"/></svg><div class="tx"><b>Parlin</b> : premières études de marché</div></div>
+    <div class="etape"><div class="an" style="font-size:52px">+</div><svg class="ic" viewBox="0 0 64 64"><path d="M20 54V42c-8-4-12-12-10-20 2-10 12-16 22-14 10 2 16 10 14 20l4 8h-6v8h-8v10"/><circle cx="30" cy="26" r="6" class="a"/></svg><div class="tx"><b>Psychologie</b> de la publicité</div></div>
+  </div>
+</section>
+
+<!-- 9 ANNEES FOLLES -->
+<section class="slide" data-titre="III. Les Années folles">
+  <div class="sur">III · Babacar Sy</div><h2>Les Années folles : consommer en masse</h2><div class="filet"></div>
+  <div class="grille" style="grid-template-columns:repeat(4,1fr);gap:26px">
+    <div class="carte">
+      <svg class="ic" viewBox="0 0 64 64"><rect x="6" y="16" width="52" height="34" rx="4"/><path d="M6 26h52" class="a"/><path d="M14 40h12"/></svg>
+      <h3>Crédit</h3><div class="mots"><span>Voitures</span><span>Radios</span><span>Réfrigérateurs</span></div>
+    </div>
+    <div class="carte">
+      <svg class="ic" viewBox="0 0 64 64"><rect x="8" y="24" width="48" height="30" rx="4"/><path d="M18 24l24-14"/><circle cx="22" cy="39" r="7" class="a"/><path d="M38 34h10M38 40h10M38 46h10"/></svg>
+      <h3>Radio</h3><div class="mots"><span>1922</span><span>Publicité sur WEAF</span></div>
+    </div>
+    <div class="carte">
+      <svg class="ic" viewBox="0 0 64 64"><circle cx="18" cy="20" r="6"/><circle cx="46" cy="20" r="6" class="a"/><circle cx="18" cy="46" r="6" class="a"/><circle cx="46" cy="46" r="6"/><path d="M32 8v48M8 33h48"/></svg>
+      <h3>General Motors</h3><div class="mots"><span>« Une voiture pour chaque bourse »</span><span>Vers la segmentation</span></div>
+    </div>
+    <div class="carte">
+      <svg class="ic" viewBox="0 0 64 64"><path d="M32 54c-12-8-22-16-22-28a11 11 0 0 1 22-4 11 11 0 0 1 22 4c0 12-10 20-22 28z"/><path d="M22 28h6l4-6 4 12 4-6h6" class="a"/></svg>
+      <h3>Bernays</h3><div class="mots"><span>1928, <i>Propaganda</i></span><span>Vendre par les désirs</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 10 KRACH -->
+<section class="slide sombre centre" data-titre="Le krach de 1929">
+  <div class="sur">Jeudi noir · Babacar Sy</div>
+  <svg viewBox="0 0 300 140" style="width:560px;margin:10px 0 24px;fill:none;stroke-linecap:round;stroke-linejoin:round">
+    <path d="M10 130h280" style="stroke:#5b6472;stroke-width:2"/>
+    <path d="M10 100l30-12 30 6 30-20 30 4 30-26 30-14 20 4" style="stroke:var(--creme);stroke-width:4"/>
+    <path d="M220 42l16 40 20 30 34 14" style="stroke:var(--peche);stroke-width:5"/>
+    <path d="M280 118l10 8-12 4" style="stroke:var(--peche);stroke-width:5"/>
+  </svg>
+  <h1 style="font-size:120px">24 octobre 1929</h1>
+  <p style="font-size:34px;margin-top:24px;color:#c9d2de">Krach de Wall Street</p>
+  <p style="font-size:40px;margin-top:40px;color:var(--peche);font-weight:600">Produire ne suffit plus : il faut vendre.</p>
+</section>
+
+<!-- 11 FACTEURS ET LIMITES -->
+<section class="slide" data-titre="IV. Facteurs et limites">
+  <div class="sur">IV · Babacar Sy</div><h2>Les facteurs et les limites</h2><div class="filet"></div>
+  <div class="grille g2">
+    <div class="carte">
+      <svg class="ic" viewBox="0 0 64 64"><path d="M8 50l16-16 10 10 20-22"/><path d="M42 22h12v12" class="a"/></svg>
+      <h3>Ce qui l'a fait avancer</h3>
+      <div class="mots"><span>La révolution industrielle</span><span>Les transports</span><span>La communication</span><span>La concurrence</span><span>De nouveaux besoins</span></div>
+    </div>
+    <div class="carte">
+      <svg class="ic" viewBox="0 0 64 64"><circle cx="32" cy="32" r="22"/><path d="M16 16l32 32" class="a"/></svg>
+      <h3>Ce qui manquait encore</h3>
+      <div class="mots"><span>Peu d'organisation</span><span>Peu d'études sur les clients</span><span>Une publicité limitée</span><span>La production avant le client</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 12 CONCLUSION -->
+<section class="slide" data-titre="Conclusion">
+  <div class="sur">Conclusion · Babacar Sy</div><h2>Trois étapes avant 1929</h2><div class="filet"></div>
+  <div style="display:flex;align-items:stretch;gap:18px;flex:1;max-height:330px">
+    <div class="carte" style="flex:1;align-items:center;text-align:center;justify-content:center">
+      <svg class="ic" viewBox="0 0 64 64"><path d="M8 24h20l6 6"/><path d="M56 40H36l-6-6"/><path d="M22 18l6 6-6 6M42 34l-6 6 6 6" class="a"/></svg>
+      <h3>L'échange</h3><p style="font-size:24px;color:var(--gris)">Antiquité – XVIIIe siècle</p></div>
+    <svg viewBox="0 0 40 40" style="width:54px;align-self:center;stroke:var(--rouille);fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round"><path d="M6 20h26M24 12l8 8-8 8"/></svg>
+    <div class="carte" style="flex:1;align-items:center;text-align:center;justify-content:center">
+      <svg class="ic" viewBox="0 0 64 64"><path d="M8 54h48"/><path d="M12 54V30l14 9v-9l14 9V20h12v34"/><path d="M44 14c2-4 6-4 8-8" class="a"/></svg>
+      <h3>La production</h3><p style="font-size:24px;color:var(--gris)">XIXe siècle</p></div>
+    <svg viewBox="0 0 40 40" style="width:54px;align-self:center;stroke:var(--rouille);fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round"><path d="M6 20h26M24 12l8 8-8 8"/></svg>
+    <div class="carte" style="flex:1;align-items:center;text-align:center;justify-content:center">
+      <svg class="ic" viewBox="0 0 64 64"><path d="M4 24l28-12 28 12-28 12z"/><path d="M16 30v12c8 8 24 8 32 0V30"/><path d="M56 26v14" class="a"/></svg>
+      <h3>La discipline</h3><p style="font-size:24px;color:var(--gris)">1900 – 1929</p></div>
+  </div>
+  <p style="margin-top:40px;text-align:center;font-size:30px;font-weight:600;color:var(--rouille)">Marque · Publicité · Distribution · Étude de marché · Segmentation</p>
+  <p style="margin-top:16px;text-align:center;font-size:28px;font-family:'EB Garamond',Georgia,serif;font-style:italic">Après 1929 : l'ère de la vente, puis le client au centre.</p>
+</section>
+
+<!-- 13 MERCI -->
+<section class="slide sombre centre" data-titre="Merci">
+  <div class="sur">Groupe 9 · Thème 1</div>
+  <h1 style="font-size:110px">Merci de votre attention</h1>
+  <div style="width:140px;height:4px;background:var(--peche);margin:36px auto"></div>
+  <p style="font-size:38px">Place à vos questions.</p>
+  <p style="font-size:24px;color:#c9d2de;margin-top:40px">Mouhamed Sy · Mamadou Sene · Demba Sow · Babacar Sy</p>
+</section>
+
+</div>
+
+<div id="nav">
+  <button id="bSom" title="Sommaire (S)"><svg viewBox="0 0 24 24"><path d="M5 6h14M5 12h14M5 18h14"/></svg></button>
+  <button id="bPlein" title="Plein écran (F)"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+  <button id="bPrec" title="Précédente"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <button id="bSuiv" title="Suivante"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+</div>
+<div id="sommaire"><ol id="liste"></ol></div>
+
+<script>
+const S=[...document.querySelectorAll('.slide')];let i=0;
+S.forEach((s,k)=>{if(s.querySelector('.pied'))return;const p=document.createElement('div');p.className='pied';p.innerHTML='<span>'+(k+1)+' / '+S.length+' · L’évolution du marketing avant 1929 · Groupe 9</span>';if(k>0&&k<S.length-1)s.appendChild(p);});
+function voir(n){i=Math.max(0,Math.min(S.length-1,n));S.forEach((s,k)=>s.classList.toggle('on',k===i));document.getElementById('barre').style.width=((i+1)/S.length*100)+'%';try{history.replaceState(null,'','#'+(i+1))}catch(e){}}
+function ajuste(){const r=Math.min(innerWidth/1600,innerHeight/900);document.getElementById('scene').style.transform='translate(-50%,-50%) scale('+r+')';}
+addEventListener('resize',ajuste);ajuste();
+document.getElementById('bSuiv').onclick=e=>{e.stopPropagation();voir(i+1)};
+document.getElementById('bPrec').onclick=e=>{e.stopPropagation();voir(i-1)};
+document.getElementById('bPlein').onclick=e=>{e.stopPropagation();plein()};
+function plein(){if(!document.fullscreenElement)document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen();else document.exitFullscreen();}
+const som=document.getElementById('sommaire'),liste=document.getElementById('liste');
+S.forEach((s,k)=>{const li=document.createElement('li');li.textContent=s.dataset.titre;li.onclick=()=>{voir(k);som.classList.remove('on')};liste.appendChild(li)});
+document.getElementById('bSom').onclick=e=>{e.stopPropagation();som.classList.toggle('on')};
+som.onclick=e=>{if(e.target===som)som.classList.remove('on')};
+addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();voir(i+1)}else if(['ArrowLeft','PageUp','Backspace'].includes(e.key)){e.preventDefault();voir(i-1)}else if(e.key==='Home')voir(0);else if(e.key==='End')voir(S.length-1);else if(e.key==='f'||e.key==='F')plein();else if(e.key==='s'||e.key==='S')som.classList.toggle('on');else if(e.key==='Escape')som.classList.remove('on')});
+document.getElementById('scene').addEventListener('click',e=>{const x=e.clientX/innerWidth;voir(x<.3?i-1:i+1)});
+let x0=null;addEventListener('touchstart',e=>x0=e.touches[0].clientX,{passive:true});
+addEventListener('touchend',e=>{if(x0===null)return;const d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>50)voir(d<0?i+1:i-1);x0=null});
+const h=parseInt(location.hash.slice(1));voir(isNaN(h)?0:h-1);
+</script>
+</body>
+</html>
