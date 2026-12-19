@@ -11,7 +11,7 @@ Nos applis (prix affichés sur chaque carte, essai gratuit de 48 h) :
 - [Budget Flow](https://thousandlabs.github.io/Budget-Flow/) : finances personnelles et petits projets
 - [Nexus Track](https://thousandlabs.github.io/Nexus-Track/) : suivi des ventes et répartition des gains
 - [Power Log](https://thousandlabs.github.io/Power-Log/) : consommation d'électricité Woyofal / Senelec
-- [Tone Dial](https://github.com/ThousandLabs/Tone-Dial) : lecteur de musique Android hors ligne et sans publicité (1 000 F)
+- [Tone Dial](https://github.com/ThousandLabs/Tone-Dial) : lecteur de musique Android hors ligne et sans publicité (essai gratuit 48 h, puis 1 000 F)
 
 Et nos services de configuration de téléphone ([section Nos services](https://thousandlabs.github.io/#services)) :
 
