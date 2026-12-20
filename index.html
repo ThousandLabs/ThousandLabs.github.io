@@ -274,7 +274,7 @@
         </div>
         <div class="contact-btns">
           <a class="btn btn-amber" href="https://wa.me/221711216581">WhatsApp : 71 121 65 81</a>
-          <button type="button" class="btn btn-wave" onclick="navigator.clipboard&amp;&amp;navigator.clipboard.writeText('781456670').then(()=>{this.lastChild.textContent='Numéro copié'})"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h13v4"/><path d="M3 7v11a2 2 0 0 0 2 2h15V9H5a2 2 0 0 1-2-2z"/><path d="M16 14.5h.01"/></svg><span>Paiement : 78 145 66 70</span></button>
+          <button type="button" class="btn btn-wave" data-m="Contact / Numéro Wave" onclick="navigator.clipboard&amp;&amp;navigator.clipboard.writeText('781456670').then(()=>{this.lastChild.textContent='Numéro copié'})"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h13v4"/><path d="M3 7v11a2 2 0 0 0 2 2h15V9H5a2 2 0 0 1-2-2z"/><path d="M16 14.5h.01"/></svg><span>Paiement : 78 145 66 70</span></button>
         </div>
       </div>
     </div>
@@ -284,10 +284,13 @@
 <footer>
   <div class="wrap">
     <span>© 2026 Thousand Labs — Dakar, Sénégal</span>
+    <span style="opacity:.75;font-size:13px">Statistiques de visite anonymes</span>
     <a href="https://github.com/ThousandLabs">Nos applis sur GitHub</a>
     <a href="https://thousandlabs-games.github.io/" style="opacity:.75;font-size:13px">Thousand Labs Games</a>
   </div>
 </footer>
+<!-- Statistiques de visite vers Thousand Admin (anonymes) -->
+<script defer src="mesure.js?v=1"></script>
 <!-- Statistiques de visite (GoatCounter, sans cookies) -->
 <script data-goatcounter="https://thousandlabs.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
