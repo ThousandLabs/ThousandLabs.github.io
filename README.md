@@ -4,7 +4,7 @@ Site officiel : **https://thousandlabs.github.io/**
 
 Page d'accueil de Thousand Labs. Dès l'arrivée, le visiteur choisit entre « Nos applications » (ScoreUp mis en avant) et « Nos services ». La section « Qui sommes-nous » présente l'équipe ; elle figure aussi sur la carte, et les deux textes doivent rester identiques.
 
-Nos applis (prix affichés sur chaque carte, essai gratuit de 48 h) :
+Nos applis (prix affichés sur chaque carte, essai gratuit de 48 h à 5 jours selon l'appli) :
 
 - [ScoreUp](https://thousandlabs.github.io/ScoreUp/) : révisions (QCM, examens chronométrés, exercices corrigés) ; offre Examens 2 000 F pour 1 mois, à vie 5 000 F
 - [Grand Line](https://thousandlabs.github.io/Grand-Line/) : apprentissage de l'anglais du niveau A1 au C2 (3 000 F)
