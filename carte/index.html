@@ -4,13 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Archipel Thousand Labs</title>
-<meta name="claude:search" content="Essai de page d'accueil pour Thousand Labs : un archipel en 3D au crépuscule, vu du ciel, où chaque île a sa lumière, sa couleur et son monument pour présenter une appli, et où le port présente les services. On touche une île pour la survoler, voir son prix et ouvrir l'appli. Une liste complète se trouve sous la carte. Autres noms : carte interactive, site vitrine 3D.">
+<meta name="description" content="Des applications pour vos études, votre argent et votre musique, et un téléphone sans publicité. Par une équipe d'étudiants du Groupe ISM Dakar.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="L'archipel Thousand Labs">
+<meta property="og:description" content="Études, argent, musique, téléphone sans pub : touchez une île pour découvrir.">
+<meta property="og:image" content="https://thousandlabs.github.io/carte/apercu.jpg">
+<meta property="og:url" content="https://thousandlabs.github.io/carte/">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#0b1626">
 <link rel="icon" href="../logo-icone.png">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="preload" href="space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+@font-face{font-family:"Space Grotesk";src:url(space-grotesk.woff2) format("woff2");font-weight:300 700;font-display:swap}
 :root{color-scheme:dark;--sea:#0b1626;--deep:#0f1d33;--line:#2b3d5c;--ink:#f4f1ea;--soft:#b6c1d3;--gold:#f0ac2e}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;background:var(--sea)}
@@ -27,7 +32,7 @@ a{color:inherit}button{font:inherit;color:inherit;background:none;border:0;curso
 #mer{position:relative;height:100vh;height:100svh;min-height:560px;overflow:hidden;background:linear-gradient(#22334f,#c98f63 24%,#1a3346 30%,#0b1626);user-select:none;-webkit-user-select:none}
 #c{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;opacity:0;transition:opacity 1.2s}
 .pret #c{opacity:1}
-#mer::after{content:"";position:absolute;inset:auto 0 0;height:46%;background:linear-gradient(transparent,#0b1626e6 78%);pointer-events:none}
+#mer::after{content:"";position:absolute;inset:auto 0 0;height:60%;background:linear-gradient(transparent,#0b1626b8 34%,#0b1626f2 70%);pointer-events:none}
 #mer::before{content:"";position:absolute;z-index:1;inset:0 0 auto;height:110px;background:linear-gradient(#0b1626b0,transparent);pointer-events:none}
 #mer header{position:absolute;z-index:3;inset:0 0 auto;display:flex;justify-content:space-between;align-items:center;padding:14px max(18px,4vw)}
 #mer header b{font-size:17px;font-weight:700}
@@ -48,24 +53,143 @@ a{color:inherit}button{font:inherit;color:inherit;background:none;border:0;curso
 [hidden]{display:none!important}
 @media(min-width:700px) and (min-aspect-ratio:1/1){#mer::after{height:100%;background:linear-gradient(90deg,#0b1626d9,#0b162680 30%,transparent 55%),linear-gradient(transparent 70%,#0b1626b0)}#txt{max-width:400px;bottom:auto;top:56%;transform:translateY(-50%)}}
 @media(max-width:600px){#mer nav{gap:14px}#mer header a{font-size:14px}.ile{font-size:14px}#txt #accueil h1{font-size:29px}#txt p{margin-bottom:14px}}
+#besoins{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0;padding:0}
+#besoins button{display:flex;align-items:center;gap:10px;min-height:50px;padding:6px 12px;border-radius:7px;background:#0d1a2dd9;box-shadow:inset 0 0 0 1px #ffffff2e;text-align:left;font-size:15px;line-height:1.2;font-weight:500;transition:background .2s}
+#besoins button:hover{background:#1b2c48}#besoins svg{flex:none;fill:none;stroke:var(--c);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#accueil .tout{margin-top:4px}
+#pas{display:flex;gap:6px;margin:0 0 14px}#pas i{height:3px;flex:1;border-radius:2px;background:#ffffff38;overflow:hidden}#pas i::after{content:"";display:block;height:100%;width:0;background:var(--gold)}
+#pas i.fait::after{width:100%}#pas i.ici::after{width:100%;transition:width 8s linear}
+#mer header b,#mer nav a{white-space:nowrap}@media(max-width:400px){#mer header b{font-size:15px}#mer nav{gap:10px!important}#mer header a{font-size:13.5px!important}}@media(max-width:600px) and (max-height:760px){.eq{display:none}}
+@media(max-width:360px){#besoins button{font-size:14px;padding:6px 8px;gap:7px}}
 </style>
 <section id="mer" aria-label="L'archipel Thousand Labs">
   <canvas id="c" aria-hidden="true"></canvas>
-  <header><b>Thousand Labs</b><nav><a href="#equipe">Qui sommes-nous</a><a href="#liste">La liste</a></nav></header>
+  <header><b>Thousand Labs</b><nav><a href="#sans-pub">Sans pub</a><a href="#tone-dial">Musique</a><a href="#liste">Tout voir</a></nav></header>
   <div id="noms"></div>
   <div id="txt">
     <div class="vue" id="accueil">
-      <h1>Réussir ses études, mieux gérer son argent.</h1>
-      <p>Des applications créées par une équipe d'étudiants du Groupe ISM Dakar. Touchez une île pour la découvrir.</p>
-      <div class="act"><a class="go" href="https://thousandlabs.github.io/ScoreUp/">Essayer ScoreUp 5 jours</a></div>
+      <h1>Que voulez‑vous améliorer aujourd'hui ?</h1>
+      <p><span class='eq'>Des outils créés par une équipe d'étudiants du Groupe ISM Dakar. </span>Choisissez, ou touchez une île.</p>
+      <div id="besoins"><button data-k="0" data-m="Besoin / Préparer mes examens"><svg width="22" height="22" viewBox="0 0 24 24" style="--c:#7c97ff" aria-hidden="true"><path d="M9 5h12M9 12h9M9 19h6"/><path d="M2.500 5l1.500 1.500L6.500 4"/><circle cx="4" cy="12" r="1.500"/><circle cx="4" cy="19" r="1.500"/></svg>Préparer mes examens</button><button data-k="6" data-m="Besoin / Ne plus voir de pubs"><svg width="22" height="22" viewBox="0 0 24 24" style="--c:#ff8b9c" aria-hidden="true"><path d="M12 2.500l8 3v6c0 5-3.400 8.600-8 10.200-4.600-1.600-8-5.200-8-10.200v-6z"/><path d="M10.200 9l4.300 2.700-4.300 2.700z"/></svg>Ne plus voir de pubs</button><button data-k="3" data-m="Besoin / Écouter ma musique"><svg width="22" height="22" viewBox="0 0 24 24" style="--c:#f2b544" aria-hidden="true"><circle cx="12" cy="12" r="9.500"/><path d="M8 10.500v3M12 7.500v9M16 10v4"/></svg>Écouter ma musique</button><button data-k="2" data-m="Besoin / Gérer mon argent"><svg width="22" height="22" viewBox="0 0 24 24" style="--c:#3fd1b0" aria-hidden="true"><rect x="2" y="6.500" width="19" height="13.500" rx="3"/><path d="M21 10.500h-4a2.700 2.700 0 0 0 0 5.400h4M5 6.500l10.500-4 1.800 4"/></svg>Gérer mon argent</button></div>
     </div>
     <div class="vue" id="fiche" hidden aria-live="polite">
-      <div id="tete"><img id="icone" alt="" width="54" height="54"><h2 id="nom"></h2></div><p id="quoi"></p><p class="px" id="prix"></p>
+      <div id="pas" hidden><i></i><i></i><i></i></div><div id="tete"><img id="icone" alt="" width="54" height="54"><h2 id="nom"></h2></div><p id="quoi"></p><p class="px" id="prix"></p>
       <div class="act"><a class="go" id="ouvrir"></a><a class="alt" id="plus"></a></div>
       <div id="nav"><button id="av">Précédente</button><button id="haut">Tout l'archipel</button><button id="ap">Suivante</button></div>
     </div>
   </div>
 </section>
+
+<style>
+.bande{padding:clamp(56px,9vw,112px) max(18px,4vw)}
+.bande>div{max-width:1120px;margin:auto;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(36px,6vw,88px);align-items:center}
+.bande h2{font-size:clamp(34px,5vw,56px);line-height:1.04;letter-spacing:-.025em;margin:0 0 16px;text-wrap:balance}
+.bande .in{font-size:18px;color:var(--soft);margin:0 0 26px;max-width:52ch}
+.bande ul{list-style:none;margin:0 0 28px;padding:0;display:grid;gap:14px}
+.bande li{display:grid;grid-template-columns:26px minmax(0,1fr);gap:14px;align-items:start}
+.bande li svg{margin-top:1px}
+.trait{fill:none;stroke:var(--gold);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.bande .note{font-size:15px;color:var(--soft);margin:16px 0 0;max-width:56ch}
+.seg{display:inline-flex;border:1px solid #ffffff3a;border-radius:8px;padding:4px;gap:4px}
+.seg button{min-height:44px;padding:0 18px;border-radius:5px;font-weight:500}
+.seg button[aria-pressed=true]{background:var(--ink);color:#141c2b}
+.tel{width:min(290px,78vw);margin:0 auto;border-radius:36px;padding:9px;background:#05080e;box-shadow:0 0 0 1px #ffffff30,0 30px 70px #0009}
+.tel>div{border-radius:28px;overflow:hidden;height:520px;position:relative}
+/* sans pub */
+#sans-pub{--gold:#ff8b9c;background:#26121f}
+#sans-pub .in,#sans-pub .note{color:#dcc4cd}
+#packs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 28px;margin:6px 0 0}
+.pk{border-top:1px solid #ffffff2e;padding:18px 0 0;display:flex;flex-direction:column;align-items:flex-start}
+.pk h3{margin:0;font-size:22px}.pk p{margin:4px 0 14px;color:#dcc4cd}.pk .p{color:var(--ink);font-weight:500;margin:auto 0 12px}
+.pk .alt{margin-left:-4px}.pk .toi{font-size:14px;font-weight:700;color:var(--gold);margin:0}
+.ecr{background:#f5f3f0;color:#1c1a1e;font-size:13px;line-height:1.35}
+.ecr .vid{position:relative;height:158px;overflow:hidden;background:linear-gradient(#3d5a86,#f0a977 62%,#28506b 62.5%,#17344a)}
+.ecr .vid::before{content:"";position:absolute;left:58%;top:62%;width:54px;height:54px;border-radius:50%;background:#ffe2ae;transform:translate(-50%,-50%);clip-path:inset(0 0 50% 0)}
+.ecr .vid::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:linear-gradient(90deg,#fff 34%,#fff5 34%)}
+.ecr .pub{background:#ffd23e;color:#251d00;overflow:hidden;transition:height .7s cubic-bezier(.7,0,.2,1),opacity .4s,margin .7s,transform .5s}
+.ecr .plein{position:absolute;inset:0;z-index:1;display:grid;place-content:center;text-align:center;font-weight:700;font-size:19px}
+.ecr .plein span{position:absolute;right:0;bottom:14px;background:#000b;color:#fff;font-size:12px;font-weight:500;padding:8px 12px}
+.ecr .plein i{position:absolute;left:10px;top:9px;font:500 12px "Space Grotesk",sans-serif}
+.ecr .ti{padding:12px 14px 8px}.ecr .ti b{display:block;font-size:15px}.ecr .ti span{color:#6a6570}
+.ecr .ban{height:62px;margin:0 14px 12px;border-radius:8px;display:flex;align-items:center;justify-content:space-between;padding:0 12px;font-weight:700}
+.ecr .ban em{font:500 11px "Space Grotesk",sans-serif}
+.ecr .vg{display:grid;grid-template-columns:112px minmax(0,1fr);gap:11px;padding:0 14px 12px;align-items:center}
+.ecr .vg i{height:64px;border-radius:7px;background:linear-gradient(140deg,var(--a),var(--b))}.ecr .vg b{display:block;font-weight:500}.ecr .vg span{color:#6a6570;font-size:12px}
+.ecr.net .pub{opacity:0}.ecr.net .ban{height:0;margin-block:0}.ecr.net .plein{transform:scale(1.15);pointer-events:none}
+.demo{display:grid;gap:20px;justify-items:center}.demo p{margin:0;font-size:14px;color:var(--soft);text-align:center;max-width:36ch}
+#sans-pub .demo p{color:#dcc4cd}
+/* tone dial */
+#tone-dial{--gold:#f2b544;background:#0d1017}
+#tone-dial .tt{display:flex;align-items:center;gap:16px;margin-bottom:20px}#tone-dial .tt img{border-radius:22%}#tone-dial .tt h3{margin:0;font-size:22px}#tone-dial .tt p{margin:0;color:var(--soft)}
+.tel>.lec{height:auto}.lec{background:linear-gradient(#3a2c14,#14161d 46%,#0d1017);padding:26px 20px 18px;display:flex;flex-direction:column}
+.lec canvas{display:block;width:168px;height:168px;margin:0 auto 16px}
+.lec b.m{font-size:19px}.lec span.a{color:#b9b2a4;font-size:14px}
+#par{height:78px;margin:12px 0 10px;font-size:17px;font-weight:700;line-height:1.3;display:grid;align-content:center}
+#par span{background:linear-gradient(90deg,#f2b544 var(--k,0%),#edeff4 var(--k,0%));-webkit-background-clip:text;background-clip:text;color:transparent}
+#par small{font-size:14px;font-weight:500;color:#8b8a92;margin-top:5px}
+.lec input{width:100%;margin:0;accent-color:#f2b544;height:26px}
+.lec .com{display:flex;align-items:center;justify-content:space-between;margin-top:6px}
+#jouer{flex:none;width:62px;height:62px;border-radius:50%;background:#f2b544;color:#1a1405;display:grid;place-items:center}
+.lec .com .r{min-height:44px;min-width:88px;font-size:14px;font-weight:500;color:#cfcbd0;border-radius:6px}.lec .com .r[aria-pressed=true]{color:#f2b544}
+@media(max-width:820px){.bande>div{grid-template-columns:minmax(0,1fr)}#tone-dial .demo{order:-1}}
+@media(max-width:480px){#packs{gap:0 18px}.pk .go{padding:0 14px}}
+</style>
+<section id="sans-pub" class="bande"><div>
+  <div>
+    <h2>YouTube sans publicité.</h2>
+    <p class="in">Nous réglons votre téléphone devant vous, à l'ISM, en 20 minutes environ. Vous payez une fois, sans abonnement.</p>
+    <ul>
+      <li><svg class="trait" width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="M10 9.3l4.6 2.7-4.6 2.7z"/></svg><span>Plus de publicité avant ni pendant les vidéos.</span></li>
+      <li><svg class="trait" width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="2.8" y="14" width="4.4" height="6" rx="1.6"/><rect x="16.8" y="14" width="4.4" height="6" rx="1.6"/></svg><span>Le son continue écran éteint : cours, podcasts, musique.</span></li>
+      <li><svg class="trait" width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l8 3v6c0 5-3.4 8.6-8 10.2-4.6-1.6-8-5.2-8-10.2v-6z"/><path d="M8.6 12l2.4 2.4 4.5-4.8"/></svg><span>Publicités bloquées aussi dans le navigateur et dans la plupart des applis et des jeux.</span></li>
+    </ul>
+    <div id="packs">
+      <div class="pk" data-os="android"><h3>Pack Nika</h3><p>Pour téléphones et tablettes Android.</p><p class="p">5 000 F, une seule fois</p><a class="go" data-m="Pack Nika / WhatsApp" href="https://wa.me/221711216581?text=Bonjour%2C%20je%20souhaite%20r%C3%A9server%20le%20Pack%20Nika%20(Android).">Réserver</a><a class="alt" href="../Pack-Nika.pdf">Voir la brochure</a></div>
+      <div class="pk" data-os="ios"><h3>Pack Lite</h3><p>Pour iPhone et iPad, sans jailbreak ni ordinateur.</p><p class="p">5 000 F, une seule fois</p><a class="go" data-m="Pack Lite / WhatsApp" href="https://wa.me/221711216581?text=Bonjour%2C%20je%20souhaite%20r%C3%A9server%20le%20Pack%20Lite%20(iPhone).">Réserver</a><a class="alt" href="../Pack-Lite.pdf">Voir la brochure</a></div>
+    </div>
+    <p class="note">Sur iPhone, Google combat ces solutions en permanence. Nous en installons cinq, et si l'une cesse de fonctionner, nous la remplaçons.</p>
+  </div>
+  <div class="demo">
+    <div class="seg" role="group" aria-label="Comparer"><button id="avec" aria-pressed="true">Avant</button><button id="sans" aria-pressed="false">Après</button></div>
+    <div class="tel" aria-hidden="true"><div class="ecr" id="ecr">
+      <div class="vid"><div class="pub plein"><i>Publicité 1 sur 2</i>Votre vidéo<br>commence bientôt<span>Ignorer dans 5</span></div></div>
+      <div class="ti"><b>Réviser la comptabilité en une soirée</b><span>Chaîne de cours</span></div>
+      <div class="pub ban">Offre limitée<em>Annonce</em></div>
+      <div class="vg" style="--a:#4c6fbf;--b:#9fc2e8"><i></i><div><b>Les bases de la statistique</b><span>18 min</span></div></div>
+      <div class="vg" style="--a:#2f7f6d;--b:#d6d08a"><i></i><div><b>Parler anglais sans hésiter</b><span>12 min</span></div></div>
+      <div class="pub ban">Téléchargez ce jeu<em>Annonce</em></div>
+      <div class="vg" style="--a:#8a4f7d;--b:#f0a977"><i></i><div><b>Préparer un entretien de stage</b><span>9 min</span></div></div>
+      <div class="vg" style="--a:#b0563a;--b:#f2cf8d"><i></i><div><b>Tenir son budget étudiant</b><span>7 min</span></div></div>
+    </div></div>
+    <p>Illustration : la même page, avant et après l'installation.</p>
+  </div>
+</div></section>
+
+<section id="tone-dial" class="bande"><div>
+  <div class="demo">
+    <div class="tel"><div class="lec">
+      <canvas id="cad" width="336" height="336" aria-hidden="true"></canvas>
+      <b class="m">Marée haute</b><span class="a">Mélodie de démonstration</span>
+      <div id="par"><span>La ville s'endort, la mer s'allume</span><small>Je garde le son, je coupe le reste</small></div>
+      <input id="pos" type="range" min="0" max="1000" value="0" aria-label="Position dans la mélodie">
+      <div class="com"><button class="r" id="basses" aria-pressed="false">Basses</button><button id="jouer" aria-label="Écouter"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path id="ico" d="M7 4l13 8-13 8z"/></svg></button><button class="r" id="espace" aria-pressed="false">Espace</button></div>
+    </div></div>
+    <p>Aperçu simplifié : lancez la lecture, suivez les paroles, essayez les effets.</p>
+  </div>
+  <div>
+    <h2>Votre musique, et rien d'autre.</h2>
+    <div class="tt"><img src="icones/Tone-Dial.png" alt="" width="56" height="56"><div><h3>Tone Dial</h3><p>Lecteur de musique pour Android</p></div></div>
+    <ul>
+      <li><svg class="trait" width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14"/><circle cx="12" cy="12" r="9.5"/></svg><span>Aucune publicité. Vos fichiers se lisent sans connexion.</span></li>
+      <li><svg class="trait" width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 11h11M4 16h16M4 21h7"/></svg><span>Paroles qui défilent avec la chanson, façon karaoké, et leur traduction en français.</span></li>
+      <li><svg class="trait" width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3v7M6 15v6M12 3v3M12 11v10M18 3v10M18 18v3"/><circle cx="6" cy="12.5" r="2.4"/><circle cx="12" cy="8.5" r="2.4"/><circle cx="18" cy="15.5" r="2.4"/></svg><span>Égaliseur, basses renforcées, fondu enchaîné entre les titres.</span></li>
+      <li><svg class="trait" width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.500 10.500z"/></svg><span>Minuterie de sommeil, playlists automatiques et bilan du mois à partager.</span></li>
+    </ul>
+    <p class="in" style="color:var(--ink);font-weight:500;margin-bottom:18px">Essai gratuit de 72 h, puis 1 000 F une seule fois.</p>
+    <div id="tdl"><a class="go" href="https://github.com/ThousandLabs/Tone-Dial/releases/latest/download/ToneDial.apk">Essayer 72 h gratuitement</a></div>
+    <p class="note" id="tdn">Ouvrez ensuite le fichier téléchargé. La première fois, Android vous demande d'autoriser l'installation depuis votre navigateur.</p>
+  </div>
+</div></section>
 
 <style>
 #liste{padding:clamp(48px,8vw,96px) max(18px,4vw);background:var(--deep)}
@@ -89,12 +213,35 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
 </style>
 <section id="liste"><div>
   <h2>Toutes les applis</h2>
-  <p class="in">Elles fonctionnent hors ligne, sans compte ni abonnement, et se paient une seule fois.</p>
+  <p class="in">Elles fonctionnent hors ligne et sans compte. Aucun abonnement.</p>
   <div id="la"></div>
   <h2>Nos services</h2>
-  <p class="in">Nous configurons votre téléphone avec vous, en une seule séance à l'ISM. Un pack téléphone et Sunny English ensemble : 7 000 F.</p>
+  <p class="in">Nous configurons votre téléphone avec vous, en une seule séance à l'ISM.</p>
   <div id="ls"></div>
+  <div class="l combo"><h3>Offre combinée</h3><p>Un pack téléphone et Sunny English, installés pendant la même séance.</p><p class="p">7 000 F au lieu de 8 000 F</p><a class="go" data-m="Offre combinée / WhatsApp" href="https://wa.me/221711216581?text=Bonjour%2C%20je%20souhaite%20r%C3%A9server%20l'offre%20combin%C3%A9e%20(pack%20t%C3%A9l%C3%A9phone%20%2B%20Sunny%20English).">Réserver</a></div>
 </div></section>
+<style>
+#questions{padding:clamp(48px,8vw,96px) max(18px,4vw);background:var(--deep);border-top:1px solid var(--line)}
+#questions>div{max-width:1120px;margin:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:20px 56px}
+#questions h2{font-size:clamp(30px,4.4vw,44px);line-height:1.08;letter-spacing:-.02em;margin:0 0 12px}
+#questions details{border-top:1px solid var(--line)}#questions summary{cursor:pointer;padding:16px 34px 16px 0;font-size:18px;font-weight:500;position:relative;list-style:none}
+#questions summary::-webkit-details-marker{display:none}
+#questions summary::after{content:"";position:absolute;right:6px;top:22px;width:9px;height:9px;border:solid var(--gold);border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .2s}
+#questions details[open] summary::after{transform:translateY(5px) rotate(225deg)}
+#questions details p{margin:0 0 18px;color:var(--soft);max-width:62ch}
+@media(max-width:820px){#questions>div{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="questions"><div>
+  <div><h2>Avant de vous lancer</h2><a class="alt" href="https://wa.me/221711216581">Poser une autre question sur WhatsApp</a></div>
+  <div>
+    <details open><summary>Comment payer ?</summary><p>Par Wave ou Orange Money au 78 145 66 70, ou en espèces. Pour une application, vous recevez ensuite votre code d'activation sur WhatsApp.</p></details>
+    <details><summary>Y a-t-il un abonnement ?</summary><p>Non. Les applications et les services se paient une seule fois. Seul ScoreUp propose aussi une formule d'un mois, à côté de l'accès à vie.</p></details>
+    <details><summary>Où se passent les installations ?</summary><p>À l'ISM, en personne et devant vous. Écrivez-nous sur WhatsApp pour convenir d'un créneau.</p></details>
+    <details><summary>Faut-il une connexion pour utiliser les applications ?</summary><p>Elles fonctionnent hors ligne une fois installées. Internet sert à les télécharger, puis à quelques fonctions en ligne, comme la recherche de paroles dans Tone Dial.</p></details>
+    <details><summary>J'ai un iPhone : que puis-je utiliser ?</summary><p>Tone Dial est réservé à Android. Les autres applications s'ouvrent dans le navigateur, et le Pack Lite et Sunny English sont faits aussi pour iPhone.</p></details>
+  </div>
+</div></section>
+
 <section id="equipe"><div>
   <h2>Qui sommes-nous</h2>
   <p class="in">Thousand Labs est une équipe d'étudiants du Groupe ISM Dakar. Nous concevons des applications qui répondent à des besoins que nous connaissons bien : préparer un examen, tenir un budget, suivre ses ventes, progresser en anglais.</p>
@@ -117,46 +264,99 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
     </div>
   </div>
 </div></section>
-<footer><div><span>L'équipe Thousand Labs</span><a href="https://wa.me/221711216581">WhatsApp : 71 121 65 81</a><a href="../">Site complet</a></div></footer>
+<footer><div><span>L'équipe Thousand Labs</span><a href="https://wa.me/221711216581">WhatsApp : 71 121 65 81</a><a href="#equipe">Qui sommes-nous</a><a href="../">Site complet</a></div></footer>
 
 <script>
 {
+const MODELE=self.MODELE_ESSAI||1; // 1 : choix par besoin ; 2 : visite guidée
 const G="https://thousandlabs.github.io/",W="https://wa.me/221711216581?text=";
 const wa=s=>W+encodeURIComponent("Bonjour, je souhaite réserver "+s+".");
 // x, z : place dans l'archipel ; s : taille ; f : forme du relief
 const ILES=[
- {n:"ScoreUp",c:"#7c97ff",i:"ScoreUp",x:3.2,z:5,s:1.12,f:"pic",q:"Arrivez à l'examen en ayant déjà fait l'épreuve : QCM, examens chronométrés et exercices corrigés.",p:"2 000 F pour 1 mois, 5 000 F à vie",b:"Essayer 5 jours",u:G+"ScoreUp/",r:G+"ScoreUp/ScoreUp-presentation.pdf"},
- {n:"Grand Line",c:"#35b4c6",i:"Grand-Line",x:-8.2,z:-5,s:1,f:"atoll",q:"L'anglais, du niveau débutant au bilingue : leçons, histoires à écouter, prononciation et cartes de révision.",p:"3 000 F, une seule fois",b:"Essayer 72 h",u:G+"Grand-Line/",r:G+"Grand-Line/Grand-Line-presentation.pdf"},
- {n:"Budget Flow",c:"#3fd1b0",i:"Budget-Flow",x:8.4,z:-4.5,s:1,f:"terrasses",q:"Vos dépenses, votre budget et vos petits projets commerciaux, en mode simple ou complet.",p:"5 000 F, une seule fois",b:"Ouvrir l'appli",u:G+"Budget-Flow/",r:G+"Budget-Flow/Budget-Flow-presentation.pdf"},
- {n:"Tone Dial",c:"#f2b445",i:"Tone-Dial",x:-2.2,z:-14,s:.85,f:"spirale",q:"Votre musique hors ligne et sans publicité : playlists, paroles synchronisées, égaliseur.",p:"Essai gratuit 72 h, puis 1 000 F une seule fois",b:"Essayer 72 h",u:"https://github.com/ThousandLabs/Tone-Dial/releases/latest/download/ToneDial.apk",r:"https://github.com/ThousandLabs/Tone-Dial"},
- {n:"Nexus Track",c:"#a797ff",i:"Nexus-Track",x:-11.5,z:-20,s:1.1,f:"trio",q:"Les ventes de votre équipe et la répartition des gains, synchronisées entre les membres.",p:"7 500 F par personne, une seule fois",b:"Ouvrir l'appli",u:G+"Nexus-Track/",r:G+"Nexus-Track/Nexus-Track-presentation.pdf"},
- {n:"Power Log",c:"#ff9248",i:"Power-Log",x:11.5,z:-19,s:1.15,f:"volcan",q:"Votre consommation d'électricité Woyofal, suivie jour après jour pour anticiper les recharges.",p:"5 000 F, une seule fois",b:"Ouvrir l'appli",u:G+"Power-Log/",r:G+"Power-Log/Power-Log-presentation.pdf"},
- {n:"Le port",c:"#f3ead8",i:"",x:.5,z:-28,s:1.25,f:"baie",q:"Nos services : YouTube sans publicité sur Android et iPhone, ou immersion en anglais, installés avec vous.",p:"Dès 3 000 F, paiement unique",b:"Voir les services",u:"#services",r:""}];
+ {n:"ScoreUp",c:"#7c97ff",i:"ScoreUp",x:3.2,z:4.5,s:1.02,f:"pic",q:"Arrivez à l'examen en ayant déjà fait l'épreuve : QCM, examens chronométrés et exercices corrigés.",p:"2 000 F pour 1 mois, 5 000 F à vie",b:"Essayer 5 jours",u:G+"ScoreUp/",r:G+"ScoreUp/ScoreUp-presentation.pdf"},
+ {n:"Grand Line",c:"#35b4c6",i:"Grand-Line",x:-1.6,z:-16,s:1,f:"atoll",q:"L'anglais, du niveau débutant au bilingue : leçons, histoires à écouter, prononciation et cartes de révision.",p:"3 000 F, une seule fois",b:"Essayer 72 h",u:G+"Grand-Line/",r:G+"Grand-Line/Grand-Line-presentation.pdf"},
+ {n:"Budget Flow",c:"#3fd1b0",i:"Budget-Flow",x:10.2,z:-13.5,s:1,f:"terrasses",q:"Vos dépenses, votre budget et vos petits projets commerciaux, en mode simple ou complet.",p:"5 000 F, une seule fois",b:"Ouvrir l'appli",u:G+"Budget-Flow/",r:G+"Budget-Flow/Budget-Flow-presentation.pdf"},
+ {n:"Tone Dial",c:"#f2b445",i:"Tone-Dial",x:11,z:-1.8,s:.95,f:"spirale",q:"Votre musique hors ligne et sans publicité : playlists, paroles synchronisées, égaliseur.",p:"Essai gratuit 72 h, puis 1 000 F une seule fois",b:"Essayer 72 h",u:"https://github.com/ThousandLabs/Tone-Dial/releases/latest/download/ToneDial.apk",r:"#tone-dial"},
+ {n:"Nexus Track",c:"#a797ff",i:"Nexus-Track",x:-13,z:-22,s:1.1,f:"trio",q:"Les ventes de votre équipe et la répartition des gains, synchronisées entre les membres.",p:"7 500 F par personne, une seule fois",b:"Ouvrir l'appli",u:G+"Nexus-Track/",r:G+"Nexus-Track/Nexus-Track-presentation.pdf"},
+ {n:"Power Log",c:"#ff9248",i:"Power-Log",x:16,z:-29,s:1.15,f:"volcan",q:"Votre consommation d'électricité Woyofal, suivie jour après jour pour anticiper les recharges.",p:"5 000 F, une seule fois",b:"Ouvrir l'appli",u:G+"Power-Log/",r:G+"Power-Log/Power-Log-presentation.pdf"},
+ {n:"Sans pub",c:"#ff8b9c",i:"",x:-5.8,z:-3,s:1,f:"dome",q:"YouTube sans publicité et des pubs bloquées dans la plupart de vos applis. Nous réglons votre téléphone devant vous, en 20 minutes environ.",p:"5 000 F, une seule fois",b:"Voir l'avant et l'après",u:"#sans-pub",r:""},
+ {n:"Sunny English",c:"#f3ead8",i:"",x:3.5,z:-34,s:1.2,f:"baie",q:"Votre téléphone réglé pour l'immersion en anglais : trois applis et une routine de 10 minutes par jour.",p:"3 000 F, une seule fois",b:"Réserver",u:wa("le pack Sunny English"),r:"../Sunny-English.pdf"}];
 const SERV=[["Pack Nika","Android : YouTube sans publicité, pubs bloquées dans tout le téléphone, Duolingo en énergie illimitée.","5 000 F","le Pack Nika (Android)"],["Pack Lite","iPhone : YouTube sans publicité, sans jailbreak ni ordinateur, pubs bloquées dans les applis et les jeux.","5 000 F","le Pack Lite (iPhone)"],["Sunny English","Android et iPhone : trois applis réglées et une routine de 10 minutes par jour.","3 000 F","le pack Sunny English"]];
+const ORDRE=[0,6,3,2,1,5,4,7],suiv=d=>ORDRE[(Math.max(0,ORDRE.indexOf(choix))+d+8)%8];
 const $=i=>document.getElementById(i);
 const rang=(n,q,p,b,u,c,i)=>`<div class="l" style="--gold:${c||"#f3ead8"}"><h3>${i?`<img src="icones/${i}.png" alt="" width="44" height="44">`:""}${n}</h3><p>${q}</p><p class="p">${p}</p><a class="go" href="${u}">${b}</a></div>`;
-$("la").innerHTML=ILES.slice(0,6).map(i=>rang(i.n,i.q,i.p,i.b,i.u,i.c,i.i)).join("");
-$("ls").innerHTML=SERV.map(s=>rang(s[0],s[1],s[2],"Réserver",wa(s[3]))).join("");
+$("la").innerHTML=ORDRE.filter(k=>k<6).map(k=>ILES[k]).map(i=>rang(i.n,i.q,i.p,i.b,i.u,i.c,i.i)).join("");
+$("ls").innerHTML=SERV.map((s,k)=>rang(s[0],s[1],s[2],"Réserver",wa(s[3]),k<2?"#ff8b9c":"")).join("");
 $("ls").previousElementSibling.previousElementSibling.id="services";
 $("noms").innerHTML=ILES.map((i,k)=>`<button class="ile" data-k="${k}" style="--gold:${i.c}">${i.n}</button>`).join("");
 const noms=[...document.querySelectorAll(".ile")];
 const calme=matchMedia("(prefers-reduced-motion:reduce)").matches;
 let choix=-1,minuteur;
+// Visite guidée : ScoreUp, Sans pub puis Tone Dial, jusqu'au premier geste
+const VISITE=[0,6,3];let pasV=-1,horV,visite=MODELE===2&&!calme;
+function finVisite(){visite=false;clearTimeout(horV);$("pas").hidden=true}
+function avancer(){if(!visite)return;if(scrollY>innerHeight*.4||document.hidden){horV=setTimeout(avancer,3000);return}
+  pasV=(pasV+1)%3;montrer(VISITE[pasV],true);$("pas").hidden=false;setTimeout(()=>[...$("pas").children].forEach((e,k)=>{e.className=k<pasV?"fait":""}),0);setTimeout(()=>visite&&$("pas").children[pasV].classList.add("ici"),450);horV=setTimeout(avancer,8600)}
+self.essaiVisite=v=>{finVisite();if(v){visite=true;pasV=-1;avancer()}else montrer(-1)};
+$("mer").addEventListener("pointerdown",()=>{if(visite)finVisite()},true);
 
-function montrer(k){
+function montrer(k,auto){
+  if(!auto)finVisite();
   choix=k;document.body.classList.add("part");clearTimeout(minuteur);
   minuteur=setTimeout(()=>{
     $("accueil").hidden=k>=0;$("fiche").hidden=k<0;if(k<0)$("txt").style.removeProperty("--gold");
     if(k>=0){const i=ILES[k];$("nom").textContent=i.n;$("icone").hidden=!i.i;if(i.i)$("icone").src=`icones/${i.i}.png`;$("txt").style.setProperty("--gold",i.c);$("quoi").textContent=i.q;$("prix").textContent=i.p;
-      $("ouvrir").textContent=i.b;$("ouvrir").href=i.u;$("plus").hidden=!i.r;$("plus").href=i.r||"#";$("plus").textContent=i.f==="spirale"?"En savoir plus":"Voir la brochure"}
+      $("ouvrir").textContent=i.b;$("ouvrir").href=i.u;$("plus").hidden=!i.r;$("plus").href=i.r||"#";$("plus").textContent=i.f==="spirale"?"Écouter l'aperçu":"Voir la brochure";if(i.f==="spirale"&&os==="ios"){$("prix").textContent="Sur Android uniquement, 1 000 F une seule fois";$("ouvrir").textContent="Écouter l'aperçu";$("ouvrir").href="#tone-dial";$("plus").hidden=true}}
     document.body.classList.remove("part")},calme?0:420);
-  if(k>=0&&self.TLM)TLM("ile",ILES[k].n);
+  if(k>=0&&!auto&&self.TLM)TLM("ile",ILES[k].n);
   if(self.voler)voler(k);
 }
 noms.forEach(b=>b.onclick=()=>montrer(+b.dataset.k));
-$("av").onclick=()=>montrer((choix+6)%7);$("ap").onclick=()=>montrer((choix+1)%7);$("haut").onclick=()=>montrer(-1);
+$("av").onclick=()=>montrer(suiv(-1));$("ap").onclick=()=>montrer(suiv(1));$("haut").onclick=()=>montrer(-1);
+document.querySelectorAll("#besoins button").forEach(b=>b.onclick=()=>montrer(+b.dataset.k));
 addEventListener("keydown",e=>{if(scrollY>innerHeight*.5)return;
-  if(e.key==="ArrowRight")montrer((choix+1)%7);else if(e.key==="ArrowLeft")montrer(choix<0?6:(choix+6)%7);else if(e.key==="Escape"&&choix>=0)montrer(-1)});
+  if(e.key==="ArrowRight")montrer(choix<0?0:suiv(1));else if(e.key==="ArrowLeft")montrer(choix<0?7:suiv(-1));else if(e.key==="Escape"&&choix>=0)montrer(-1)});
+
+
+// ---------- Démonstration « sans pub » ----------
+const os=/iPhone|iPad|iPod/.test(navigator.userAgent)||(/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1)?"ios":/Android/.test(navigator.userAgent)?"android":"";
+if(os){const p=document.querySelector(`.pk[data-os=${os}]`);p.insertAdjacentHTML("afterbegin",'<p class="toi">Pour votre appareil</p>');p.parentNode.prepend(p)}
+let touche=false;const net=v=>{$("ecr").classList.toggle("net",v);$("sans").setAttribute("aria-pressed",v);$("avec").setAttribute("aria-pressed",!v)};
+$("avec").onclick=()=>{touche=true;net(false)};$("sans").onclick=()=>{touche=true;net(true)};
+new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){o.disconnect();setTimeout(()=>touche||net(true),1500)}},{threshold:.6}).observe($("ecr"));
+if(os==="ios"){$("tdl").innerHTML='<a class="alt" href="#liste">Voir les applis pour iPhone</a>';$("tdn").textContent="Tone Dial fonctionne sur Android uniquement. Ouvrez cette page depuis un téléphone Android pour l'essayer."}
+
+// ---------- Aperçu de Tone Dial : la mélodie est calculée sur l'appareil ----------
+const DUR=19.2,PAR=["La ville s'endort, la mer s'allume","Je garde le son, je coupe le reste","Pas de réseau, pas de coupure","Juste la musique, jusqu'au matin"];
+let ac,son,src,filtre,echo,ana,parti=0,ou=0,joue=false,ligne=-1;
+async function composer(){
+  const sr=32000,o=new OfflineAudioContext(1,sr*DUR,sr),n=(f,t,d,v,type)=>{const g=o.createGain(),k=o.createOscillator();k.type=type;k.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.012);g.gain.exponentialRampToValueAtTime(.0008,Math.min(t+d,DUR-.01));k.connect(g).connect(o.destination);k.start(t);k.stop(Math.min(t+d,DUR))};
+  const F=m=>440*2**((m-69)/12),A=[[57,60,64,69],[53,57,60,65],[48,55,60,64],[55,59,62,67]],MEL=[76,0,74,72,0,69,72,74,72,0,69,67,0,65,67,69,67,0,72,76,0,74,72,67,71,0,74,79,0,76,74,71];
+  for(let b=0;b<8;b++){const t=b*2.4,a=A[b%4];a.forEach(m=>n(F(m),t,2.5,.05,"triangle"));for(let k=0;k<4;k++){n(F(a[0]-12),t+k*.6,.5,.17,"sine");n(F(a[(k*2+1)%4]+12),t+k*.6+.3,.7,.045,"sine")}
+    for(let k=0;k<8;k++){const m=MEL[(b%4)*8+k];if(m)n(F(m),t+k*.3,b<4?.8:1.1,.085,"triangle")}
+    for(let k=0;k<4;k++){const g=o.createGain(),q=o.createOscillator(),s=t+k*.6;q.frequency.setValueAtTime(120,s);q.frequency.exponentialRampToValueAtTime(42,s+.13);g.gain.setValueAtTime(.24,s);g.gain.exponentialRampToValueAtTime(.001,s+.22);q.connect(g).connect(o.destination);q.start(s);q.stop(s+.24)}}
+  return o.startRendering()}
+async function lire(){
+  if(!ac){ac=new(self.AudioContext||self.webkitAudioContext)();filtre=ac.createBiquadFilter();filtre.type="lowshelf";filtre.frequency.value=170;ana=ac.createAnalyser();ana.fftSize=128;
+    const c=ac.createConvolver(),L=ac.sampleRate*1.8|0,b=ac.createBuffer(2,L,ac.sampleRate);for(let k=0;k<2;k++){const d=b.getChannelData(k);for(let i=0;i<L;i++)d[i]=(Math.random()*2-1)*(1-i/L)**3}c.buffer=b;echo=ac.createGain();echo.gain.value=0;
+    const v=ac.createGain();v.gain.value=.75;filtre.connect(v);filtre.connect(c).connect(echo).connect(v);v.connect(ana);ana.connect(ac.destination);regler()}
+  ac.resume();son=son||await composer();src=ac.createBufferSource();src.buffer=son;src.loop=true;src.connect(filtre);src.start(0,ou);parti=ac.currentTime-ou;joue=true;bouton();requestAnimationFrame(suivreSon)}
+function pause(){ou=temps();src&&src.stop();src=null;joue=false;bouton()}
+const temps=()=>joue?(ac.currentTime-parti)%DUR:ou;
+const bouton=()=>{$("ico").setAttribute("d",joue?"M6 4h4.500v16H6zM13.500 4H18v16h-4.500z":"M7 4l13 8-13 8z");$("jouer").setAttribute("aria-label",joue?"Pause":"Écouter")};
+const regler=()=>{if(!ac)return;const on=i=>$(i).getAttribute("aria-pressed")==="true";filtre.gain.value=on("basses")?11:0;echo.gain.value=on("espace")?.55:0};
+let charge=false;$("jouer").onclick=async()=>{if(charge)return;if(joue)return pause();charge=true;try{await lire();if(self.TLM)TLM("clic","Tone Dial / Aperçu écouté")}catch(e){$("par").textContent="La lecture n'est pas disponible dans ce navigateur."}charge=false};
+for(const i of["basses","espace"])$(i).onclick=()=>{$(i).setAttribute("aria-pressed",$(i).getAttribute("aria-pressed")!=="true");regler()};
+$("pos").oninput=e=>{const t=e.target.value/1000*DUR*.999;if(joue){src.stop();ou=t;src=ac.createBufferSource();src.buffer=son;src.loop=true;src.connect(filtre);src.start(0,ou);parti=ac.currentTime-ou}else{ou=t;ecranSon()}};
+const cx=$("cad").getContext("2d"),bandes=new Uint8Array(64);
+function ecranSon(){const t=temps(),l=Math.min(3,t/4.8|0);if(l!==ligne){ligne=l;const p=$("par");p.children[0].textContent=PAR[l];p.children[1].textContent=PAR[(l+1)%4]}
+  $("par").children[0].style.setProperty("--k",Math.min(100,(t%4.8)/4.2*100)+"%");$("pos").value=t/DUR*1000;
+  if(ana)ana.getByteFrequencyData(bandes);const g=cx;g.clearRect(0,0,336,336);g.lineCap="round";
+  for(let k=0;k<60;k++){const a=k/60*6.2832-1.5708,on=k/60<=t/DUR&&t>0;g.strokeStyle=on?"#f2b544":"#5a4a2b";g.lineWidth=5;g.beginPath();g.moveTo(168+Math.cos(a)*142,168+Math.sin(a)*142);g.lineTo(168+Math.cos(a)*156,168+Math.sin(a)*156);g.stroke()}
+  g.lineWidth=13;g.strokeStyle="#f2b544";g.beginPath();g.arc(168,168,118,0,7);g.stroke();g.strokeStyle="#edeff4";g.lineWidth=12;
+  [.35,.62,1,.72,.42].forEach((h,k)=>{const e=joue?.35+bandes[2+k*3]/255*.95:h*.8,y=70*e;g.beginPath();g.moveTo(168+(k-2)*27,168-y);g.lineTo(168+(k-2)*27,168+y);g.stroke()})}
+function suivreSon(){ecranSon();if(joue)requestAnimationFrame(suivreSon)}
+ecranSon();document.addEventListener("visibilitychange",()=>{if(document.hidden&&joue)pause()});
 
 // ---------- Relief, calculé sur l'appareil : aucune image à télécharger ----------
 const fr=x=>x-Math.floor(x),mix=(a,b,t)=>a+(b-a)*t,sat=x=>x<0?0:x>1?1:x,ss=(a,b,x)=>{x=sat((x-a)/(b-a));return x*x*(3-2*x)};
@@ -175,6 +375,7 @@ function relief(f,u,v,g){
   else if(f==="spirale"){const a=Math.atan2(wy,wx),r=fr(d*2.3-a/6.2832);m=ss(.82,.2,d);h=m*(.28+F*.3)+m*(1-Math.abs(r*2-1))**1.6*(1.25-d)*(1+R*.5)}
   else if(f==="trio"){h=0;for(const[a,b,r,k]of[[-.38,.2,.5,1.5],[.36,.34,.42,1.1],[.14,-.4,.48,1.9]]){const e=bosse(wx,wy,a,b,r);h+=e*(.3+F*.4)+e*e*k*(.35+R)}m=sat(h)}
   else if(f==="volcan"){const o=Math.hypot(u,v),e=mix(d,o,.75);m=ss(.86,.08,d);h=m*(.3+F*.3)+Math.max(0,1-e*1.45)**1.4*(2.7+R*1.1);h=mix(h,1.35+F*.2,ss(.2,.12,o+(F-.5)*.05))}
+  else if(f==="dome"){m=ss(.74,.12,d);h=m*(.42+F*.5)+m*R*.55}
   else{const e=Math.abs(wy+.28-wx*wx*.9);m=ss(.4,.02,e)*ss(.98,.6,Math.abs(wx));h=m*(.3+F*.5)+m*m*R*1.5*ss(.15,-.6,wy)-.75*ss(.36,.7,e)}
   const l=Math.hypot(u,v)+(F-.5)*.16;
   return h-.2-1.1*ss(f==="baie"?.72:.6,.97,l);
@@ -187,7 +388,8 @@ function secours(){noms.forEach((b,k)=>{b.classList.add("vu");b.style.transform=
 
 function lancer(){
 // logos officiels des applis, sans leur fond
-const LOGOS={"0": "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB2aWV3Qm94PSIwIDAgNTEyIDUxMiI+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTAwIDEwMCkgc2NhbGUoMTMpIiBmaWxsPSJub25lIiBzdHJva2Utd2lkdGg9IjIuMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48Y2lyY2xlIGN4PSI0LjIiIGN5PSI0LjUiIHI9IjIuOSIgZmlsbD0iI2YyYjMzZCIvPjxwYXRoIGQ9Ik0yLjkgNC42bDEgMSAxLjctMiIgc3Ryb2tlPSIjMTYyMzNmIiBzdHJva2Utd2lkdGg9IjEiLz48ZyBzdHJva2U9IiM3Yzk3ZmYiPjxjaXJjbGUgY3g9IjQuMiIgY3k9IjEyIiByPSIyLjIiIHN0cm9rZS13aWR0aD0iMiIvPjxjaXJjbGUgY3g9IjQuMiIgY3k9IjE5LjUiIHI9IjIuMiIgc3Ryb2tlLXdpZHRoPSIyIi8+PHBhdGggZD0iTTEwLjIgNC41SDIxLjJNMTAuMiAxMkgxOC42TTEwLjIgMTkuNUgxNi40Ii8+PC9nPjwvZz48L3N2Zz4=",
+const LOGOS={"6":"data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB2aWV3Qm94PSIwIDAgNTEyIDUxMiI+PHBhdGggZD0iTTI1NiA2MGwxNjAgNTh2MTIyYzAgMTAwLTY4IDE3NC0xNjAgMjEyQzE2NCA0MTQgOTYgMzQwIDk2IDI0MFYxMTh6IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZjhiOWMiIHN0cm9rZS13aWR0aD0iMzIiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cGF0aCBkPSJNMjE2IDE3MmwxMTIgNzItMTEyIDcyeiIgZmlsbD0iI2ZiZjdlZSIgc3Ryb2tlPSIjZmJmN2VlIiBzdHJva2Utd2lkdGg9IjE2IiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PC9zdmc+","7":"data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB2aWV3Qm94PSIwIDAgNTEyIDUxMiI+PGcgc3Ryb2tlPSIjZjNlYWQ4IiBzdHJva2Utd2lkdGg9IjMwIiBzdHJva2UtbGluZWNhcD0icm91bmQiPjxwYXRoIGQ9Ik00MTIgMjU2TDQ2MCAyNTYiLz48cGF0aCBkPSJNMzY2IDM2Nkw0MDAgNDAwIi8+PHBhdGggZD0iTTI1NiA0MTJMMjU2IDQ2MCIvPjxwYXRoIGQ9Ik0xNDYgMzY2TDExMiA0MDAiLz48cGF0aCBkPSJNMTAwIDI1Nkw1MiAyNTYiLz48cGF0aCBkPSJNMTQ2IDE0NkwxMTIgMTEyIi8+PHBhdGggZD0iTTI1NiAxMDBMMjU2IDUyIi8+PHBhdGggZD0iTTM2NiAxNDZMNDAwIDExMiIvPjwvZz48Y2lyY2xlIGN4PSIyNTYiIGN5PSIyNTYiIHI9IjkyIiBmaWxsPSIjZjJiMzNkIi8+PC9zdmc+",
+"0": "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB2aWV3Qm94PSIwIDAgNTEyIDUxMiI+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTAwIDEwMCkgc2NhbGUoMTMpIiBmaWxsPSJub25lIiBzdHJva2Utd2lkdGg9IjIuMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48Y2lyY2xlIGN4PSI0LjIiIGN5PSI0LjUiIHI9IjIuOSIgZmlsbD0iI2YyYjMzZCIvPjxwYXRoIGQ9Ik0yLjkgNC42bDEgMSAxLjctMiIgc3Ryb2tlPSIjMTYyMzNmIiBzdHJva2Utd2lkdGg9IjEiLz48ZyBzdHJva2U9IiM3Yzk3ZmYiPjxjaXJjbGUgY3g9IjQuMiIgY3k9IjEyIiByPSIyLjIiIHN0cm9rZS13aWR0aD0iMiIvPjxjaXJjbGUgY3g9IjQuMiIgY3k9IjE5LjUiIHI9IjIuMiIgc3Ryb2tlLXdpZHRoPSIyIi8+PHBhdGggZD0iTTEwLjIgNC41SDIxLjJNMTAuMiAxMkgxOC42TTEwLjIgMTkuNUgxNi40Ii8+PC9nPjwvZz48L3N2Zz4=",
  "1": "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB2aWV3Qm94PSIwIDAgNTEyIDUxMiI+PGNpcmNsZSBjeD0iMjU2IiBjeT0iMjU2IiByPSIxNTYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZiZjdlZSIgc3Ryb2tlLXdpZHRoPSIyNCIvPjxwYXRoIGQ9Ik0yNTYgNzZ2NDBNMjU2IDM5NnY0ME03NiAyNTZoNDBNMzk2IDI1Nmg0MCIgc3Ryb2tlPSIjZmJmN2VlIiBzdHJva2Utd2lkdGg9IjIwIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJNMjU2IDExMmw0OCAxNDRoLTk2WiIgZmlsbD0iI2YyYjcwNSIvPjxwYXRoIGQ9Ik0yNTYgNDAwbC00OC0xNDRoOTZaIiBmaWxsPSIjZmJmN2VlIi8+PGNpcmNsZSBjeD0iMjU2IiBjeT0iMjU2IiByPSI2NiIgZmlsbD0iIzFlMmY0YSIgc3Ryb2tlPSIjZmJmN2VlIiBzdHJva2Utd2lkdGg9IjgiLz48cGF0aCBkPSJNMjUxIDE5OHE3LTE0IDE5LTEycS05IDUtOCAxNFoiIGZpbGw9IiMxZTJmNGEiLz48cGF0aCBkPSJNMjE2IDI2MnEwLTM2IDQwLTM2dDQwIDM2cTAgMjgtNDAgMzJxLTQwLTQtNDAtMzJaIiBmaWxsPSIjZjdmN2Y0Ii8+PGVsbGlwc2UgY3g9IjI0MiIgY3k9IjI1NiIgcng9IjYuNSIgcnk9IjguNSIgZmlsbD0iIzE0MjEyYiIvPjxlbGxpcHNlIGN4PSIyNzAiIGN5PSIyNTYiIHJ4PSI2LjUiIHJ5PSI4LjUiIGZpbGw9IiMxNDIxMmIiLz48Y2lyY2xlIGN4PSIyNDQuMyIgY3k9IjI1Mi42IiByPSIyLjQiIGZpbGw9IiNmZmYiLz48Y2lyY2xlIGN4PSIyNzIuMyIgY3k9IjI1Mi42IiByPSIyLjQiIGZpbGw9IiNmZmYiLz48cGF0aCBkPSJNMjQ3IDI3MnE5LTUgMTggMGwtOSAxMFoiIGZpbGw9IiNmMDhhMjQiLz48cGF0aCBkPSJNMjIwIDI5NnEzNiAxOCA3MiAwbC0zIDEwcS0zMyAxNC02NiAwWiIgZmlsbD0iI2YyYjcwNSIvPjwvc3ZnPg==",
  "2": "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB2aWV3Qm94PSIwIDAgNTEyIDUxMiI+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTAwIDEwMCkgc2NhbGUoMTMpIiBmaWxsPSJub25lIiBzdHJva2Utd2lkdGg9IjIuMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48ZyBzdHJva2U9IiMzZmQxYjAiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAuMyAwLjYpIj48cmVjdCB4PSIyIiB5PSI2LjUiIHdpZHRoPSIxOSIgaGVpZ2h0PSIxMy41IiByeD0iMyIvPjxwYXRoIGQ9Ik0yMSAxMC40aC00LjJhMi44IDIuOCAwIDAgMCAwIDUuNkgyMSIvPjxwYXRoIGQ9Ik00LjYgNi41TDE1LjQgMi41bDEuOSA0Ii8+PC9nPjxjaXJjbGUgY3g9IjE3LjEiIGN5PSIxMy44IiByPSIxLjE1IiBmaWxsPSIjZjJiMzNkIi8+PC9nPjwvc3ZnPg==",
  "4": "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB2aWV3Qm94PSIwIDAgNTEyIDUxMiI+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTAwIDEwMCkgc2NhbGUoMTMpIiBmaWxsPSJub25lIiBzdHJva2Utd2lkdGg9IjIuMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48ZyBzdHJva2U9IiNhNzk3ZmYiPjxwYXRoIGQ9Ik0xMS42IDQuMkE4LjIgOC4yIDAgMSAwIDE4LjcgMTYuNSIvPjxwYXRoIGQ9Ik0xMS42IDEyLjRWNC4yTTExLjYgMTIuNEw0LjUgMTYuNU0xMS42IDEyLjRMMTguNyAxNi41Ii8+PC9nPjxwYXRoIGQ9Ik0xMy41IDExLjNWMi45QTguNCA4LjQgMCAwIDEgMjAuNzcgMTUuNXoiIGZpbGw9IiNmMmIzM2QiIHN0cm9rZT0iI2YyYjMzZCIgc3Ryb2tlLXdpZHRoPSIwLjciLz48L2c+PC9zdmc+",
@@ -200,8 +402,9 @@ const AMB={base:[.030,.068,.145,.165,.215,.315,.95,.52,.28,2.9,1.72,.92,.17,.25,
  spirale:[.06,.05,.09,.36,.22,.14,1.1,.58,.18,3.3,1.7,.65,.25,.19,.21,.10,.16,.13,1],
  trio:[.045,.03,.12,.25,.18,.39,.85,.42,.62,2.0,1.2,1.65,.21,.18,.43,.08,.13,.28,1.2],
  volcan:[.012,.014,.022,.10,.085,.09,.62,.27,.10,1.3,.64,.35,.13,.14,.18,.03,.07,.09,1.2],
+ dome:[.035,.040,.10,.26,.17,.24,1.0,.50,.36,2.3,1.35,1.05,.20,.22,.38,.03,.17,.22,1.2],
  baie:[.008,.018,.045,.05,.085,.16,.42,.32,.24,.75,.66,.68,.11,.155,.25,.03,.11,.15,1.7]};
-if(cv.clientHeight>cv.clientWidth*1.15)[[.4,6.5],[-5.4,-7],[5.6,-9.5],[-1.6,-21],[-7.4,-33],[7.4,-31],[0,-47]].forEach((p,k)=>{ILES[k].x=p[0];ILES[k].z=p[1]}); // écran en hauteur : archipel plus étroit
+if(cv.clientHeight>cv.clientWidth*1.15)[[-2.4,7],[5.6,-15],[-6.2,-25],[5.2,-1.5],[-7.6,-40],[7,-31],[-5.2,-11],[2.6,-45]].forEach((p,k)=>{ILES[k].x=p[0];ILES[k].z=p[1]}); // écran en hauteur : archipel plus étroit
 const L=11,N=136,T=256,HT=1.0; // taille d'un carré d'île, maillage, texture
 const SOL=(()=>{const v=[-.66,.30,-.69],n=Math.hypot(...v);return v.map(a=>a/n)})();
 const commun=`precision highp float;uniform vec3 S,cam,Zc,Hc,Cs,Is,Ia,Es;uniform float brume;
@@ -263,6 +466,12 @@ uniform vec3 col;uniform float mien;varying vec3 w,q;void main(){vec3 n=normaliz
 const pFais=prog(`attribute vec2 a;uniform mat4 M;uniform vec3 o;uniform float ang;varying vec2 t;void main(){t=a;float l=a.x*9.,e=a.y*(.05+a.x*.8);float c=cos(ang),s=sin(ang);
  gl_Position=M*vec4(o+vec3(l*c-e*s,-a.x*.35,l*s+e*c),1.);}`,`precision mediump float;varying vec2 t;void main(){float i=pow(1.-t.x,1.6)*pow(1.-abs(t.y),1.5)*.42;gl_FragColor=vec4(vec3(1.,.82,.52)*i,1.);}`,["a"]);
 
+// bouclier de l'île Sans pub : les annonces s'y écrasent et l'onde se propage
+const pDome=prog(`attribute vec3 a;uniform mat4 M;uniform vec3 o;uniform float r;varying vec3 n,w;void main(){n=a;w=o+a*r*vec3(1.,.92,1.);gl_Position=M*vec4(w,1.);}`,`precision highp float;uniform vec3 cam;uniform vec4 I[6];uniform float br;varying vec3 n,w;
+void main(){vec3 v=normalize(cam-w),m=normalize(n);float f=pow(1.-abs(dot(v,m)),2.6);vec3 c=vec3(1.,.62,.68)*(f*.50+.018);
+ for(int i=0;i<6;i++){float g=acos(clamp(dot(m,I[i].xyz),-1.,1.)),e=I[i].w;if(e>0.){c+=vec3(1.,.55,.60)*(exp(-pow((g-e*1.15)*13.,2.))*1.1+exp(-g*g*110.)*.6*(1.-e))*(1.-e)*(1.-e);}}
+ gl_FragColor=vec4(c*smoothstep(0.,.07,m.y+.02)*exp(-pow(length(cam-w)*br*.8,1.7)),1.);}`,["a"]);
+
 const tampon=(d,t=gl.ARRAY_BUFFER)=>{const b=gl.createBuffer();gl.bindBuffer(t,b);gl.bufferData(t,d,gl.STATIC_DRAW);return b};
 const lier=(i,b,n)=>{gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.enableVertexAttribArray(i);gl.vertexAttribPointer(i,n,gl.FLOAT,false,0,0)};
 const texture=(d,n,rep,mip)=>{const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,n,n,0,gl.RGBA,gl.UNSIGNED_BYTE,d);const r=rep?gl.REPEAT:gl.CLAMP_TO_EDGE;
@@ -285,7 +494,7 @@ const carre=tampon(new Float32Array([-1,-1,1,-1,-1,1,-1,1,1,-1,1,1]));
 const image=c=>{const x=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,x);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,c);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,false);
   for(const[a,b]of[[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE],[gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR]])gl.texParameteri(gl.TEXTURE_2D,a,b);gl.generateMipmap(gl.TEXTURE_2D);return x};
 const toile=n=>{const c=document.createElement("canvas");c.width=c.height=n;return[c,c.getContext("2d")]};
-function placerLogo(i){const R={pic:[1.45,1.75],atoll:[1.62-i.top,2.0],terrasses:[1.15,1.75],spirale:[1.15,1.45],trio:[3.1-i.top,1.85],volcan:[1.35,1.95]}[i.f];if(!R)return;
+function placerLogo(i){const R={pic:[1.45,1.75],atoll:[1.62-i.top,2.0],terrasses:[1.15,1.75],spirale:[1.15,1.45],trio:[3.1-i.top,1.85],volcan:[1.35,1.95],dome:[1.25,1.75],baie:[1.5,1.7]}[i.f];if(!R)return;
   i.lg=[i.sx??i.x,i.top+R[0],i.sz??i.z];i.tl=R[1];i.ec=1;i.lc=[1,3,5].map(a=>(parseInt(i.c.slice(a,a+2),16)/255)**2.2)}
 async function chargerLogos(){for(const k in LOGOS){const i=ILES[k],m=new Image();m.src=LOGOS[k];try{await m.decode()}catch(e){continue}
   const[c,x]=toile(512);x.drawImage(m,64,64,384,384);
@@ -356,14 +565,18 @@ const FORMES={tour,
   f([-b,1,-b],[b,1,-b],[b,1,b],[-b,1,b],[0,1,0]);f([-b,0,b],[b,0,b],[b,1,b],[-b,1,b],[0,0,1]);f([-b,0,-b],[b,0,-b],[b,1,-b],[-b,1,-b],[0,0,-1]);f([b,0,-b],[b,0,b],[b,1,b],[b,1,-b],[1,0,0]);f([-b,0,-b],[-b,0,b],[-b,1,b],[-b,1,-b],[-1,0,0]);return geo(a,n)})(),
  pointe:(()=>{const a=[],n=[];[[[0,1,0],[0,0,1],[1,1,1]],[[0,1,0],[0,0,-1],[1,1,-1]],[[0,-.2,0],[0,0,1],[0,-1,.3]],[[0,-.2,0],[0,0,-1],[0,-1,-.3]]].forEach(([p,q,m])=>{a.push(...p,...q,1,0,0);for(let i=0;i<3;i++)n.push(...m)});return geo(a,n)})()};
 
+const dome=(()=>{const a=[],A=36,B=12,p=(i,j)=>{const t=i/A*6.2832,q=j/B*1.5708;return[Math.cos(t)*Math.cos(q),Math.sin(q),Math.sin(t)*Math.cos(q)]};for(let j=0;j<B;j++)for(let i=0;i<A;i++)a.push(...p(i,j),...p(i+1,j),...p(i+1,j+1),...p(i,j),...p(i+1,j+1),...p(i,j+1));return{a:tampon(new Float32Array(a)),c:a.length/3}})();
+const hasard=n=>{const s=Math.sin(n*127.1)*43758.5453;return s-Math.floor(s)},RD=4.15;
+const annonces=t=>{const D=ILES[6],R=RD*D.s;return[0,1,2,3,4,5].map(k=>{const x=t*.17+k/6,c=Math.floor(x),p=x-c,a=hasard(c*7+k)*6.2832,e=.35+hasard(c*3+k*11)*.75,d=[Math.cos(a)*Math.cos(e),Math.sin(e),Math.sin(a)*Math.cos(e)],q=p<.66?R+(1-p/.66)*5.5:0;
+  return{d,q,a,ap:ss(0,.18,p),o:[D.x+d[0]*q,d[1]*q*.92-.14,D.z+d[2]*q],e:p<.66?0:(p-.66)/.34}})};
 // ---------- Caméra ----------
 const sub=(a,b)=>a.map((x,i)=>x-b[i]),dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],cro=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],nor=a=>{const l=Math.hypot(...a);return a.map(x=>x/l)};
 let w=1,h=1,qVol=1,qPose=1,enVol=false,tir=0,de,vers,av=1,duree=1,M=new Float32Array(16),base;
 const pose=k=>{const por=h/w;
-  if(k<0)return por>1?{c:[0,0,-16],d:56,e:.43,a:0,y:-.36,x:0,l:AMB.base}:{c:[0,0,-10],d:34,e:.29,a:0,y:-.02,x:.30,l:AMB.base};
-  const i=ILES[k];return{c:[i.x,i.top*.30+(i.f==="baie"?0:i.f==="pic"?1.15:.75),i.z],d:(por>1?18:14)*i.s*(i.f==="pic"?1.1:1)*(i.f==="baie"?.74:1),e:.33,a:[-.12,-.5,.45,-.3,-.45,.5,.15][k],y:por>1?-.36:-.10,x:por>1?0:.3,l:AMB[i.f]}};
+  if(k<0)return por>1?{c:[0,0,-16],d:60,e:.44,a:0,y:-.26,x:0,l:AMB.base}:{c:[0,0,-10],d:37,e:.29,a:0,y:-.02,x:.30,l:AMB.base};
+  const i=ILES[k];return{c:[i.x,i.top*.30+(i.f==="baie"?0:i.f==="pic"?1.15:.75),i.z],d:(por>1?18:14)*(i.f==="dome"?1.12:1)*i.s*(i.f==="pic"?1.1:1)*(i.f==="baie"?.74:1),e:.33,a:[-.12,-.5,.45,.3,-.45,.5,-.25,.15][k],y:por>1?-.36:-.10,x:por>1?0:.3,l:AMB[i.f]}};
 let etat;
-self.voler=k=>{de={...etat,a:etat.a+tir};tir=0;vers=pose(k);av=0;duree=calme?.001:k<0?2.6:2.9;if(calme)dessiner(performance.now())};
+self.voler=k=>{de={...etat,a:etat.a+tir};tir=0;vers=pose(k);av=0;duree=calme?.001:k<0?2.4:2.5;if(calme)dessiner(performance.now())};
 function suivre(dt,t){
   if(!vers)etat=vers=de=pose(-1);
   av=Math.min(1,av+dt/duree);const e=av<.5?4*av**3:1-(-2*av+2)**3/2,m=(a,b)=>mix(a,b,e),s=Math.sin(Math.PI*e);
@@ -387,15 +600,17 @@ function dessiner(ms){
   for(const i of ILES){gl.uniform3f(u.pos,i.x,i.z,L*i.s);if(i.lt){gl.uniform3f(u.Lp,i.lg[0],i.lg[1],i.lg[2]);gl.uniform3f(u.Lc,...i.lc.map(v=>v*4.6*i.ec))}else gl.uniform3f(u.Lc,0,0,0);gl.uniform1f(u.lave,i.f==="volcan"?1:0);gl.uniform1f(u.strate,i.f==="terrasses"?i.s:0);gl.uniform1f(u.tps,t);tex(u.N,0,i.t);lier(1,i.h,1);gl.drawElements(gl.TRIANGLES,gT.c,gl.UNSIGNED_SHORT,0)}
   u=util(pTour,br);for(const b of objets){const f=FORMES[b.g],e=[...b.e];const a=b.r;
     if(b.vif){const k=+b.vif[3];e[1]=.25+.85*Math.abs(Math.sin(t*(.9+k*.13)+k*1.7))*(1-Math.abs(k-4)*.13)}
-    gl.uniform3fv(u.o,b.o);gl.uniform3fv(u.e,e);gl.uniform1f(u.r,a);gl.uniform3fv(u.col,b.c);gl.uniform1f(u.mien,b.m);lier(0,f.a,3);lier(1,f.n,3);gl.drawArrays(gl.TRIANGLES,0,f.c)}gl.disableVertexAttribArray(1);
+    gl.uniform3fv(u.o,b.o);gl.uniform3fv(u.e,e);gl.uniform1f(u.r,a);gl.uniform3fv(u.col,b.c);gl.uniform1f(u.mien,b.m);lier(0,f.a,3);lier(1,f.n,3);gl.drawArrays(gl.TRIANGLES,0,f.c)}
+  const an=annonces(t);{const f=FORMES.boite;lier(0,f.a,3);lier(1,f.n,3);an.forEach((n,k)=>{if(!n.q)return;gl.uniform3fv(u.o,n.o);gl.uniform3f(u.e,.62*n.ap,.36*n.ap,.05);gl.uniform1f(u.r,Math.atan2(base.cam[0]-n.o[0],base.cam[2]-n.o[2])+Math.sin(t*1.3+k)*.35);gl.uniform3f(u.col,1,.74,.16);gl.uniform1f(u.mien,.55);gl.drawArrays(gl.TRIANGLES,0,f.c)})}gl.disableVertexAttribArray(1);
   u=util(pMer,br);gl.uniform1f(u.tps,t);gl.uniform3f(u.onde,ILES[3].x,ILES[3].z,choix===3?.26:.10);tex(u.B,1,tBruit);tex(u.F,0,tFond);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,gM.q);lier(0,gM.p,2);gl.drawElements(gl.TRIANGLES,gM.c,gl.UNSIGNED_SHORT,0);
   u=util(pCiel,br);gl.uniform3fv(u.X,base.X);gl.uniform3fv(u.Y,base.Y);gl.uniform3fv(u.Z,base.Z);gl.uniform1f(u.tps,t);tex(u.B,1,tBruit);lier(0,plein,2);gl.drawArrays(gl.TRIANGLES,0,3);
   gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE);gl.depthMask(false);
   u=util(pLum,br);gl.uniform1f(u.tps,t);gl.uniform1f(u.ech,cv.height*base.f*.5);lier(0,bLa,4);lier(1,bLb,4);gl.uniform1f(u.gain,etat.l[18]);gl.uniform1f(u.flux,0);gl.drawArrays(gl.POINTS,0,nL);lier(0,bCa,4);lier(1,bCb,4);gl.uniform1f(u.gain,1);gl.uniform1f(u.flux,1);gl.drawArrays(gl.POINTS,0,nC);gl.disableVertexAttribArray(1);
   u=util(pFais,br);gl.uniform3f(u.o,phare[0],phare[1]+.6,phare[2]);lier(0,fais,2);for(const a of[0,Math.PI]){gl.uniform1f(u.ang,t*.55+a);gl.drawArrays(gl.TRIANGLES,0,96)}
   dessinerLogos(t,dt,br);
-  const pris=[];ILES.forEach((i,k)=>{const b=noms[k],p=ecran(i.lg?[i.lg[0],i.lg[1]+i.tl*.82,i.lg[2]]:[i.x,i.top+.25,i.z]),l=b.offsetWidth;let x=Math.max(6,Math.min(w-l-6,p[0]-l/2)),y=p[1]-b.offsetHeight;
-    for(const r of pris)if(Math.abs(y-r[1])<30&&x<r[0]+r[2]&&x+l>r[0])y=r[1]-30;pris.push([x,y,l]);
+  gl.blendFunc(gl.ONE,gl.ONE);u=util(pDome,br);gl.uniform3f(u.o,ILES[6].x,0,ILES[6].z);gl.uniform1f(u.r,RD*ILES[6].s);gl.uniform1f(u.br,br);an.forEach((n,k)=>gl.uniform4f(u[`I[${k}]`]||gl.getUniformLocation(pDome.p,`I[${k}]`),...n.d,n.e));lier(0,dome.a,3);gl.drawArrays(gl.TRIANGLES,0,dome.c);
+  const pris=[];ILES.forEach((i,k)=>{const b=noms[k],p=ecran(i.lg?[i.lg[0],i.lg[1]+i.tl*.82,i.lg[2]]:[i.x,i.top+.25,i.z]),l=b.offsetWidth;let x=Math.max(6,Math.min(w-l-6,p[0]-l/2)),y=Math.max(62,p[1]-b.offsetHeight);
+    for(const r of pris)if(Math.abs(y-r[1])<30&&x<r[0]+r[2]&&x+l>r[0])y=Math.max(62,r[1]-30);pris.push([x,y,l]);
     b.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`;b.classList.toggle("vu",choix<0&&av>.75&&lever>.6)});
 }
 function taille(){const r=cv.getBoundingClientRect();w=r.width;h=r.height;const d=Math.max(Math.min(1,devicePixelRatio||1),Math.min(devicePixelRatio||1,w<700?2.2:2)*(enVol?qVol:qPose));cv.width=Math.round(w*d);cv.height=Math.round(h*d);if(vers&&av>=1)etat=de=vers=pose(choix)}
@@ -410,7 +625,7 @@ chargerLogos();
 let nb=0;(function suite(){if(nb<ILES.length){batir(ILES[nb],nb);nb++;setTimeout(suite,0);return}
   objets.push({g:"tour",o:phare,e:[1,1,1],r:0,c:[.95,.92,.86],m:.06});tFond=texture(fond,512);const f=new Float32Array(lum),A=[],B=[];for(let i=0;i<f.length;i+=8){A.push(...f.slice(i,i+4));B.push(...f.slice(i+4,i+8))}bLa=tampon(new Float32Array(A));bLb=tampon(new Float32Array(B));nL=A.length/4;
   const C=[],D=[];for(let i=0;i<cour.length;i+=8){C.push(...cour.slice(i,i+4));D.push(...cour.slice(i+4,i+8))}bCa=tampon(new Float32Array(C));bCb=tampon(new Float32Array(D));nC=C.length/4;
-  taille();debut=avant=performance.now();dessiner(debut);$("mer").classList.add("pret");if(choix>=0)voler(choix);
+  taille();debut=avant=performance.now();dessiner(debut);$("mer").classList.add("pret");if(choix>=0)voler(choix);if(visite)horV=setTimeout(avancer,4200);
   const oeil=new IntersectionObserver(e=>{visible=e[0].isIntersecting;relance()});oeil.observe(cv);relance();
   const mesure=new ResizeObserver(()=>{taille();if(calme||!anim)dessiner(performance.now())});mesure.observe(cv)})();
 document.addEventListener("visibilitychange",relance);

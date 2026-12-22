@@ -26,4 +26,6 @@ Les brochures des services se génèrent depuis `brochures/` : contenu dans `ser
 
 [thousandlabs.github.io/qr](https://thousandlabs.github.io/qr/) : page qui affiche en grand un QR code menant à la carte ([thousandlabs.github.io/carte](https://thousandlabs.github.io/carte/)), à ouvrir sur les tableaux interactifs des classes pour que les élèves le scannent.
 
+La carte met en avant deux offres sous l'archipel : « YouTube sans publicité » (démonstration avant / après, Pack Nika et Pack Lite, le pack adapté à l'appareil du visiteur en premier) et Tone Dial (aperçu à écouter, mélodie calculée dans le navigateur). `carte/apercu.jpg` est l'image affichée quand on partage le lien.
+
 `mesure.js` : compte les visites et les boutons touchés sur l'accueil et la carte (identifiant tiré au hasard, sans nom ni numéro). Les chiffres se lisent dans Thousand Admin, Statistiques, onglet Site.
