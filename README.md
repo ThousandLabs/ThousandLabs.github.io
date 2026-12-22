@@ -26,4 +26,6 @@ Les brochures des services se génèrent depuis `brochures/` : contenu dans `ser
 
 Sous l'archipel, la carte présente dans l'ordre ScoreUp (priorité), Grand Line (qui remplace Sunny English), puis « YouTube sans publicité » (démonstration avant / après, Pack Nika et Pack Lite, le pack adapté à l'appareil du visiteur en premier) et Tone Dial (aperçu à écouter, `carte/beethoven-5.mp3` : 5e symphonie de Beethoven, œuvre du domaine public, arrangement original Thousand Labs réalisé avec la banque de sons FluidR3 GM). `carte/apercu.jpg` est l'image affichée quand on partage le lien.
 
+L'île ScoreUp de la carte (le campus) est modélisée dans Blender, lumière calculée d'avance : fichiers dans `carte/campus/`, chargés après l'ouverture de la page (environ 1,5 Mo), scripts dans `sources/ile-campus/` (`cuire.py`, puis `emballe.py`). Son relief simplifié, `CAMPUS` dans `carte/index.html`, sert en attendant et si le chargement échoue. Les six autres îles sont calculées sur l'appareil (`relief`), avec leurs arbres, maisons et voiliers (`garnir`, `maison`, `voilier`, `pylone`).
+
 `mesure.js` : compte les visites et les boutons touchés sur l'accueil et la carte (identifiant tiré au hasard, sans nom ni numéro). Les chiffres se lisent dans Thousand Admin, Statistiques, onglet Site.
