@@ -41,7 +41,7 @@
     if (u.hostname === 'wa.me') { var t = (u.searchParams.get('text') || '').toLowerCase(); return (/combin/.test(t) ? 'Offre combinée' : /nika/.test(t) ? 'Pack Nika' : /lite/.test(t) ? 'Pack Lite' : /sunny/.test(t) ? 'Sunny English' : 'Contact') + ' / WhatsApp'; }
     if (/\.pdf$/.test(p)) return p.split('/').pop().replace('.pdf', '').replace(/-/g, ' ').replace(/(^| )\w/g, function (c) { return c.toUpperCase(); }) + ' / Brochure';
     if (u.hostname === 'github.com') return 'GitHub'; if (/thousandlabs-games/.test(u.hostname)) return 'Thousand Labs Games';
-    if (u.hostname === L.hostname && u.pathname === L.pathname) { var x = { '#applis': 'Nos applications', '#services': 'Nos services', '#contact': 'Contact', '#pourquoi': 'Pourquoi nous', '#liste': 'Voir la liste' }[u.hash]; return x ? 'Menu / ' + x : ''; }
+    if (u.hostname === L.hostname && u.pathname === L.pathname) { var x = { '#applis': 'Nos applications', '#services': 'Nos services', '#contact': 'Contact', '#pourquoi': 'Pourquoi nous', '#liste': 'Voir la liste', '#etudes': 'Études', '#sans-pub': 'Sans pub', '#tone-dial': 'Musique' }[u.hash]; return x ? 'Menu / ' + x : ''; }
     return u.hostname === L.hostname ? 'Menu / Autre page' : u.hostname;
   }
   document.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('a[href],[data-m]'); if (!a) return; var n = nom(a); if (n) note('clic', n); }, true);

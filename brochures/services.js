@@ -1,5 +1,5 @@
 /* Contenu des brochures des services Thousand Labs. Modifier ici, puis : node build.js */
-const COMBO = 'Offre combinée : Pack Nika ou Pack Lite + Sunny English pour 7 000 F au lieu de 8 000 F.';
+const COMBO = 'Et pour l’anglais : Grand Line, notre appli, du niveau débutant au bilingue. Essai gratuit de 72 h, puis 3 000 F une seule fois.';
 module.exports = [
 {
   id: 'pack-nika', pdf: 'Pack-Nika.pdf', name: 'Pack Nika', kicker: 'Android',
@@ -55,30 +55,5 @@ module.exports = [
   ],
   price: '5 000 F', priceSub: 'Paiement unique · iPhone uniquement',
   combo: COMBO
-},
-{
-  id: 'sunny-english', pdf: 'Sunny-English.pdf', name: 'Sunny English', kicker: 'Immersion en anglais',
-  accent: '#d97706', soft: '#fff4e0', icon: 'sun',
-  tagline: 'Installation en 20 minutes, puis 10 minutes par jour.',
-  hook: 'Tu veux progresser en anglais pour tes cours, tes entretiens de stage ou les contenus que tu suis, mais tu ne sais pas par où commencer ?',
-  blocks: [
-    { i: 'phone', t: 'Ton téléphone, configuré pour l’anglais', items: [
-      'Trois applis complémentaires installées et réglées pour toi : une pour la routine et les bases, une pour mémoriser le vocabulaire, une pour habituer ton oreille',
-      'Aucun abonnement à payer ensuite',
-      'Téléphone (ou téléphone secondaire) passé en anglais, réseaux sociaux et fils d’actualité orientés vers l’anglais' ] },
-    { i: 'target', t: 'Une routine adaptée à ton niveau', items: [
-      '2 minutes au début pour situer ton niveau : débutant ou intermédiaire',
-      'Une routine quotidienne de 10 minutes, ajustée à ce niveau',
-      'Un guide clair, avec des règles simples pour tenir et mesurer tes progrès' ] },
-    { i: 'school', t: 'Pensé pour les étudiants de l’ISM', items: [
-      'Utile pour tes cours d’anglais et tes futurs entretiens de stage',
-      'Des conseils pour écouter de l’anglais au quotidien : musique, vidéos, réglages' ] }
-  ],
-  why: [
-    ['clock', 'Rapide', 'Tout est installé en 20 minutes, devant toi.'],
-    ['repeat', 'Prestation unique', 'Pas d’abonnement : tu paies une seule fois.'],
-    ['spark', 'Honnête', 'Nous fournissons le cadre, ta régularité fait le reste.']
-  ],
-  price: '3 000 F', priceSub: 'Paiement unique · Android et iPhone',
-  combo: 'Offre combinée : Sunny English + Pack Nika ou Pack Lite pour 7 000 F au lieu de 8 000 F.'
-}];
+}
+];

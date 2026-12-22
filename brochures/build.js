@@ -30,7 +30,7 @@ const qrSvg = (text, px) => { const m = QR.encode(text, 'M'), n = m.length, q = 
 const LOGO = '<svg width="34" height="34" viewBox="0 -2 120 120"><path d="M20 102 V22 L60 72 L100 22 V102" fill="none" stroke="#fff" stroke-width="15"/><circle cx="60" cy="44" r="7" fill="#E8A317"/><circle cx="70" cy="27" r="4.5" fill="#E8A317"/></svg>';
 
 function html(a) {
-  const wa = 'https://wa.me/221711216581?text=' + encodeURIComponent('Bonjour, je souhaite réserver le ' + (a.name === 'Sunny English' ? 'pack Sunny English' : a.name) + '.');
+  const wa = 'https://wa.me/221711216581?text=' + encodeURIComponent('Bonjour, je souhaite réserver le ' + a.name + '.');
   const blocks = a.blocks.map(b => `<div class="bl"><div class="bh"><span class="bi">${ic(b.i, 17)}</span><h3>${b.t}</h3></div><ul>${b.items.map(x => `<li>${ic('check', 13, a.accent)}<span>${x}</span></li>`).join('')}</ul></div>`).join('');
   const why = a.why.map(w => `<div class="wy"><div class="wt"><span class="bi">${ic(w[0], 16)}</span><b>${w[1]}</b></div><p>${w[2]}</p></div>`).join('');
   const nika = a.theme === 'nika';
@@ -71,7 +71,7 @@ function html(a) {
   <div class="hd"><div class="br">${LOGO}<span>THOUSAND LABS</span></div>
   <span class="kick">${a.kicker}</span><h1>${a.name}</h1><p class="tg">${a.tagline}</p><p class="hook">${a.hook}</p></div>
   <main><div class="bls">${blocks}</div><div class="why">${why}</div>
-  <div class="pr"><div class="pc"><span class="l">Tarif</span><span class="p">${a.price}</span><span class="s">${a.priceSub}</span><div class="cb">${ic('gift', 15, '#E8A317')}<span>${a.combo}</span></div></div>
+  <div class="pr"><div class="pc"><span class="l">Tarif</span><span class="p">${a.price}</span><span class="s">${a.priceSub}</span><div class="cb">${ic('book', 15, '#E8A317')}<span>${a.combo}</span></div></div>
   <div class="qc"><b>Réserver ton installation</b>${qrSvg(wa, 80)}<span class="n">71 121 65 81</span><span class="m">WhatsApp · scanne le QR code</span></div></div></main>
   <footer><span>${a.name} · Thousand Labs · Service étudiant, ISM Dakar</span><span>thousandlabs.github.io</span></footer>
   </body></html>`;
