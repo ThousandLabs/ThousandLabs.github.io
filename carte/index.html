@@ -7,7 +7,7 @@
 <meta name="description" content="Des applications pour vos études, votre argent et votre musique, et un téléphone sans publicité. Par une équipe d'étudiants du Groupe ISM Dakar.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="L'archipel Thousand Labs">
-<meta property="og:description" content="Études, argent, musique, téléphone sans pub : touchez une île pour découvrir.">
+<meta property="og:description" content="Examens, anglais, musique, téléphone sans pub : touchez une île pour découvrir.">
 <meta property="og:image" content="https://thousandlabs.github.io/carte/apercu.jpg">
 <meta property="og:url" content="https://thousandlabs.github.io/carte/">
 <meta name="robots" content="noindex">
@@ -56,29 +56,74 @@ a{color:inherit}button{font:inherit;color:inherit;background:none;border:0;curso
 #besoins{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0;padding:0}
 #besoins button{display:flex;align-items:center;gap:10px;min-height:50px;padding:6px 12px;border-radius:7px;background:#0d1a2dd9;box-shadow:inset 0 0 0 1px #ffffff2e;text-align:left;font-size:15px;line-height:1.2;font-weight:500;transition:background .2s}
 #besoins button:hover{background:#1b2c48}#besoins svg{flex:none;fill:none;stroke:var(--c);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-#accueil .tout{margin-top:4px}
-#pas{display:flex;gap:6px;margin:0 0 14px}#pas i{height:3px;flex:1;border-radius:2px;background:#ffffff38;overflow:hidden}#pas i::after{content:"";display:block;height:100%;width:0;background:var(--gold)}
-#pas i.fait::after{width:100%}#pas i.ici::after{width:100%;transition:width 8s linear}
-#mer header b,#mer nav a{white-space:nowrap}@media(max-width:400px){#mer header b{font-size:15px}#mer nav{gap:10px!important}#mer header a{font-size:13.5px!important}}@media(max-width:600px) and (max-height:760px){.eq{display:none}}
+#besoins button:first-child{grid-column:1/-1;background:#7c97ff;color:#0e1730;font-weight:700;font-size:16px;--c:#0e1730!important}#besoins button:first-child svg{stroke:#0e1730}#besoins button:first-child:hover{background:#97acff}
+#mer header b,#mer nav a{white-space:nowrap}@media(max-width:400px){#mer header b{font-size:15px}#mer nav a:last-child{display:none}#mer nav{gap:10px!important}#mer header a{font-size:13.5px!important}}@media(max-width:600px) and (max-height:760px){.eq{display:none}}
 @media(max-width:360px){#besoins button{font-size:14px;padding:6px 8px;gap:7px}}
 </style>
 <section id="mer" aria-label="L'archipel Thousand Labs">
   <canvas id="c" aria-hidden="true"></canvas>
-  <header><b>Thousand Labs</b><nav><a href="#sans-pub">Sans pub</a><a href="#tone-dial">Musique</a><a href="#liste">Tout voir</a></nav></header>
+  <header><b>Thousand Labs</b><nav><a href="#etudes">Études</a><a href="#sans-pub">Sans pub</a><a href="#tone-dial">Musique</a><a href="#liste">Tout</a></nav></header>
   <div id="noms"></div>
   <div id="txt">
     <div class="vue" id="accueil">
       <h1>Que voulez‑vous améliorer aujourd'hui ?</h1>
       <p><span class='eq'>Des outils créés par une équipe d'étudiants du Groupe ISM Dakar. </span>Choisissez, ou touchez une île.</p>
-      <div id="besoins"><button data-k="0" data-m="Besoin / Préparer mes examens"><svg width="22" height="22" viewBox="0 0 24 24" style="--c:#7c97ff" aria-hidden="true"><path d="M9 5h12M9 12h9M9 19h6"/><path d="M2.500 5l1.500 1.500L6.500 4"/><circle cx="4" cy="12" r="1.500"/><circle cx="4" cy="19" r="1.500"/></svg>Préparer mes examens</button><button data-k="6" data-m="Besoin / Ne plus voir de pubs"><svg width="22" height="22" viewBox="0 0 24 24" style="--c:#ff8b9c" aria-hidden="true"><path d="M12 2.500l8 3v6c0 5-3.400 8.600-8 10.200-4.600-1.600-8-5.200-8-10.200v-6z"/><path d="M10.200 9l4.300 2.700-4.300 2.700z"/></svg>Ne plus voir de pubs</button><button data-k="3" data-m="Besoin / Écouter ma musique"><svg width="22" height="22" viewBox="0 0 24 24" style="--c:#f2b544" aria-hidden="true"><circle cx="12" cy="12" r="9.500"/><path d="M8 10.500v3M12 7.500v9M16 10v4"/></svg>Écouter ma musique</button><button data-k="2" data-m="Besoin / Gérer mon argent"><svg width="22" height="22" viewBox="0 0 24 24" style="--c:#3fd1b0" aria-hidden="true"><rect x="2" y="6.500" width="19" height="13.500" rx="3"/><path d="M21 10.500h-4a2.700 2.700 0 0 0 0 5.400h4M5 6.500l10.500-4 1.800 4"/></svg>Gérer mon argent</button></div>
+      <div id="besoins"><button data-k="0" data-m="Besoin / Préparer mes examens"><svg width="22" height="22" viewBox="0 0 24 24" style="--c:#7c97ff" aria-hidden="true"><path d="M9 5h12M9 12h9M9 19h6"/><path d="M2.500 5l1.500 1.500L6.500 4"/><circle cx="4" cy="12" r="1.500"/><circle cx="4" cy="19" r="1.500"/></svg>Préparer mes examens</button><button data-k="1" data-m="Besoin / Apprendre l'anglais"><svg width="22" height="22" viewBox="0 0 24 24" style="--c:#4cc9da" aria-hidden="true"><path d="M3 5.500h13a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H9l-4 4v-4H3a0 0 0 0 1 0 0z"/><path d="M7 9.300h7M7 12.300h4"/></svg>Apprendre l'anglais</button><button data-k="6" data-m="Besoin / Ne plus voir de pubs"><svg width="22" height="22" viewBox="0 0 24 24" style="--c:#ff8b9c" aria-hidden="true"><path d="M12 2.500l8 3v6c0 5-3.400 8.600-8 10.200-4.600-1.600-8-5.200-8-10.200v-6z"/><path d="M10.200 9l4.300 2.700-4.300 2.700z"/></svg>Ne plus voir de pubs</button><button data-k="3" data-m="Besoin / Écouter ma musique"><svg width="22" height="22" viewBox="0 0 24 24" style="--c:#f2b544" aria-hidden="true"><circle cx="12" cy="12" r="9.500"/><path d="M8 10.500v3M12 7.500v9M16 10v4"/></svg>Écouter ma musique</button><button data-k="2" data-m="Besoin / Gérer mon argent"><svg width="22" height="22" viewBox="0 0 24 24" style="--c:#3fd1b0" aria-hidden="true"><rect x="2" y="6.500" width="19" height="13.500" rx="3"/><path d="M21 10.500h-4a2.700 2.700 0 0 0 0 5.400h4M5 6.500l10.500-4 1.800 4"/></svg>Gérer mon argent</button></div>
     </div>
     <div class="vue" id="fiche" hidden aria-live="polite">
-      <div id="pas" hidden><i></i><i></i><i></i></div><div id="tete"><img id="icone" alt="" width="54" height="54"><h2 id="nom"></h2></div><p id="quoi"></p><p class="px" id="prix"></p>
+      <div id="tete"><img id="icone" alt="" width="54" height="54"><h2 id="nom"></h2></div><p id="quoi"></p><p class="px" id="prix"></p>
       <div class="act"><a class="go" id="ouvrir"></a><a class="alt" id="plus"></a></div>
       <div id="nav"><button id="av">Précédente</button><button id="haut">Tout l'archipel</button><button id="ap">Suivante</button></div>
     </div>
   </div>
 </section>
+
+<style>
+#etudes{padding:clamp(56px,9vw,112px) max(18px,4vw);background:var(--deep)}
+#etudes>div{max-width:1120px;margin:auto}
+.app{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,6vw,88px);align-items:center}
+.app+.app{margin-top:clamp(56px,8vw,96px);padding-top:clamp(56px,8vw,96px);border-top:1px solid var(--line)}
+.app h2{font-size:clamp(34px,5vw,56px);line-height:1.04;letter-spacing:-.025em;margin:0 0 18px;text-wrap:balance}
+.app+.app h2{font-size:clamp(30px,4vw,46px)}
+.app .tt{display:flex;align-items:center;gap:14px;margin:0 0 14px;font-size:21px;font-weight:700}.app .tt img{border-radius:22%}
+.app .in{font-size:18px;color:var(--soft);margin:0 0 16px;max-width:52ch}.app .p{font-weight:500;margin:0 0 20px}
+.app .act{display:flex;flex-wrap:wrap;gap:6px 18px}
+.app .essai{background:#0b1626;border-radius:12px;padding:clamp(18px,3vw,28px)}
+.app .essai>p{margin:0 0 14px}.app .essai .q{font-size:18px;font-weight:500}.app .essai .leg{font-size:14px;color:var(--soft);margin:14px 0 0}
+#rep{display:grid;gap:8px}#rep button{min-height:50px;padding:8px 14px;border-radius:7px;text-align:left;box-shadow:inset 0 0 0 1px #ffffff33;display:flex;justify-content:space-between;align-items:center;gap:10px}
+#rep button.ok{box-shadow:inset 0 0 0 2px #5fd6a4;background:#123528}#rep button.non{box-shadow:inset 0 0 0 2px #ff8b9c;background:#3a1a26}#rep button b{font-size:14px}
+#exp{min-height:78px;margin:14px 0 0!important;color:var(--soft)}
+#carte{width:100%;min-height:210px;border-radius:12px;background:#0f7685;padding:22px;display:grid;align-content:center;justify-items:center;text-align:center;gap:8px;transition:background .25s}
+#carte b{font-size:28px;line-height:1.15}#carte span{color:#dff3f5}#carte.dos{background:#f4f1ea;color:#13303a}#carte.dos span{color:#3d5760}
+@media(max-width:820px){.app{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="etudes"><div>
+  <div class="app" style="--gold:#7c97ff">
+    <div>
+      <p class="tt"><img src="icones/ScoreUp.png" alt="" width="52" height="52">ScoreUp</p>
+      <h2>Arrivez à l'examen en ayant déjà fait l'épreuve.</h2>
+      <p class="in">QCM, examens chronométrés dans les conditions réelles et exercices corrigés, avec des séries prêtes pour chaque école de l'ISM. Hors ligne, sur votre téléphone.</p>
+      <p class="p">2 000 F pour 1 mois, 5 000 F à vie</p>
+      <div class="act"><a class="go" href="https://thousandlabs.github.io/ScoreUp/">Essayer 5 jours gratuitement</a><a class="alt" href="https://thousandlabs.github.io/ScoreUp/ScoreUp-presentation.pdf">Voir la brochure</a></div>
+    </div>
+    <div class="essai">
+      <p class="q">Une entreprise achète des marchandises à crédit. Quel compte est crédité ?</p>
+      <div id="rep"><button>571 Caisse</button><button data-ok>401 Fournisseurs</button><button>601 Achats de marchandises</button></div>
+      <p id="exp" aria-live="polite">Choisissez une réponse pour voir la correction.</p>
+      <p class="leg">Exemple de question à choix multiple.</p>
+    </div>
+  </div>
+  <div class="app" style="--gold:#35b4c6">
+    <div>
+      <p class="tt"><img src="icones/Grand-Line.png" alt="" width="52" height="52">Grand Line</p>
+      <h2>L'anglais, du niveau débutant au bilingue.</h2>
+      <p class="in">329 unités de leçons, des histoires à lire et à écouter, la prononciation, des défis et plus de 3 400 cartes de révision.</p>
+      <p class="p">3 000 F, une seule fois</p>
+      <div class="act"><a class="go" href="https://thousandlabs.github.io/Grand-Line/">Essayer 72 h gratuitement</a><a class="alt" href="https://thousandlabs.github.io/Grand-Line/Grand-Line-presentation.pdf">Voir la brochure</a></div>
+    </div>
+    <div class="essai"><button id="carte" aria-live="polite"><b>to look forward to</b><span>Touchez la carte pour voir le sens</span></button><p class="leg">Exemple de carte de révision.</p></div>
+  </div>
+</div></section>
 
 <style>
 .bande{padding:clamp(56px,9vw,112px) max(18px,4vw)}
@@ -218,7 +263,6 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
   <h2>Nos services</h2>
   <p class="in">Nous configurons votre téléphone avec vous, en une seule séance à l'ISM.</p>
   <div id="ls"></div>
-  <div class="l combo"><h3>Offre combinée</h3><p>Un pack téléphone et Sunny English, installés pendant la même séance.</p><p class="p">7 000 F au lieu de 8 000 F</p><a class="go" data-m="Offre combinée / WhatsApp" href="https://wa.me/221711216581?text=Bonjour%2C%20je%20souhaite%20r%C3%A9server%20l'offre%20combin%C3%A9e%20(pack%20t%C3%A9l%C3%A9phone%20%2B%20Sunny%20English).">Réserver</a></div>
 </div></section>
 <style>
 #questions{padding:clamp(48px,8vw,96px) max(18px,4vw);background:var(--deep);border-top:1px solid var(--line)}
@@ -238,7 +282,7 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
     <details><summary>Y a-t-il un abonnement ?</summary><p>Non. Les applications et les services se paient une seule fois. Seul ScoreUp propose aussi une formule d'un mois, à côté de l'accès à vie.</p></details>
     <details><summary>Où se passent les installations ?</summary><p>À l'ISM, en personne et devant vous. Écrivez-nous sur WhatsApp pour convenir d'un créneau.</p></details>
     <details><summary>Faut-il une connexion pour utiliser les applications ?</summary><p>Elles fonctionnent hors ligne une fois installées. Internet sert à les télécharger, puis à quelques fonctions en ligne, comme la recherche de paroles dans Tone Dial.</p></details>
-    <details><summary>J'ai un iPhone : que puis-je utiliser ?</summary><p>Tone Dial est réservé à Android. Les autres applications s'ouvrent dans le navigateur, et le Pack Lite et Sunny English sont faits aussi pour iPhone.</p></details>
+    <details><summary>J'ai un iPhone : que puis-je utiliser ?</summary><p>Tone Dial est réservé à Android. Les autres applications s'ouvrent dans le navigateur, et le Pack Lite est fait pour iPhone et iPad.</p></details>
   </div>
 </div></section>
 
@@ -268,21 +312,19 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
 
 <script>
 {
-const MODELE=self.MODELE_ESSAI||1; // 1 : choix par besoin ; 2 : visite guidée
 const G="https://thousandlabs.github.io/",W="https://wa.me/221711216581?text=";
 const wa=s=>W+encodeURIComponent("Bonjour, je souhaite réserver "+s+".");
 // x, z : place dans l'archipel ; s : taille ; f : forme du relief
 const ILES=[
  {n:"ScoreUp",c:"#7c97ff",i:"ScoreUp",x:3.2,z:4.5,s:1.02,f:"pic",q:"Arrivez à l'examen en ayant déjà fait l'épreuve : QCM, examens chronométrés et exercices corrigés.",p:"2 000 F pour 1 mois, 5 000 F à vie",b:"Essayer 5 jours",u:G+"ScoreUp/",r:G+"ScoreUp/ScoreUp-presentation.pdf"},
- {n:"Grand Line",c:"#35b4c6",i:"Grand-Line",x:-1.6,z:-16,s:1,f:"atoll",q:"L'anglais, du niveau débutant au bilingue : leçons, histoires à écouter, prononciation et cartes de révision.",p:"3 000 F, une seule fois",b:"Essayer 72 h",u:G+"Grand-Line/",r:G+"Grand-Line/Grand-Line-presentation.pdf"},
- {n:"Budget Flow",c:"#3fd1b0",i:"Budget-Flow",x:10.2,z:-13.5,s:1,f:"terrasses",q:"Vos dépenses, votre budget et vos petits projets commerciaux, en mode simple ou complet.",p:"5 000 F, une seule fois",b:"Ouvrir l'appli",u:G+"Budget-Flow/",r:G+"Budget-Flow/Budget-Flow-presentation.pdf"},
- {n:"Tone Dial",c:"#f2b445",i:"Tone-Dial",x:11,z:-1.8,s:.95,f:"spirale",q:"Votre musique hors ligne et sans publicité : playlists, paroles synchronisées, égaliseur.",p:"Essai gratuit 72 h, puis 1 000 F une seule fois",b:"Essayer 72 h",u:"https://github.com/ThousandLabs/Tone-Dial/releases/latest/download/ToneDial.apk",r:"#tone-dial"},
+ {n:"Grand Line",c:"#35b4c6",i:"Grand-Line",x:11,z:-1.8,s:1,f:"atoll",q:"L'anglais, du niveau débutant au bilingue : leçons, histoires à écouter, prononciation et cartes de révision.",p:"3 000 F, une seule fois",b:"Essayer 72 h",u:G+"Grand-Line/",r:G+"Grand-Line/Grand-Line-presentation.pdf"},
+ {n:"Budget Flow",c:"#3fd1b0",i:"Budget-Flow",x:0,z:-19,s:1,f:"terrasses",q:"Vos dépenses, votre budget et vos petits projets commerciaux, en mode simple ou complet.",p:"5 000 F, une seule fois",b:"Ouvrir l'appli",u:G+"Budget-Flow/",r:G+"Budget-Flow/Budget-Flow-presentation.pdf"},
+ {n:"Tone Dial",c:"#f2b445",i:"Tone-Dial",x:9.8,z:-14.5,s:.95,f:"spirale",q:"Votre musique hors ligne et sans publicité : playlists, paroles synchronisées, égaliseur.",p:"Essai gratuit 72 h, puis 1 000 F une seule fois",b:"Essayer 72 h",u:"https://github.com/ThousandLabs/Tone-Dial/releases/latest/download/ToneDial.apk",r:"#tone-dial"},
  {n:"Nexus Track",c:"#a797ff",i:"Nexus-Track",x:-13,z:-22,s:1.1,f:"trio",q:"Les ventes de votre équipe et la répartition des gains, synchronisées entre les membres.",p:"7 500 F par personne, une seule fois",b:"Ouvrir l'appli",u:G+"Nexus-Track/",r:G+"Nexus-Track/Nexus-Track-presentation.pdf"},
  {n:"Power Log",c:"#ff9248",i:"Power-Log",x:16,z:-29,s:1.15,f:"volcan",q:"Votre consommation d'électricité Woyofal, suivie jour après jour pour anticiper les recharges.",p:"5 000 F, une seule fois",b:"Ouvrir l'appli",u:G+"Power-Log/",r:G+"Power-Log/Power-Log-presentation.pdf"},
- {n:"Sans pub",c:"#ff8b9c",i:"",x:-5.8,z:-3,s:1,f:"dome",q:"YouTube sans publicité et des pubs bloquées dans la plupart de vos applis. Nous réglons votre téléphone devant vous, en 20 minutes environ.",p:"5 000 F, une seule fois",b:"Voir l'avant et l'après",u:"#sans-pub",r:""},
- {n:"Sunny English",c:"#f3ead8",i:"",x:3.5,z:-34,s:1.2,f:"baie",q:"Votre téléphone réglé pour l'immersion en anglais : trois applis et une routine de 10 minutes par jour.",p:"3 000 F, une seule fois",b:"Réserver",u:wa("le pack Sunny English"),r:"../Sunny-English.pdf"}];
-const SERV=[["Pack Nika","Android : YouTube sans publicité, pubs bloquées dans tout le téléphone, Duolingo en énergie illimitée.","5 000 F","le Pack Nika (Android)"],["Pack Lite","iPhone : YouTube sans publicité, sans jailbreak ni ordinateur, pubs bloquées dans les applis et les jeux.","5 000 F","le Pack Lite (iPhone)"],["Sunny English","Android et iPhone : trois applis réglées et une routine de 10 minutes par jour.","3 000 F","le pack Sunny English"]];
-const ORDRE=[0,6,3,2,1,5,4,7],suiv=d=>ORDRE[(Math.max(0,ORDRE.indexOf(choix))+d+8)%8];
+ {n:"Sans pub",c:"#ff8b9c",i:"",x:-5.8,z:-3,s:1,f:"dome",q:"YouTube sans publicité et des pubs bloquées dans la plupart de vos applis. Nous réglons votre téléphone devant vous, en 20 minutes environ.",p:"5 000 F, une seule fois",b:"Voir l'avant et l'après",u:"#sans-pub",r:""}];
+const SERV=[["Pack Nika","Android : YouTube sans publicité, pubs bloquées dans tout le téléphone, Duolingo en énergie illimitée.","5 000 F","le Pack Nika (Android)"],["Pack Lite","iPhone : YouTube sans publicité, sans jailbreak ni ordinateur, pubs bloquées dans les applis et les jeux.","5 000 F","le Pack Lite (iPhone)"]];
+const ORDRE=[0,1,6,3,2,5,4],suiv=d=>ORDRE[(Math.max(0,ORDRE.indexOf(choix))+d+7)%7];
 const $=i=>document.getElementById(i);
 const rang=(n,q,p,b,u,c,i)=>`<div class="l" style="--gold:${c||"#f3ead8"}"><h3>${i?`<img src="icones/${i}.png" alt="" width="44" height="44">`:""}${n}</h3><p>${q}</p><p class="p">${p}</p><a class="go" href="${u}">${b}</a></div>`;
 $("la").innerHTML=ORDRE.filter(k=>k<6).map(k=>ILES[k]).map(i=>rang(i.n,i.q,i.p,i.b,i.u,i.c,i.i)).join("");
@@ -292,30 +334,22 @@ $("noms").innerHTML=ILES.map((i,k)=>`<button class="ile" data-k="${k}" style="--
 const noms=[...document.querySelectorAll(".ile")];
 const calme=matchMedia("(prefers-reduced-motion:reduce)").matches;
 let choix=-1,minuteur;
-// Visite guidée : ScoreUp, Sans pub puis Tone Dial, jusqu'au premier geste
-const VISITE=[0,6,3];let pasV=-1,horV,visite=MODELE===2&&!calme;
-function finVisite(){visite=false;clearTimeout(horV);$("pas").hidden=true}
-function avancer(){if(!visite)return;if(scrollY>innerHeight*.4||document.hidden){horV=setTimeout(avancer,3000);return}
-  pasV=(pasV+1)%3;montrer(VISITE[pasV],true);$("pas").hidden=false;setTimeout(()=>[...$("pas").children].forEach((e,k)=>{e.className=k<pasV?"fait":""}),0);setTimeout(()=>visite&&$("pas").children[pasV].classList.add("ici"),450);horV=setTimeout(avancer,8600)}
-self.essaiVisite=v=>{finVisite();if(v){visite=true;pasV=-1;avancer()}else montrer(-1)};
-$("mer").addEventListener("pointerdown",()=>{if(visite)finVisite()},true);
 
-function montrer(k,auto){
-  if(!auto)finVisite();
+function montrer(k){
   choix=k;document.body.classList.add("part");clearTimeout(minuteur);
   minuteur=setTimeout(()=>{
     $("accueil").hidden=k>=0;$("fiche").hidden=k<0;if(k<0)$("txt").style.removeProperty("--gold");
     if(k>=0){const i=ILES[k];$("nom").textContent=i.n;$("icone").hidden=!i.i;if(i.i)$("icone").src=`icones/${i.i}.png`;$("txt").style.setProperty("--gold",i.c);$("quoi").textContent=i.q;$("prix").textContent=i.p;
       $("ouvrir").textContent=i.b;$("ouvrir").href=i.u;$("plus").hidden=!i.r;$("plus").href=i.r||"#";$("plus").textContent=i.f==="spirale"?"Écouter l'aperçu":"Voir la brochure";if(i.f==="spirale"&&os==="ios"){$("prix").textContent="Sur Android uniquement, 1 000 F une seule fois";$("ouvrir").textContent="Écouter l'aperçu";$("ouvrir").href="#tone-dial";$("plus").hidden=true}}
     document.body.classList.remove("part")},calme?0:420);
-  if(k>=0&&!auto&&self.TLM)TLM("ile",ILES[k].n);
+  if(k>=0&&self.TLM)TLM("ile",ILES[k].n);
   if(self.voler)voler(k);
 }
 noms.forEach(b=>b.onclick=()=>montrer(+b.dataset.k));
 $("av").onclick=()=>montrer(suiv(-1));$("ap").onclick=()=>montrer(suiv(1));$("haut").onclick=()=>montrer(-1);
 document.querySelectorAll("#besoins button").forEach(b=>b.onclick=()=>montrer(+b.dataset.k));
 addEventListener("keydown",e=>{if(scrollY>innerHeight*.5)return;
-  if(e.key==="ArrowRight")montrer(choix<0?0:suiv(1));else if(e.key==="ArrowLeft")montrer(choix<0?7:suiv(-1));else if(e.key==="Escape"&&choix>=0)montrer(-1)});
+  if(e.key==="ArrowRight")montrer(choix<0?0:suiv(1));else if(e.key==="ArrowLeft")montrer(choix<0?4:suiv(-1));else if(e.key==="Escape"&&choix>=0)montrer(-1)});
 
 
 // ---------- Démonstration « sans pub » ----------
@@ -358,6 +392,11 @@ function ecranSon(){const t=temps(),l=Math.min(3,t/4.8|0);if(l!==ligne){ligne=l;
 function suivreSon(){ecranSon();if(joue)requestAnimationFrame(suivreSon)}
 ecranSon();document.addEventListener("visibilitychange",()=>{if(document.hidden&&joue)pause()});
 
+// ---------- Exemples ScoreUp et Grand Line ----------
+document.querySelectorAll("#rep button").forEach(b=>b.onclick=()=>{const ok="ok"in b.dataset;document.querySelectorAll("#rep button").forEach(x=>{const v="ok"in x.dataset;x.className=v?"ok":x===b?"non":"";x.querySelector("b")?.remove();if(v||x===b)x.insertAdjacentHTML("beforeend",v?"<b>Bonne réponse</b>":"<b>Votre choix</b>")});
+  $("exp").textContent=(ok?"Exact. ":"Pas tout à fait. ")+"L'achat à crédit crée une dette envers le fournisseur : on débite 601 Achats de marchandises et on crédite 401 Fournisseurs."});
+$("carte").onclick=()=>{const d=$("carte").classList.toggle("dos");$("carte").children[0].textContent=d?"attendre avec impatience":"to look forward to";$("carte").children[1].textContent=d?"I'm looking forward to the holidays.":"Touchez la carte pour voir le sens"};
+
 // ---------- Relief, calculé sur l'appareil : aucune image à télécharger ----------
 const fr=x=>x-Math.floor(x),mix=(a,b,t)=>a+(b-a)*t,sat=x=>x<0?0:x>1?1:x,ss=(a,b,x)=>{x=sat((x-a)/(b-a));return x*x*(3-2*x)};
 const H=new Float32Array(65536);{let s=7;for(let i=0;i<65536;i++){s=(s*1664525+1013904223)>>>0;H[i]=s/4294967296}}
@@ -388,7 +427,7 @@ function secours(){noms.forEach((b,k)=>{b.classList.add("vu");b.style.transform=
 
 function lancer(){
 // logos officiels des applis, sans leur fond
-const LOGOS={"6":"data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB2aWV3Qm94PSIwIDAgNTEyIDUxMiI+PHBhdGggZD0iTTI1NiA2MGwxNjAgNTh2MTIyYzAgMTAwLTY4IDE3NC0xNjAgMjEyQzE2NCA0MTQgOTYgMzQwIDk2IDI0MFYxMTh6IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZjhiOWMiIHN0cm9rZS13aWR0aD0iMzIiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cGF0aCBkPSJNMjE2IDE3MmwxMTIgNzItMTEyIDcyeiIgZmlsbD0iI2ZiZjdlZSIgc3Ryb2tlPSIjZmJmN2VlIiBzdHJva2Utd2lkdGg9IjE2IiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PC9zdmc+","7":"data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB2aWV3Qm94PSIwIDAgNTEyIDUxMiI+PGcgc3Ryb2tlPSIjZjNlYWQ4IiBzdHJva2Utd2lkdGg9IjMwIiBzdHJva2UtbGluZWNhcD0icm91bmQiPjxwYXRoIGQ9Ik00MTIgMjU2TDQ2MCAyNTYiLz48cGF0aCBkPSJNMzY2IDM2Nkw0MDAgNDAwIi8+PHBhdGggZD0iTTI1NiA0MTJMMjU2IDQ2MCIvPjxwYXRoIGQ9Ik0xNDYgMzY2TDExMiA0MDAiLz48cGF0aCBkPSJNMTAwIDI1Nkw1MiAyNTYiLz48cGF0aCBkPSJNMTQ2IDE0NkwxMTIgMTEyIi8+PHBhdGggZD0iTTI1NiAxMDBMMjU2IDUyIi8+PHBhdGggZD0iTTM2NiAxNDZMNDAwIDExMiIvPjwvZz48Y2lyY2xlIGN4PSIyNTYiIGN5PSIyNTYiIHI9IjkyIiBmaWxsPSIjZjJiMzNkIi8+PC9zdmc+",
+const LOGOS={"6":"data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB2aWV3Qm94PSIwIDAgNTEyIDUxMiI+PHBhdGggZD0iTTI1NiA2MGwxNjAgNTh2MTIyYzAgMTAwLTY4IDE3NC0xNjAgMjEyQzE2NCA0MTQgOTYgMzQwIDk2IDI0MFYxMTh6IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZjhiOWMiIHN0cm9rZS13aWR0aD0iMzIiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cGF0aCBkPSJNMjE2IDE3MmwxMTIgNzItMTEyIDcyeiIgZmlsbD0iI2ZiZjdlZSIgc3Ryb2tlPSIjZmJmN2VlIiBzdHJva2Utd2lkdGg9IjE2IiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PC9zdmc+",
 "0": "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB2aWV3Qm94PSIwIDAgNTEyIDUxMiI+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTAwIDEwMCkgc2NhbGUoMTMpIiBmaWxsPSJub25lIiBzdHJva2Utd2lkdGg9IjIuMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48Y2lyY2xlIGN4PSI0LjIiIGN5PSI0LjUiIHI9IjIuOSIgZmlsbD0iI2YyYjMzZCIvPjxwYXRoIGQ9Ik0yLjkgNC42bDEgMSAxLjctMiIgc3Ryb2tlPSIjMTYyMzNmIiBzdHJva2Utd2lkdGg9IjEiLz48ZyBzdHJva2U9IiM3Yzk3ZmYiPjxjaXJjbGUgY3g9IjQuMiIgY3k9IjEyIiByPSIyLjIiIHN0cm9rZS13aWR0aD0iMiIvPjxjaXJjbGUgY3g9IjQuMiIgY3k9IjE5LjUiIHI9IjIuMiIgc3Ryb2tlLXdpZHRoPSIyIi8+PHBhdGggZD0iTTEwLjIgNC41SDIxLjJNMTAuMiAxMkgxOC42TTEwLjIgMTkuNUgxNi40Ii8+PC9nPjwvZz48L3N2Zz4=",
  "1": "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB2aWV3Qm94PSIwIDAgNTEyIDUxMiI+PGNpcmNsZSBjeD0iMjU2IiBjeT0iMjU2IiByPSIxNTYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZiZjdlZSIgc3Ryb2tlLXdpZHRoPSIyNCIvPjxwYXRoIGQ9Ik0yNTYgNzZ2NDBNMjU2IDM5NnY0ME03NiAyNTZoNDBNMzk2IDI1Nmg0MCIgc3Ryb2tlPSIjZmJmN2VlIiBzdHJva2Utd2lkdGg9IjIwIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJNMjU2IDExMmw0OCAxNDRoLTk2WiIgZmlsbD0iI2YyYjcwNSIvPjxwYXRoIGQ9Ik0yNTYgNDAwbC00OC0xNDRoOTZaIiBmaWxsPSIjZmJmN2VlIi8+PGNpcmNsZSBjeD0iMjU2IiBjeT0iMjU2IiByPSI2NiIgZmlsbD0iIzFlMmY0YSIgc3Ryb2tlPSIjZmJmN2VlIiBzdHJva2Utd2lkdGg9IjgiLz48cGF0aCBkPSJNMjUxIDE5OHE3LTE0IDE5LTEycS05IDUtOCAxNFoiIGZpbGw9IiMxZTJmNGEiLz48cGF0aCBkPSJNMjE2IDI2MnEwLTM2IDQwLTM2dDQwIDM2cTAgMjgtNDAgMzJxLTQwLTQtNDAtMzJaIiBmaWxsPSIjZjdmN2Y0Ii8+PGVsbGlwc2UgY3g9IjI0MiIgY3k9IjI1NiIgcng9IjYuNSIgcnk9IjguNSIgZmlsbD0iIzE0MjEyYiIvPjxlbGxpcHNlIGN4PSIyNzAiIGN5PSIyNTYiIHJ4PSI2LjUiIHJ5PSI4LjUiIGZpbGw9IiMxNDIxMmIiLz48Y2lyY2xlIGN4PSIyNDQuMyIgY3k9IjI1Mi42IiByPSIyLjQiIGZpbGw9IiNmZmYiLz48Y2lyY2xlIGN4PSIyNzIuMyIgY3k9IjI1Mi42IiByPSIyLjQiIGZpbGw9IiNmZmYiLz48cGF0aCBkPSJNMjQ3IDI3MnE5LTUgMTggMGwtOSAxMFoiIGZpbGw9IiNmMDhhMjQiLz48cGF0aCBkPSJNMjIwIDI5NnEzNiAxOCA3MiAwbC0zIDEwcS0zMyAxNC02NiAwWiIgZmlsbD0iI2YyYjcwNSIvPjwvc3ZnPg==",
  "2": "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB2aWV3Qm94PSIwIDAgNTEyIDUxMiI+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTAwIDEwMCkgc2NhbGUoMTMpIiBmaWxsPSJub25lIiBzdHJva2Utd2lkdGg9IjIuMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48ZyBzdHJva2U9IiMzZmQxYjAiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAuMyAwLjYpIj48cmVjdCB4PSIyIiB5PSI2LjUiIHdpZHRoPSIxOSIgaGVpZ2h0PSIxMy41IiByeD0iMyIvPjxwYXRoIGQ9Ik0yMSAxMC40aC00LjJhMi44IDIuOCAwIDAgMCAwIDUuNkgyMSIvPjxwYXRoIGQ9Ik00LjYgNi41TDE1LjQgMi41bDEuOSA0Ii8+PC9nPjxjaXJjbGUgY3g9IjE3LjEiIGN5PSIxMy44IiByPSIxLjE1IiBmaWxsPSIjZjJiMzNkIi8+PC9nPjwvc3ZnPg==",
@@ -404,7 +443,7 @@ const AMB={base:[.030,.068,.145,.165,.215,.315,.95,.52,.28,2.9,1.72,.92,.17,.25,
  volcan:[.012,.014,.022,.10,.085,.09,.62,.27,.10,1.3,.64,.35,.13,.14,.18,.03,.07,.09,1.2],
  dome:[.035,.040,.10,.26,.17,.24,1.0,.50,.36,2.3,1.35,1.05,.20,.22,.38,.03,.17,.22,1.2],
  baie:[.008,.018,.045,.05,.085,.16,.42,.32,.24,.75,.66,.68,.11,.155,.25,.03,.11,.15,1.7]};
-if(cv.clientHeight>cv.clientWidth*1.15)[[-2.4,7],[5.6,-15],[-6.2,-25],[5.2,-1.5],[-7.6,-40],[7,-31],[-5.2,-11],[2.6,-45]].forEach((p,k)=>{ILES[k].x=p[0];ILES[k].z=p[1]}); // écran en hauteur : archipel plus étroit
+if(cv.clientHeight>cv.clientWidth*1.15)[[-3.2,1],[5.4,-1.5],[-7.4,-37],[-6,-21],[-.6,-50],[7.4,-34],[5.6,-17]].forEach((p,k)=>{ILES[k].x=p[0];ILES[k].z=p[1]}); // écran en hauteur : archipel plus étroit
 const L=11,N=136,T=256,HT=1.0; // taille d'un carré d'île, maillage, texture
 const SOL=(()=>{const v=[-.66,.30,-.69],n=Math.hypot(...v);return v.map(a=>a/n)})();
 const commun=`precision highp float;uniform vec3 S,cam,Zc,Hc,Cs,Is,Ia,Es;uniform float brume;
@@ -574,7 +613,7 @@ const sub=(a,b)=>a.map((x,i)=>x-b[i]),dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],c
 let w=1,h=1,qVol=1,qPose=1,enVol=false,tir=0,de,vers,av=1,duree=1,M=new Float32Array(16),base;
 const pose=k=>{const por=h/w;
   if(k<0)return por>1?{c:[0,0,-16],d:60,e:.44,a:0,y:-.26,x:0,l:AMB.base}:{c:[0,0,-10],d:37,e:.29,a:0,y:-.02,x:.30,l:AMB.base};
-  const i=ILES[k];return{c:[i.x,i.top*.30+(i.f==="baie"?0:i.f==="pic"?1.15:.75),i.z],d:(por>1?18:14)*(i.f==="dome"?1.12:1)*i.s*(i.f==="pic"?1.1:1)*(i.f==="baie"?.74:1),e:.33,a:[-.12,-.5,.45,.3,-.45,.5,-.25,.15][k],y:por>1?-.36:-.10,x:por>1?0:.3,l:AMB[i.f]}};
+  const i=ILES[k];return{c:[i.x,i.top*.30+(i.f==="baie"?0:i.f==="pic"?1.15:.75),i.z],d:(por>1?18:14)*(i.f==="dome"?1.12:1)*i.s*(i.f==="pic"?1.1:1)*(i.f==="baie"?.74:1),e:.33,a:[-.12,.3,.1,.35,-.45,.5,-.25][k],y:por>1?-.36:-.10,x:por>1?0:.3,l:AMB[i.f]}};
 let etat;
 self.voler=k=>{de={...etat,a:etat.a+tir};tir=0;vers=pose(k);av=0;duree=calme?.001:k<0?2.4:2.5;if(calme)dessiner(performance.now())};
 function suivre(dt,t){
@@ -625,7 +664,7 @@ chargerLogos();
 let nb=0;(function suite(){if(nb<ILES.length){batir(ILES[nb],nb);nb++;setTimeout(suite,0);return}
   objets.push({g:"tour",o:phare,e:[1,1,1],r:0,c:[.95,.92,.86],m:.06});tFond=texture(fond,512);const f=new Float32Array(lum),A=[],B=[];for(let i=0;i<f.length;i+=8){A.push(...f.slice(i,i+4));B.push(...f.slice(i+4,i+8))}bLa=tampon(new Float32Array(A));bLb=tampon(new Float32Array(B));nL=A.length/4;
   const C=[],D=[];for(let i=0;i<cour.length;i+=8){C.push(...cour.slice(i,i+4));D.push(...cour.slice(i+4,i+8))}bCa=tampon(new Float32Array(C));bCb=tampon(new Float32Array(D));nC=C.length/4;
-  taille();debut=avant=performance.now();dessiner(debut);$("mer").classList.add("pret");if(choix>=0)voler(choix);if(visite)horV=setTimeout(avancer,4200);
+  taille();debut=avant=performance.now();dessiner(debut);$("mer").classList.add("pret");if(choix>=0)voler(choix);
   const oeil=new IntersectionObserver(e=>{visible=e[0].isIntersecting;relance()});oeil.observe(cv);relance();
   const mesure=new ResizeObserver(()=>{taille();if(calme||!anim)dessiner(performance.now())});mesure.observe(cv)})();
 document.addEventListener("visibilitychange",relance);
