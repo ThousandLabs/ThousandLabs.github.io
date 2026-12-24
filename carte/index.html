@@ -25,6 +25,13 @@ a{color:inherit}button{font:inherit;color:inherit;background:none;border:0;curso
 .alt{display:inline-flex;align-items:center;min-height:46px;padding:0 4px;text-underline-offset:5px;text-decoration-color:#8593aa}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
+<style>
+/* Téléphone : sections resserrées */
+@media(max-width:600px){body #etudes,body .bande,body #liste,body #acheter,body #questions,body #equipe{padding-block:40px}body .app{gap:22px}body #quiz{margin-top:32px}body #quiz+.app{margin-top:40px;padding-top:40px}body .bande>div{gap:28px}
+body .app .in,body .bande .in,body #equipe .in{font-size:17px;margin-bottom:14px}body .ecrans figure{width:42vw}body .ecrans img{border-radius:20px;border-width:5px}body .ecrans figcaption{font-size:14px}
+body #ecr{height:372px}body .lec canvas{width:132px;height:132px;margin-bottom:10px}body .lec{padding-top:20px}body .lec input{margin-top:14px!important}body .bande ul{margin-bottom:20px;gap:10px}body #acheter ol{gap:18px}body #acheter h2{margin-bottom:20px}body #acheter .in{margin-top:20px}
+body .l{padding:16px 0}body #equipe .in{margin-bottom:22px}body #questions h2{margin-bottom:2px}}
+</style>
 </head>
 <body>
 <style>
@@ -48,7 +55,7 @@ a{color:inherit}button{font:inherit;color:inherit;background:none;border:0;curso
 .ile{position:absolute;z-index:2;left:0;top:0;min-height:44px;padding:0 6px 14px;font-size:15px;font-weight:500;white-space:nowrap;text-shadow:0 1px 10px #04101f,0 0 3px #04101f;transition:opacity .4s;opacity:0}
 .ile::after{content:"";position:absolute;left:50%;bottom:0;width:1px;height:14px;background:var(--gold)}
 .ile.vu{opacity:1}.ile:not(.vu){pointer-events:none}.ile:hover{color:var(--gold)}
-#tete{display:flex;align-items:center;gap:14px;margin-bottom:10px}#tete h2{margin:0!important}#tete img,.l img{border-radius:22%;flex:none}.l h3{display:flex;align-items:center;gap:14px}
+#tete{display:flex;align-items:center;gap:14px;margin-bottom:10px}#tete h2{margin:0!important}#pi{margin-left:auto;flex:none;width:46px;height:46px;border-radius:7px;display:grid;place-items:center;box-shadow:inset 0 0 0 1px #ffffff3a}#tete img,.l img{border-radius:22%;flex:none}.l h3{display:flex;align-items:center;gap:14px}
 [hidden]{display:none!important}
 @media(min-width:700px) and (min-aspect-ratio:1/1){#mer::after{height:100%;background:linear-gradient(90deg,#0b1626d9,#0b162680 30%,transparent 55%),linear-gradient(transparent 70%,#0b1626b0)}#txt{max-width:400px;bottom:auto;top:56%;transform:translateY(-50%)}}
 @media(max-width:600px){#mer nav{gap:14px}#mer header a{font-size:14px}.ile{font-size:14px}#txt #accueil h1{font-size:29px}#txt p{margin-bottom:14px}}
@@ -61,7 +68,7 @@ a{color:inherit}button{font:inherit;color:inherit;background:none;border:0;curso
 </style>
 <section id="mer" aria-label="L'archipel Thousand Labs">
   <canvas id="c" aria-hidden="true"></canvas>
-  <header><b>Thousand Labs</b><nav><a href="#etudes">Études</a><a href="#sans-pub">Sans pub</a><a href="#tone-dial">Musique</a><a href="#liste">Tout</a></nav></header>
+  <header><b>Thousand Labs</b><nav><a href="#etudes">Études</a><a href="#sans-pub">Sans pub</a><a href="#tone-dial">Musique</a><a href="#liste">Gestion</a></nav></header>
   <div id="noms"></div>
   <div id="txt">
     <div class="vue" id="accueil">
@@ -70,7 +77,7 @@ a{color:inherit}button{font:inherit;color:inherit;background:none;border:0;curso
       <div id="besoins"><button data-k="0" data-m="Besoin / Préparer mes examens"><svg width="22" height="22" viewBox="0 0 24 24" style="--c:#7c97ff" aria-hidden="true"><path d="M9 5h12M9 12h9M9 19h6"/><path d="M2.500 5l1.500 1.500L6.500 4"/><circle cx="4" cy="12" r="1.500"/><circle cx="4" cy="19" r="1.500"/></svg>Préparer mes examens</button><button data-k="1" data-m="Besoin / Apprendre l'anglais"><svg width="22" height="22" viewBox="0 0 24 24" style="--c:#4cc9da" aria-hidden="true"><path d="M3 5.500h13a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H9l-4 4v-4H3a0 0 0 0 1 0 0z"/><path d="M7 9.300h7M7 12.300h4"/></svg>Apprendre l'anglais</button><button data-k="6" data-m="Besoin / Ne plus voir de pubs"><svg width="22" height="22" viewBox="0 0 24 24" style="--c:#ff8b9c" aria-hidden="true"><path d="M12 2.500l8 3v6c0 5-3.400 8.600-8 10.200-4.600-1.600-8-5.200-8-10.200v-6z"/><path d="M10.200 9l4.300 2.700-4.300 2.700z"/></svg>Ne plus voir de pubs</button><button data-k="3" data-m="Besoin / Écouter ma musique"><svg width="22" height="22" viewBox="0 0 24 24" style="--c:#f2b544" aria-hidden="true"><circle cx="12" cy="12" r="9.500"/><path d="M8 10.500v3M12 7.500v9M16 10v4"/></svg>Écouter ma musique</button><button data-k="2" data-m="Besoin / Gérer mon argent"><svg width="22" height="22" viewBox="0 0 24 24" style="--c:#3fd1b0" aria-hidden="true"><rect x="2" y="6.500" width="19" height="13.500" rx="3"/><path d="M21 10.500h-4a2.700 2.700 0 0 0 0 5.400h4M5 6.500l10.500-4 1.800 4"/></svg>Gérer mon argent</button></div>
     </div>
     <div class="vue" id="fiche" hidden aria-live="polite">
-      <div id="tete"><img id="icone" alt="" width="54" height="54"><h2 id="nom"></h2></div><p id="quoi"></p><p class="px" id="prix"></p>
+      <div id="tete"><img id="icone" alt="" width="54" height="54"><h2 id="nom"></h2><button id="pi" aria-label="Partager"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.600 13.500l6.800 4M15.400 6.500l-6.800 4"/></svg></button></div><p id="quoi"></p><p class="px" id="prix"></p>
       <div class="act"><a class="go" id="ouvrir"></a><a class="alt" id="plus"></a></div>
       <div id="nav"><button id="av">Précédente</button><button id="haut">Tout l'archipel</button><button id="ap">Suivante</button></div>
     </div>
@@ -81,36 +88,49 @@ a{color:inherit}button{font:inherit;color:inherit;background:none;border:0;curso
 #etudes{padding:clamp(56px,9vw,112px) max(18px,4vw);background:var(--deep)}
 #etudes>div{max-width:1120px;margin:auto}
 .app{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,6vw,88px);align-items:center}
-.app+.app{margin-top:clamp(56px,8vw,96px);padding-top:clamp(56px,8vw,96px);border-top:1px solid var(--line)}
+#quiz+.app{margin-top:clamp(56px,8vw,96px);padding-top:clamp(56px,8vw,96px);border-top:1px solid var(--line)}
 .app h2{font-size:clamp(34px,5vw,56px);line-height:1.04;letter-spacing:-.025em;margin:0 0 18px;text-wrap:balance}
-.app+.app h2{font-size:clamp(30px,4vw,46px)}
+#quiz+.app h2{font-size:clamp(30px,4vw,46px)}
 .app .tt{display:flex;align-items:center;gap:14px;margin:0 0 14px;font-size:21px;font-weight:700}.app .tt img{border-radius:22%}
 .app .in{font-size:18px;color:var(--soft);margin:0 0 16px;max-width:52ch}.app .p{font-weight:500;margin:0 0 20px}
 .app .act{display:flex;flex-wrap:wrap;gap:6px 18px}
-.app .essai{background:#0b1626;border-radius:12px;padding:clamp(18px,3vw,28px)}
-.app .essai>p{margin:0 0 14px}.app .essai .q{font-size:18px;font-weight:500}.app .essai .leg{font-size:14px;color:var(--soft);margin:14px 0 0}
+.pa{gap:8px}.pa span{text-decoration:underline;text-decoration-color:#8593aa;text-underline-offset:5px}
+.ecrans{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x proximity;overscroll-behavior-x:contain;padding:4px 0 14px;scrollbar-width:thin;scrollbar-color:#ffffff40 transparent}
+.ecrans figure{flex:none;width:min(216px,56vw);margin:0;scroll-snap-align:start}
+.ecrans img{display:block;width:100%;height:auto;border-radius:24px;border:6px solid #05080e;box-shadow:0 0 0 1px #ffffff30;background:#eef2f7}
+.ecrans figcaption{font-size:15px;line-height:1.35;color:var(--soft);margin-top:12px}
+#quiz{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px clamp(28px,6vw,88px);align-items:start;margin-top:clamp(40px,6vw,72px);--gold:#7c97ff;scroll-margin-top:16px}
+#quiz h3{font-size:clamp(26px,3.4vw,38px);line-height:1.08;letter-spacing:-.02em;margin:0 0 10px}#quiz .in{font-size:17px;color:var(--soft);margin:0 0 16px;max-width:46ch}
+#defi{margin:0 0 16px;padding:12px 14px;border-radius:7px;background:#f0ac2e;color:#1a1405;font-weight:500}
+#sujets{display:flex;flex-wrap:wrap;gap:8px}#sujets button{min-height:44px;padding:0 16px;border-radius:7px;box-shadow:inset 0 0 0 1px #ffffff3a;font-weight:500}#sujets button[aria-pressed=true]{background:var(--gold);color:#0e1730;box-shadow:none}
+.essai{background:#0b1626;border-radius:12px;padding:clamp(18px,3vw,28px)}.essai>p{margin:0 0 14px}.essai .q{font-size:18px;font-weight:500}.essai [tabindex="-1"]:focus{outline:none}
+.essai .av{display:flex;justify-content:space-between;font-size:15px;color:var(--soft)}
+.essai .note{font-size:58px;line-height:1;font-weight:700;letter-spacing:-.03em;margin:0 0 10px}.essai .note small{font-size:24px;font-weight:500;color:var(--soft)}
+.essai .fin{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;margin-top:16px}
 #rep{display:grid;gap:8px}#rep button{min-height:50px;padding:8px 14px;border-radius:7px;text-align:left;box-shadow:inset 0 0 0 1px #ffffff33;display:flex;justify-content:space-between;align-items:center;gap:10px}
 #rep button.ok{box-shadow:inset 0 0 0 2px #5fd6a4;background:#123528}#rep button.non{box-shadow:inset 0 0 0 2px #ff8b9c;background:#3a1a26}#rep button b{font-size:14px}
-#exp{min-height:78px;margin:14px 0 0!important;color:var(--soft)}
-#carte{width:100%;min-height:210px;border-radius:12px;background:#0f7685;padding:22px;display:grid;align-content:center;justify-items:center;text-align:center;gap:8px;transition:background .25s}
-#carte b{font-size:28px;line-height:1.15}#carte span{color:#dff3f5}#carte.dos{background:#f4f1ea;color:#13303a}#carte.dos span{color:#3d5760}
-@media(max-width:820px){.app{grid-template-columns:minmax(0,1fr)}}
+#exp{margin:14px 0 0!important;color:var(--soft)}
+@media(max-width:820px){.app,#quiz{grid-template-columns:minmax(0,1fr)}.ecrans{margin-inline:calc(-1*max(18px,4vw));padding-inline:max(18px,4vw);scroll-padding-inline:max(18px,4vw)}}
 </style>
 <section id="etudes"><div>
   <div class="app" style="--gold:#7c97ff">
     <div>
       <p class="tt"><img src="icones/ScoreUp.png" alt="" width="52" height="52">ScoreUp</p>
       <h2>Arrivez à l'examen en ayant déjà fait l'épreuve.</h2>
-      <p class="in">82 séries de questions, 21 ateliers qui créent des exercices corrigés à volonté et un examen blanc chronométré, noté sur 20. Des contenus de première année, choisis selon votre école et votre filière. Hors ligne, sur votre téléphone.</p>
+      <p class="in">82 séries de questions, 21 ateliers d'exercices corrigés et un examen blanc noté sur 20. Pour la première année, selon votre école et votre filière, même hors ligne.</p>
       <p class="p">2 000 F pour 1 mois, 5 000 F à vie</p>
-      <div class="act"><a class="go" href="https://thousandlabs.github.io/ScoreUp/">Essayer 5 jours gratuitement</a><a class="alt" href="https://thousandlabs.github.io/ScoreUp/ScoreUp-presentation.pdf">Voir la brochure</a></div>
+      <div class="act"><a class="go" href="https://thousandlabs.github.io/ScoreUp/">Essayer 5 jours gratuitement</a><a class="alt" href="https://thousandlabs.github.io/ScoreUp/ScoreUp-presentation.pdf">Voir la brochure</a><button class="alt pa" data-pa="ScoreUp" data-m="Partager / ScoreUp"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.600 13.500l6.800 4M15.400 6.500l-6.800 4"/></svg><span>Partager</span></button></div>
     </div>
-    <div class="essai">
-      <p class="q">Une entreprise achète des marchandises à crédit. Quel compte est crédité ?</p>
-      <div id="rep"><button>571 Caisse</button><button data-ok>401 Fournisseurs</button><button>601 Achats de marchandises</button></div>
-      <p id="exp" aria-live="polite">Choisissez une réponse pour voir la correction.</p>
-      <p class="leg">Exemple de question à choix multiple.</p>
+    <div class="ecrans" role="group" tabindex="0" aria-label="Écrans de ScoreUp, à faire défiler"><figure><img src="ecrans/su-question.webp" alt="Question à choix multiple corrigée dans ScoreUp" width="507" height="1040" loading="lazy" decoding="async"><figcaption>Chaque réponse est corrigée aussitôt.</figcaption></figure><figure><img src="ecrans/su-examen.webp" alt="Réglages de l'examen blanc : matières, nombre de questions, temps" width="507" height="1040" loading="lazy" decoding="async"><figcaption>L'examen blanc, à composer selon vos matières.</figcaption></figure><figure><img src="ecrans/su-excel.webp" alt="Exercice Excel corrigé : prix TTC avec une référence absolue" width="507" height="1040" loading="lazy" decoding="async"><figcaption>L'atelier Excel corrige vos formules.</figcaption></figure><figure><img src="ecrans/su-matieres.webp" alt="Liste des matières et révision éclair" width="507" height="1040" loading="lazy" decoding="async"><figcaption>Vos matières et votre avancée, au même endroit.</figcaption></figure></div>
+  </div>
+  <div id="quiz">
+    <div>
+      <h3>Testez-vous en 5 questions</h3>
+      <p class="in">De vraies questions de ScoreUp, notées sur 20. Choisissez votre matière.</p>
+      <p id="defi" hidden></p>
+      <div id="sujets" role="group" aria-label="Matière"></div>
     </div>
+    <div class="essai" id="jeu"></div>
   </div>
   <div class="app" style="--gold:#35b4c6">
     <div>
@@ -118,9 +138,9 @@ a{color:inherit}button{font:inherit;color:inherit;background:none;border:0;curso
       <h2>L'anglais, du niveau débutant au bilingue.</h2>
       <p class="in">360 unités de leçons, 62 histoires illustrées à lire et à écouter, 36 podcasts, la prononciation au micro et plus de 3 400 cartes de révision.</p>
       <p class="p">3 000 F, une seule fois</p>
-      <div class="act"><a class="go" href="https://thousandlabs.github.io/Grand-Line/">Essayer 72 h gratuitement</a><a class="alt" href="https://thousandlabs.github.io/Grand-Line/Grand-Line-presentation.pdf">Voir la brochure</a></div>
+      <div class="act"><a class="go" href="https://thousandlabs.github.io/Grand-Line/">Essayer 72 h gratuitement</a><a class="alt" href="https://thousandlabs.github.io/Grand-Line/Grand-Line-presentation.pdf">Voir la brochure</a><button class="alt pa" data-pa="Grand Line" data-m="Partager / Grand Line"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.600 13.500l6.800 4M15.400 6.500l-6.800 4"/></svg><span>Partager</span></button></div>
     </div>
-    <div class="essai"><button id="carte" aria-live="polite"><b>to look forward to</b><span>Touchez la carte pour voir le sens</span></button><p class="leg">Exemple de carte de révision.</p></div>
+    <div class="ecrans" role="group" tabindex="0" aria-label="Écrans de Grand Line, à faire défiler"><figure><img src="ecrans/gl-parcours.webp" alt="Accueil de Grand Line avec la prochaine leçon" width="507" height="1040" loading="lazy" decoding="async"><figcaption>Votre prochaine leçon vous attend dès l'accueil.</figcaption></figure><figure><img src="ecrans/gl-exercice.webp" alt="Exercice de vocabulaire réussi" width="507" height="1040" loading="lazy" decoding="async"><figcaption>Des exercices courts, corrigés sur-le-champ.</figcaption></figure><figure><img src="ecrans/gl-histoire.webp" alt="Dialogue en anglais avec bouton Traduire" width="507" height="1040" loading="lazy" decoding="async"><figcaption>Touchez un mot de l'histoire pour le traduire.</figcaption></figure><figure><img src="ecrans/gl-histoires.webp" alt="Liste des histoires par niveau" width="507" height="1040" loading="lazy" decoding="async"><figcaption>Des histoires et des podcasts, de A1 à C2.</figcaption></figure></div>
   </div>
 </div></section>
 
@@ -163,6 +183,7 @@ a{color:inherit}button{font:inherit;color:inherit;background:none;border:0;curso
 .demo{display:grid;gap:20px;justify-items:center}.demo p{margin:0;font-size:14px;color:var(--soft);text-align:center;max-width:36ch}
 #sans-pub .demo p{color:#dcc4cd}
 /* tone dial */
+.act2{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center}
 #tone-dial{--gold:#f2b544;background:#0d1017}
 #tone-dial .tt{display:flex;align-items:center;gap:16px;margin-bottom:20px}#tone-dial .tt img{border-radius:22%}#tone-dial .tt h3{margin:0;font-size:22px}#tone-dial .tt p{margin:0;color:var(--soft)}
 .tel>.lec{height:auto}.lec{background:linear-gradient(#3a2c14,#14161d 46%,#0d1017);padding:26px 20px 18px;display:flex;flex-direction:column}
@@ -190,6 +211,7 @@ a{color:inherit}button{font:inherit;color:inherit;background:none;border:0;curso
       <div class="pk" data-os="ios"><h3>Pack Lite</h3><p>Pour iPhone et iPad, sans jailbreak ni ordinateur.</p><p class="p">5 000 F, une seule fois</p><a class="go" data-m="Pack Lite / WhatsApp" href="https://wa.me/221711216581?text=Bonjour%2C%20je%20souhaite%20r%C3%A9server%20le%20Pack%20Lite%20(iPhone).">Réserver</a><a class="alt" href="../Pack-Lite.pdf?v=20261222">Voir la brochure</a></div>
     </div>
     <p class="note">Sur iPhone, Google combat ces solutions en permanence. Nous en installons cinq, et si l'une cesse de fonctionner, nous la remplaçons.</p>
+    <button class="alt pa" data-pa="Téléphone sans pub" data-m="Partager / Téléphone sans pub"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.600 13.500l6.800 4M15.400 6.500l-6.800 4"/></svg><span>Partager</span></button>
   </div>
   <div class="demo">
     <div class="seg" role="group" aria-label="Comparer"><button id="avec" aria-pressed="true">Avant</button><button id="sans" aria-pressed="false">Après</button></div>
@@ -228,7 +250,7 @@ a{color:inherit}button{font:inherit;color:inherit;background:none;border:0;curso
       <li><svg class="trait" width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.500 10.500z"/></svg><span>Minuterie de sommeil, playlists automatiques et bilan du mois à partager.</span></li>
     </ul>
     <p class="in" style="color:var(--ink);font-weight:500;margin-bottom:18px">Essai gratuit de 72 h, puis 1 000 F une seule fois.</p>
-    <div id="tdl"><a class="go" href="https://github.com/ThousandLabs/Tone-Dial/releases/latest/download/ToneDial.apk">Essayer 72 h gratuitement</a></div>
+    <div class="act2"><div id="tdl"><a class="go" href="https://github.com/ThousandLabs/Tone-Dial/releases/latest/download/ToneDial.apk">Essayer 72 h gratuitement</a></div><button class="alt pa" data-pa="Tone Dial" data-m="Partager / Tone Dial"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.600 13.500l6.800 4M15.400 6.500l-6.800 4"/></svg><span>Partager</span></button></div>
     <p class="note" id="tdn">Ouvrez ensuite le fichier téléchargé. La première fois, Android vous demande d'autoriser l'installation depuis votre navigateur.</p>
   </div>
 </div></section>
@@ -237,29 +259,42 @@ a{color:inherit}button{font:inherit;color:inherit;background:none;border:0;curso
 #liste{padding:clamp(48px,8vw,96px) max(18px,4vw);background:var(--deep)}
 #liste>div{max-width:1120px;margin:auto}
 #liste h2{font-size:clamp(30px,4.4vw,44px);line-height:1.08;letter-spacing:-.02em;margin:0 0 8px}
-#liste h2:not(:first-child){margin-top:64px}
+#acheter{padding:clamp(48px,8vw,96px) max(18px,4vw);background:var(--sea)}#acheter>div{max-width:1120px;margin:auto}
+#acheter h2{font-size:clamp(30px,4.4vw,44px);line-height:1.08;letter-spacing:-.02em;margin:0 0 28px}#acheter .in{color:var(--soft);margin:28px 0 0}
+#acheter ol{list-style:none;counter-reset:e;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px clamp(24px,4vw,56px)}
+#acheter li{counter-increment:e;position:relative;padding-left:46px}#acheter li::before{content:counter(e);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;background:var(--gold);color:#141c2b;font-weight:700;display:grid;place-items:center}
+#acheter h3{margin:2px 0 4px;font-size:20px}#acheter li p{margin:0;color:var(--soft)}#acheter li b{color:var(--ink);white-space:nowrap}#copier{text-decoration:underline;padding:0}
+@media(max-width:820px){#acheter ol{grid-template-columns:minmax(0,1fr)}}
+.l .act{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center}
 #liste .in{color:var(--soft);margin:0 0 26px;max-width:60ch}
-.l{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,2fr) minmax(0,1fr) auto;gap:6px 28px;align-items:center;padding:20px 0;border-top:1px solid var(--line)}
+.l{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr) minmax(0,1.1fr) auto;gap:6px 28px;align-items:center;padding:20px 0;border-top:1px solid var(--line)}
 .l h3{margin:0;font-size:21px}.l p{margin:0;color:var(--soft)}.l .p{color:var(--ink);font-weight:500}
 .l .go{white-space:nowrap}
-@media(max-width:820px){.l{grid-template-columns:minmax(0,1fr)}.l .go{justify-self:start;margin-top:8px}}
+@media(max-width:820px){.l{grid-template-columns:minmax(0,1fr)}.l .act{margin-top:8px}}
 #equipe{padding:clamp(48px,8vw,96px) max(18px,4vw);background:var(--sea)}
 #equipe>div{max-width:1120px;margin:auto}
 #equipe h2{font-size:clamp(30px,4.4vw,44px);line-height:1.08;letter-spacing:-.02em;margin:0 0 12px}
 #equipe .in{margin:0 0 36px;max-width:60ch;font-size:18px}
 #equipe .pts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:28px}
 #equipe h3{margin:10px 0 4px;font-size:19px}#equipe .pt p{margin:0;color:var(--soft)}#equipe svg{display:block}
+@media(max-width:600px){#equipe .pts{gap:20px}#equipe .pt{display:grid;grid-template-columns:32px minmax(0,1fr);gap:0 14px}#equipe .pt svg{grid-row:1/3;width:26px}#equipe h3{margin:0 0 2px}}
 footer{border-top:1px solid var(--line);padding:34px max(18px,4vw) 48px;background:var(--sea);color:var(--soft);font-size:15px}
 footer div{max-width:1120px;margin:auto;display:flex;flex-wrap:wrap;gap:6px 28px;align-items:center}
 footer a{display:inline-flex;align-items:center;min-height:44px}
 </style>
 <section id="liste"><div>
-  <h2>Toutes les applis</h2>
-  <p class="in">Elles fonctionnent hors ligne et sans compte. Aucun abonnement.</p>
+  <h2>Votre argent, vos ventes, votre électricité</h2>
+  <p class="in">Trois applis qui fonctionnent hors ligne et sans compte. Chacune s'essaie 72 h gratuitement.</p>
   <div id="la"></div>
-  <h2>Nos services</h2>
-  <p class="in">Nous configurons votre téléphone avec vous, en une seule séance à l'ISM.</p>
-  <div id="ls"></div>
+</div></section>
+<section id="acheter"><div>
+  <h2>Acheter une appli</h2>
+  <ol>
+    <li><h3>Essayez gratuitement</h3><p>5 jours pour ScoreUp, 72 h pour les autres applis. Vous ne payez rien avant.</p></li>
+    <li><h3>Payez</h3><p>Par Wave ou Orange Money au <b>78 145 66 70</b>, ou en espèces.</p><button class="alt" id="copier" data-m="Acheter / Copier le numéro">Copier le numéro</button></li>
+    <li><h3>Recevez votre code</h3><p>Dans l'appli, touchez « Acheter » : votre demande WhatsApp s'écrit toute seule. Votre code d'activation arrive dès que le paiement est vérifié.</p></li>
+  </ol>
+  <p class="in">Pour un Pack Nika ou un Pack Lite, <a href="#sans-pub">réservez sur WhatsApp</a> : nous convenons d'un créneau à l'ISM.</p>
 </div></section>
 <style>
 #questions{padding:clamp(48px,8vw,96px) max(18px,4vw);background:var(--deep);border-top:1px solid var(--line)}
@@ -275,7 +310,6 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
 <section id="questions"><div>
   <div><h2>Avant de vous lancer</h2><a class="alt" href="https://wa.me/221711216581">Poser une autre question sur WhatsApp</a></div>
   <div>
-    <details open><summary>Comment payer ?</summary><p>Par Wave ou Orange Money au 78 145 66 70, ou en espèces. Pour une application, vous recevez ensuite votre code d'activation sur WhatsApp.</p></details>
     <details><summary>Y a-t-il un abonnement ?</summary><p>Non. Les applications et les services se paient une seule fois. Seul ScoreUp propose aussi une formule d'un mois, à côté de l'accès à vie.</p></details>
     <details><summary>Où se passent les installations ?</summary><p>À l'ISM, en personne et devant vous. Écrivez-nous sur WhatsApp pour convenir d'un créneau.</p></details>
     <details><summary>Faut-il une connexion pour utiliser les applications ?</summary><p>Elles fonctionnent hors ligne une fois installées. Internet sert à les télécharger, puis à quelques fonctions en ligne, comme la recherche de paroles dans Tone Dial.</p></details>
@@ -309,24 +343,20 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
 
 <script>
 {
-const G="https://thousandlabs.github.io/",W="https://wa.me/221711216581?text=";
-const wa=s=>W+encodeURIComponent("Bonjour, je souhaite réserver "+s+".");
+const G="https://thousandlabs.github.io/";
 // x, z : place dans l'archipel ; s : taille ; f : forme du relief
 const ILES=[
  {n:"ScoreUp",c:"#7c97ff",i:"ScoreUp",x:3.2,z:4.5,s:1.02,f:"campus",q:"Arrivez à l'examen en ayant déjà fait l'épreuve : 82 séries de questions, 21 ateliers d'exercices corrigés et un examen blanc noté sur 20.",p:"2 000 F pour 1 mois, 5 000 F à vie",b:"Essayer 5 jours",u:G+"ScoreUp/",r:G+"ScoreUp/ScoreUp-presentation.pdf"},
  {n:"Grand Line",c:"#35b4c6",i:"Grand-Line",x:11,z:-1.8,s:1,f:"atoll",q:"L'anglais, du niveau débutant au bilingue : leçons, histoires à écouter, prononciation et cartes de révision.",p:"3 000 F, une seule fois",b:"Essayer 72 h",u:G+"Grand-Line/",r:G+"Grand-Line/Grand-Line-presentation.pdf"},
- {n:"Budget Flow",c:"#3fd1b0",i:"Budget-Flow",x:0,z:-19,s:1,f:"terrasses",q:"Vos dépenses, votre budget et vos petits projets commerciaux, en mode simple ou complet.",p:"5 000 F, une seule fois",b:"Ouvrir l'appli",u:G+"Budget-Flow/",r:G+"Budget-Flow/Budget-Flow-presentation.pdf"},
+ {n:"Budget Flow",c:"#3fd1b0",i:"Budget-Flow",x:0,z:-19,s:1,f:"terrasses",q:"Vos dépenses, votre budget et vos petits projets commerciaux, en mode simple ou complet.",p:"Essai gratuit 72 h, puis 5 000 F une seule fois",b:"Essayer 72 h",u:G+"Budget-Flow/",r:G+"Budget-Flow/Budget-Flow-presentation.pdf"},
  {n:"Tone Dial",c:"#f2b445",i:"Tone-Dial",x:9.8,z:-14.5,s:.95,f:"spirale",q:"Votre musique hors ligne et sans publicité : playlists, paroles synchronisées, égaliseur.",p:"Essai gratuit 72 h, puis 1 000 F une seule fois",b:"Essayer 72 h",u:"https://github.com/ThousandLabs/Tone-Dial/releases/latest/download/ToneDial.apk",r:"#tone-dial"},
- {n:"Nexus Track",c:"#a797ff",i:"Nexus-Track",x:-13,z:-22,s:1.1,f:"trio",q:"Les ventes de votre équipe et la répartition des gains, synchronisées entre les membres.",p:"7 500 F par personne, une seule fois",b:"Ouvrir l'appli",u:G+"Nexus-Track/",r:G+"Nexus-Track/Nexus-Track-presentation.pdf"},
- {n:"Power Log",c:"#ff9248",i:"Power-Log",x:16,z:-29,s:1.15,f:"volcan",q:"Votre consommation d'électricité Woyofal, suivie jour après jour pour anticiper les recharges.",p:"5 000 F, une seule fois",b:"Ouvrir l'appli",u:G+"Power-Log/",r:G+"Power-Log/Power-Log-presentation.pdf"},
+ {n:"Nexus Track",c:"#a797ff",i:"Nexus-Track",x:-13,z:-22,s:1.1,f:"trio",q:"Les ventes de votre équipe et la répartition des gains, synchronisées entre les membres.",p:"Essai gratuit 72 h, puis 7 500 F par personne",b:"Essayer 72 h",u:G+"Nexus-Track/",r:G+"Nexus-Track/Nexus-Track-presentation.pdf"},
+ {n:"Power Log",c:"#ff9248",i:"Power-Log",x:16,z:-29,s:1.15,f:"volcan",q:"Votre consommation d'électricité Woyofal, suivie jour après jour pour anticiper les recharges.",p:"Essai gratuit 72 h, puis 5 000 F une seule fois",b:"Essayer 72 h",u:G+"Power-Log/",r:G+"Power-Log/Power-Log-presentation.pdf"},
  {n:"Sans pub",c:"#ff8b9c",i:"",x:-5.8,z:-3,s:1,f:"dome",q:"YouTube sans publicité et des pubs bloquées dans la plupart de vos applis. Nous réglons votre téléphone devant vous, en 20 minutes environ.",p:"5 000 F, une seule fois",b:"Voir l'avant et l'après",u:"#sans-pub",r:""}];
-const SERV=[["Pack Nika","Android : YouTube sans publicité, pubs bloquées dans tout le téléphone, Duolingo en énergie illimitée.","5 000 F","le Pack Nika (Android)"],["Pack Lite","iPhone : YouTube sans publicité, sans jailbreak ni ordinateur, pubs bloquées dans les applis et les jeux.","5 000 F","le Pack Lite (iPhone)"]];
 const ORDRE=[0,1,6,3,2,5,4],suiv=d=>ORDRE[(Math.max(0,ORDRE.indexOf(choix))+d+7)%7];
 const $=i=>document.getElementById(i);
-const rang=(n,q,p,b,u,c,i)=>`<div class="l" style="--gold:${c||"#f3ead8"}"><h3>${i?`<img src="icones/${i}.png" alt="" width="44" height="44">`:""}${n}</h3><p>${q}</p><p class="p">${p}</p><a class="go" href="${u}">${b}</a></div>`;
-$("la").innerHTML=ORDRE.filter(k=>k<6).map(k=>ILES[k]).map(i=>rang(i.n,i.q,i.p,i.b,i.u,i.c,i.i)).join("");
-$("ls").innerHTML=SERV.map((s,k)=>rang(s[0],s[1],s[2],"Réserver",wa(s[3]),k<2?"#ff8b9c":"")).join("");
-$("ls").previousElementSibling.previousElementSibling.id="services";
+const PA=`<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.600 13.500l6.800 4M15.400 6.500l-6.800 4"/></svg>`;
+$("la").innerHTML=[2,5,4].map(k=>ILES[k]).map(i=>`<div class="l" style="--gold:${i.c}"><h3><img src="icones/${i.i}.png" alt="" width="44" height="44">${i.n}</h3><p>${i.q}</p><p class="p">${i.p}</p><div class="act"><a class="go" href="${i.u}">${i.b}</a><a class="alt" href="${i.r}">Brochure</a><button class="alt pa" data-pa="${i.n}" data-m="Partager / ${i.n}">${PA}<span>Partager</span></button></div></div>`).join("");
 $("noms").innerHTML=ILES.map((i,k)=>`<button class="ile" data-k="${k}" style="--gold:${i.c}">${i.n}</button>`).join("");
 const noms=[...document.querySelectorAll(".ile")];
 const calme=matchMedia("(prefers-reduced-motion:reduce)").matches;
@@ -336,7 +366,7 @@ function montrer(k){
   choix=k;document.body.classList.add("part");clearTimeout(minuteur);
   minuteur=setTimeout(()=>{
     $("accueil").hidden=k>=0;$("fiche").hidden=k<0;if(k<0)$("txt").style.removeProperty("--gold");
-    if(k>=0){const i=ILES[k];$("nom").textContent=i.n;$("icone").hidden=!i.i;if(i.i)$("icone").src=`icones/${i.i}.png`;$("txt").style.setProperty("--gold",i.c);$("quoi").textContent=i.q;$("prix").textContent=i.p;
+    if(k>=0){const i=ILES[k];$("nom").textContent=i.n;const nm=i.f==="dome"?"Téléphone sans pub":i.n;$("pi").dataset.pa=nm;$("pi").dataset.m="Partager / "+nm;$("pi").setAttribute("aria-label","Partager "+nm);$("icone").hidden=!i.i;if(i.i)$("icone").src=`icones/${i.i}.png`;$("txt").style.setProperty("--gold",i.c);$("quoi").textContent=i.q;$("prix").textContent=i.p;
       $("ouvrir").textContent=i.b;$("ouvrir").href=i.u;$("plus").hidden=!i.r;$("plus").href=i.r||"#";$("plus").textContent=i.f==="spirale"?"Écouter l'aperçu":"Voir la brochure";if(i.f==="spirale"&&os==="ios"){$("prix").textContent="Sur Android uniquement, 1 000 F une seule fois";$("ouvrir").textContent="Écouter l'aperçu";$("ouvrir").href="#tone-dial";$("plus").hidden=true}}
     document.body.classList.remove("part")},calme?0:420);
   if(k>=0&&self.TLM)TLM("ile",ILES[k].n);
@@ -355,7 +385,7 @@ if(os){const p=document.querySelector(`.pk[data-os=${os}]`);p.insertAdjacentHTML
 let touche=false;const net=v=>{$("ecr").classList.toggle("net",v);$("sans").setAttribute("aria-pressed",v);$("avec").setAttribute("aria-pressed",!v)};
 $("avec").onclick=()=>{touche=true;net(false)};$("sans").onclick=()=>{touche=true;net(true)};
 new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){o.disconnect();setTimeout(()=>touche||net(true),1500)}},{threshold:.6}).observe($("ecr"));
-if(os==="ios"){$("tdl").innerHTML='<a class="alt" href="#liste">Voir les applis pour iPhone</a>';$("tdn").textContent="Tone Dial fonctionne sur Android uniquement. Ouvrez cette page depuis un téléphone Android pour l'essayer."}
+if(os==="ios"){$("tdl").innerHTML='<a class="alt" href="#etudes">Voir les applis pour iPhone</a>';$("tdn").textContent="Tone Dial fonctionne sur Android uniquement. Ouvrez cette page depuis un téléphone Android pour l'essayer."}
 
 // ---------- Aperçu de Tone Dial : le morceau n'est téléchargé qu'au premier appui sur lecture ----------
 const DUR=31.111;
@@ -384,10 +414,37 @@ function ecranSon(){const t=temps();$("t0").textContent="0:"+String(t|0).padStar
 function suivreSon(){ecranSon();if(joue)requestAnimationFrame(suivreSon)}
 ecranSon();document.addEventListener("visibilitychange",()=>{if(document.hidden&&joue)pause()});
 
-// ---------- Exemples ScoreUp et Grand Line ----------
-document.querySelectorAll("#rep button").forEach(b=>b.onclick=()=>{const ok="ok"in b.dataset;document.querySelectorAll("#rep button").forEach(x=>{const v="ok"in x.dataset;x.className=v?"ok":x===b?"non":"";x.querySelector("b")?.remove();if(v||x===b)x.insertAdjacentHTML("beforeend",v?"<b>Bonne réponse</b>":"<b>Votre choix</b>")});
-  $("exp").textContent=(ok?"Exact. ":"Pas tout à fait. ")+"L'achat à crédit crée une dette envers le fournisseur : on débite 601 Achats de marchandises et on crédite 401 Fournisseurs."});
-$("carte").onclick=()=>{const d=$("carte").classList.toggle("dos");$("carte").children[0].textContent=d?"attendre avec impatience":"to look forward to";$("carte").children[1].textContent=d?"I'm looking forward to the holidays.":"Touchez la carte pour voir le sens"};
+// ---------- Quiz ScoreUp : [question, réponses, numéro de la bonne, explication], tiré du catalogue de l'appli ----------
+const QUIZ={"compta":["Comptabilité",[["Un compte d’actif augmente…",["au crédit","au débit et au crédit à la fois","au débit","uniquement en fin d’exercice"],2,"Les emplois augmentent au débit et diminuent au crédit."],["Quelle classe enregistre les charges des activités ordinaires ?",["La classe 6","La classe 7","La classe 8","La classe 4"],0,"Achats, services extérieurs et charges de personnel se trouvent en classe 6."],["Quel est l’ordre logique des documents comptables ?",["Balance, journal, grand livre","Grand livre, balance, journal","Balance, grand livre, journal","Journal, grand livre, balance"],3,"Les opérations sont d’abord journalisées, puis reportées dans les comptes, enfin résumées dans la balance."],["Quel est le numéro du compte Fournisseurs ?",["411","401","521","601"],1,"Le compte 40 désigne les fournisseurs et comptes rattachés, et le 401 les dettes en compte."],["Une entreprise paie son loyer par banque. Quel compte est crédité ?",["Le compte Locations","Le compte Clients","Le compte Banque","Le compte Capital"],2,"La banque diminue : on la crédite, et le compte de charge de location est débité."]]],"droit":["Droit",[["Comment appelle-t-on celui qui doit exécuter l’obligation ?",["Le créancier","Le débiteur","Le témoin","Le mandant"],1,"Le créancier est celui à qui l’obligation est due."],["Que signifie la force obligatoire du contrat ?",["Le contrat est écrit","Le contrat est signé devant notaire","Le contrat dure toujours","Le contrat s’impose aux parties comme une loi"],3,"Les parties doivent l’exécuter et ne peuvent pas s’en défaire seules, sauf cas prévus."],["Qu’est-ce qu’un contrat synallagmatique ?",["Un contrat avec des obligations réciproques","Un contrat gratuit","Un contrat à une seule partie","Un contrat conclu à titre gratuit"],0,"La vente en est l’exemple : livrer d’un côté, payer de l’autre."],["Qu’est-ce que le dol ?",["Une erreur spontanée","Une menace physique","Une tromperie destinée à obtenir le consentement","Une erreur commise seul par le contractant"],2,"L’erreur est ici provoquée par l’autre partie."],["Quelle nullité protège l’intérêt général ?",["La nullité relative","La nullité absolue","La résiliation","La caducité"],1,"La nullité relative ne protège que l’intérêt d’une partie."]]],"marketing":["Marketing",[["Quelles sont les phases du cycle de vie d’un produit, dans l’ordre ?",["Croissance, lancement, déclin, maturité","Maturité, lancement, croissance, déclin","Lancement, maturité, croissance, déclin","Lancement, croissance, maturité, déclin"],3,"Les ventes démarrent, progressent, se stabilisent puis reculent."],["En quoi consiste une politique d’écrémage ?",["Lancer à un prix bas pour vendre beaucoup","Lancer à un prix élevé pour viser peu de clients","S’aligner sur les concurrents","Vendre en dessous du coût"],1,"Elle convient à un produit innovant ou haut de gamme."],["Qu’est-ce qu’une marque de distributeur (MDD) ?",["Une marque d’un grossiste étranger","Une marque sans emballage","Une marque détenue par une enseigne de distribution","Une marque de fabricant vendue dans plusieurs enseignes"],2,"Le distributeur fait fabriquer le produit et le vend sous sa propre marque."],["Laquelle est une action hors média ?",["Le parrainage d’un tournoi","Un spot radio","Une affiche en ville","Une page dans un journal"],0,"Parrainage, promotion des ventes et relations publiques sont du hors-média."],["Que veut dire AIDA ?",["Analyse, Idée, Décision, Achat","Annonce, Image, Diffusion, Audience","Accueil, Information, Demande, Accord","Attention, Intérêt, Désir, Action"],3,"Ce modèle décrit les effets recherchés d’un message publicitaire."]]],"info":["Informatique",[["Quelle commande lit des données ?",["INSERT","SELECT","UPDATE","CREATE"],1,"SELECT ne modifie pas la base."],["Que fait DELETE FROM client; sans WHERE ?",["Elle supprime la table","Elle supprime la première ligne","Elle supprime toutes les lignes de la table","Elle ne fait rien"],2,"La structure de la table reste, mais elle est vidée."],["Une panne rend un site inaccessible. Quel pilier est touché ?",["La disponibilité","La confidentialité","L’intégrité","L’authenticité"],0,"Le service doit être utilisable quand on en a besoin."],["Qu’est-ce que l’hameçonnage (phishing) ?",["Un virus matériel","Une panne réseau","Un logiciel qui enregistre les frappes au clavier","Un message trompeur visant à obtenir des informations"],3,"Il imite souvent une banque ou un service connu."],["Quelle clause filtre les groupes ?",["WHERE","HAVING","ORDER BY","LIMIT"],1,"WHERE filtre avant le regroupement, HAVING après."]]]};
+let sujet="compta",rang=0,bon=0,defi=null;
+{const m=/^([a-z]+)-(\d{1,2})$/.exec(new URLSearchParams(location.search).get("defi")||"");if(m&&Object.keys(QUIZ).includes(m[1])&&+m[2]<=20&&m[2]%4===0)defi={s:m[1],n:+m[2]}}
+if(defi){sujet=defi.s;$("defi").hidden=false;$("defi").textContent=`On vous met au défi : ${defi.n}/20 en ${QUIZ[sujet][0]}. Faites mieux.`}
+$("sujets").innerHTML=Object.keys(QUIZ).map(k=>`<button data-s="${k}">${QUIZ[k][0]}</button>`).join("");
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+function question(foyer){
+  document.querySelectorAll("#sujets button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.s===sujet));
+  const [q,r,ok,ex]=QUIZ[sujet][1][rang],j=$("jeu"),av=el("p","av"),t=el("p","q",q),rep=el("div"),exp=el("p");av.append(el("span","",QUIZ[sujet][0]),el("span","",`Question ${rang+1} sur 5`));
+  t.tabIndex=-1;rep.id="rep";exp.id="exp";exp.setAttribute("aria-live","polite");
+  r.forEach((x,k)=>{const b=el("button","",x);b.onclick=()=>{const v=k===ok;if(v)bon++;
+    [...rep.children].forEach((o,n)=>{o.disabled=true;if(n===ok||n===k){o.className=n===ok?"ok":"non";o.append(el("b","",n===ok?"Bonne réponse":"Votre choix"))}});
+    exp.textContent=(v?"Exact. ":"Pas tout à fait. ")+ex;const s=el("button","go",rang<4?"Question suivante":"Voir ma note");s.style.marginTop="14px";s.onclick=()=>{if(++rang<5)question(true);else note()};j.append(s)};rep.append(b)});
+  j.replaceChildren(av,t,rep,exp);if(foyer){t.focus({preventScroll:true});if(j.getBoundingClientRect().top<0)j.scrollIntoView()}}
+function note(){
+  const n=bon*4,nom=QUIZ[sujet][0],j=$("jeu"),g=el("p","note",String(n)),f=el("div","fin"),lien=G+`carte/?defi=${sujet}-${n}#quiz`;
+  g.append(el("small","","/20"));g.tabIndex=-1;
+  const vs=defi&&defi.s===sujet?(n>defi.n?`Défi remporté : vous passez devant les ${defi.n}/20. `:n===defi.n?`Égalité avec les ${defi.n}/20 du défi. `:`Il vous manque ${defi.n-n} points pour égaler le défi. `):"";
+  const m=el("p","",vs+(n>=16?"Très bonne base. ScoreUp vous fait passer aux exercices et à l'examen blanc.":n>=10?"La moyenne est là. Quelques séances ciblées feront la différence.":"Mieux vaut le découvrir ici qu'à l'examen. ScoreUp reprend vos erreurs une à une."));
+  const d=el("a","go","Défier un ami sur WhatsApp");d.dataset.m="Quiz / Défier un ami";d.target="_blank";d.rel="noopener";d.href="https://wa.me/?text="+encodeURIComponent(`J'ai eu ${n}/20 en ${nom} au quiz ScoreUp. Tu fais mieux ? 5 questions : ${lien}`);
+  const e=el("a","alt","Essayer ScoreUp 5 jours");e.href=G+"ScoreUp/";const r=el("button","alt","Recommencer");r.style.textDecoration="underline";r.onclick=()=>{rang=bon=0;question(true)};
+  f.append(d,e,r);j.replaceChildren(g,m,f);g.focus({preventScroll:true});if(j.getBoundingClientRect().top<0)j.scrollIntoView();if(self.TLM)TLM("clic","Quiz terminé / "+nom)}
+$("sujets").onclick=e=>{const b=e.target.closest("button");if(!b)return;sujet=b.dataset.s;rang=bon=0;question()};question();
+
+// ---------- Partager, copier le numéro ----------
+const PARTS={"ScoreUp":["Pour réviser les partiels : questions corrigées, exercices et examen blanc. 5 jours gratuits.",G+"ScoreUp/"],"Grand Line":["Pour apprendre l'anglais, de A1 à C2, même hors ligne. 72 h gratuites.",G+"Grand-Line/"],"Tone Dial":["Un lecteur de musique Android sans publicité, avec les paroles. 72 h gratuites.",G+"carte/#tone-dial"],"Téléphone sans pub":["YouTube sans publicité, sur Android et iPhone. Installation à l'ISM.",G+"carte/#sans-pub"],"Budget Flow":["Pour suivre ses dépenses et son budget, même hors ligne. 72 h gratuites.",G+"Budget-Flow/"],"Power Log":["Pour suivre sa consommation Woyofal et prévoir ses recharges. 72 h gratuites.",G+"Power-Log/"],"Nexus Track":["Pour suivre les ventes d'une équipe et répartir les gains. 72 h gratuites.",G+"Nexus-Track/"]};
+document.addEventListener("click",async e=>{const b=e.target.closest("[data-pa]");if(!b)return;const n=b.dataset.pa,[t,url]=PARTS[n],text=n+" : "+t;
+  if(navigator.share)try{await navigator.share({title:n,text,url});return}catch(x){if(x.name==="AbortError")return}
+  open("https://wa.me/?text="+encodeURIComponent(text+" "+url),"_blank","noopener")});
+$("copier").onclick=async()=>{let ok=true;try{await navigator.clipboard.writeText("781456670")}catch(e){ok=false}$("copier").textContent=ok?"Numéro copié":"Copie impossible : notez le numéro";setTimeout(()=>$("copier").textContent="Copier le numéro",2500)};
 
 // ---------- Relief, calculé sur l'appareil : aucune image à télécharger ----------
 const fr=x=>x-Math.floor(x),mix=(a,b,t)=>a+(b-a)*t,sat=x=>x<0?0:x>1?1:x,ss=(a,b,x)=>{x=sat((x-a)/(b-a));return x*x*(3-2*x)};
