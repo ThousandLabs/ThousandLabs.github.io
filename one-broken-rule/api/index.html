@@ -1,0 +1,131 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>API usage | One Broken Rule Publisher</title><link rel="icon" href="/logo-icone.png"><style>@font-face{font-family:"Space Grotesk";src:url(/carte/space-grotesk.woff2) format("woff2");font-weight:300 700}
+body{margin:0;background:#15233f;color:#fff;font:16px/1.6 "Space Grotesk",system-ui,sans-serif;padding:32px 20px}
+main{max-width:860px;margin:auto}h1{font-size:clamp(28px,5vw,40px);line-height:1.1}h2{color:#e8a317;margin-top:40px}
+p,li{color:#d5dce8}a{color:#fff}svg{width:100%;height:auto;background:#fff;border-radius:10px;margin:12px 0}
+pre{background:#0d1730;color:#d5dce8;padding:16px;border-radius:8px;overflow-x:auto;font-size:12.5px;line-height:1.45}</style></head><body><main>
+<h1>One Broken Rule Publisher: how we use the YouTube Data API</h1>
+<p>One Broken Rule Publisher is an internal, non-public tool of Thousand Labs. It uploads and schedules the animated episodes we produce ourselves on our own YouTube channel, One Broken Rule. It is used by one person, the channel owner, and never accesses any other channel or any user data.</p>
+<h2>API methods used</h2><ul><li><b>videos.insert</b> (resumable upload, about 10 to 20 videos per month), with <code>status.publishAt</code> to schedule the release.</li><li><b>thumbnails.set</b> for the episode thumbnail.</li><li><b>channels.list</b> (<code>mine=true</code>) once, to confirm the authorized channel.</li></ul>
+<h2>Architecture</h2><svg viewBox="0 0 900 330" xmlns="http://www.w3.org/2000/svg" font-family="Arial,sans-serif"><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#e8a317"/></marker></defs>
+<rect x="20" y="40" width="200" height="80" rx="10" fill="#eef2f8" stroke="#15233f" stroke-width="2"/><text x="120.0" y="72.0" text-anchor="middle" font-size="16" font-weight="700" fill="#15233f">Private GitHub repository</text><text x="120.0" y="94.0" text-anchor="middle" font-size="12.5" fill="#3a4a66">scripts, schedule, episodes</text>
+<rect x="20" y="210" width="200" height="80" rx="10" fill="#eef2f8" stroke="#15233f" stroke-width="2"/><text x="120.0" y="242.0" text-anchor="middle" font-size="16" font-weight="700" fill="#15233f">Encrypted token</text><text x="120.0" y="264.0" text-anchor="middle" font-size="12.5" fill="#3a4a66">OAuth refresh token (AES-256)</text>
+<rect x="340" y="120" width="220" height="90" rx="10" fill="#eef2f8" stroke="#15233f" stroke-width="2"/><text x="450.0" y="157.0" text-anchor="middle" font-size="16" font-weight="700" fill="#15233f">GitHub Actions runner</text><text x="450.0" y="179.0" text-anchor="middle" font-size="12.5" fill="#3a4a66">One Broken Rule Publisher</text>
+<rect x="680" y="40" width="200" height="80" rx="10" fill="#eef2f8" stroke="#15233f" stroke-width="2"/><text x="780.0" y="72.0" text-anchor="middle" font-size="16" font-weight="700" fill="#15233f">Google OAuth 2.0</text><text x="780.0" y="94.0" text-anchor="middle" font-size="12.5" fill="#3a4a66">oauth2.googleapis.com</text>
+<rect x="680" y="210" width="200" height="80" rx="10" fill="#eef2f8" stroke="#15233f" stroke-width="2"/><text x="780.0" y="242.0" text-anchor="middle" font-size="16" font-weight="700" fill="#15233f">YouTube Data API v3</text><text x="780.0" y="264.0" text-anchor="middle" font-size="12.5" fill="#3a4a66">videos.insert, thumbnails.set</text>
+<line x1="220" y1="80" x2="340" y2="145" stroke="#e8a317" stroke-width="3" marker-end="url(#a)"/><text x="280.0" y="104.5" text-anchor="middle" font-size="12" fill="#15233f">rendered video + metadata</text><line x1="220" y1="250" x2="340" y2="190" stroke="#e8a317" stroke-width="3" marker-end="url(#a)"/><text x="280.0" y="212.0" text-anchor="middle" font-size="12" fill="#15233f">decrypted at run time</text>
+<line x1="560" y1="140" x2="680" y2="85" stroke="#e8a317" stroke-width="3" marker-end="url(#a)"/><text x="620.0" y="104.5" text-anchor="middle" font-size="12" fill="#15233f">refresh access token</text><line x1="560" y1="185" x2="680" y2="245" stroke="#e8a317" stroke-width="3" marker-end="url(#a)"/><text x="620.0" y="207.0" text-anchor="middle" font-size="12" fill="#15233f">upload to own channel</text>
+<text x="450" y="315" text-anchor="middle" font-size="13" fill="#3a4a66">Single channel (One Broken Rule), owned by Thousand Labs. No end users, no third-party data.</text></svg>
+<h2>User flow</h2><svg viewBox="0 0 900 420" xmlns="http://www.w3.org/2000/svg" font-family="Arial,sans-serif"><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#e8a317"/></marker></defs>
+<text x="20" y="28" font-size="15" font-weight="700" fill="#15233f">A. One-time authorization (channel owner only)</text>
+<rect x="20" y="45" width="190" height="70" rx="10" fill="#eef2f8" stroke="#15233f" stroke-width="2"/><text x="115.0" y="72.0" text-anchor="middle" font-size="16" font-weight="700" fill="#15233f">Owner starts</text><text x="115.0" y="94.0" text-anchor="middle" font-size="12.5" fill="#3a4a66">authorization workflow</text><rect x="245" y="45" width="190" height="70" rx="10" fill="#eef2f8" stroke="#15233f" stroke-width="2"/><text x="340.0" y="72.0" text-anchor="middle" font-size="16" font-weight="700" fill="#15233f">Device code shown</text><text x="340.0" y="94.0" text-anchor="middle" font-size="12.5" fill="#3a4a66">in workflow run</text><rect x="470" y="45" width="190" height="70" rx="10" fill="#eef2f8" stroke="#15233f" stroke-width="2"/><text x="565.0" y="72.0" text-anchor="middle" font-size="16" font-weight="700" fill="#15233f">Owner signs in</text><text x="565.0" y="94.0" text-anchor="middle" font-size="12.5" fill="#3a4a66">google.com/device</text><rect x="695" y="45" width="185" height="70" rx="10" fill="#eef2f8" stroke="#15233f" stroke-width="2"/><text x="787.5" y="72.0" text-anchor="middle" font-size="16" font-weight="700" fill="#15233f">Token stored</text><text x="787.5" y="94.0" text-anchor="middle" font-size="12.5" fill="#3a4a66">encrypted in repo</text>
+<line x1="210" y1="80" x2="245" y2="80" stroke="#e8a317" stroke-width="3" marker-end="url(#a)"/><line x1="435" y1="80" x2="470" y2="80" stroke="#e8a317" stroke-width="3" marker-end="url(#a)"/><line x1="660" y1="80" x2="695" y2="80" stroke="#e8a317" stroke-width="3" marker-end="url(#a)"/>
+<text x="20" y="178" font-size="15" font-weight="700" fill="#15233f">B. Every new episode (automatic, about every 3 days)</text>
+<rect x="20" y="195" width="190" height="80" rx="10" fill="#eef2f8" stroke="#15233f" stroke-width="2"/><text x="115.0" y="227.0" text-anchor="middle" font-size="16" font-weight="700" fill="#15233f">Episode rendered</text><text x="115.0" y="249.0" text-anchor="middle" font-size="12.5" fill="#3a4a66">checked against content rules</text><rect x="245" y="195" width="190" height="80" rx="10" fill="#eef2f8" stroke="#15233f" stroke-width="2"/><text x="340.0" y="227.0" text-anchor="middle" font-size="16" font-weight="700" fill="#15233f">Scheduled job</text><text x="340.0" y="249.0" text-anchor="middle" font-size="12.5" fill="#3a4a66">refreshes access token</text><rect x="470" y="195" width="190" height="80" rx="10" fill="#eef2f8" stroke="#15233f" stroke-width="2"/><text x="565.0" y="227.0" text-anchor="middle" font-size="16" font-weight="700" fill="#15233f">videos.insert</text><text x="565.0" y="249.0" text-anchor="middle" font-size="12.5" fill="#3a4a66">private + publishAt</text><rect x="695" y="195" width="185" height="80" rx="10" fill="#eef2f8" stroke="#15233f" stroke-width="2"/><text x="787.5" y="227.0" text-anchor="middle" font-size="16" font-weight="700" fill="#15233f">thumbnails.set</text><text x="787.5" y="249.0" text-anchor="middle" font-size="12.5" fill="#3a4a66">custom thumbnail</text>
+<line x1="210" y1="235" x2="245" y2="235" stroke="#e8a317" stroke-width="3" marker-end="url(#a)"/><line x1="435" y1="235" x2="470" y2="235" stroke="#e8a317" stroke-width="3" marker-end="url(#a)"/><line x1="660" y1="235" x2="695" y2="235" stroke="#e8a317" stroke-width="3" marker-end="url(#a)"/>
+<rect x="470" y="320" width="190" height="70" rx="10" fill="#eef2f8" stroke="#15233f" stroke-width="2"/><text x="565.0" y="347.0" text-anchor="middle" font-size="16" font-weight="700" fill="#15233f">YouTube publishes</text><text x="565.0" y="369.0" text-anchor="middle" font-size="12.5" fill="#3a4a66">at the scheduled time</text><line x1="565" y1="275" x2="565" y2="320" stroke="#e8a317" stroke-width="3" marker-end="url(#a)"/>
+</svg>
+<h2>Data handling</h2><p>The only stored item is the OAuth refresh token of our own channel, kept encrypted (AES-256) in a private repository and decrypted only inside the build runner. No YouTube data is stored, displayed or shared. See the <a href="/one-broken-rule/privacy/">privacy policy</a>.</p>
+<h2>Complete upload script</h2><pre>&quot;&quot;&quot;Envoi d&#x27;une video longue sur la chaine One Broken Rule par l&#x27;API YouTube Data v3 (appli « One Broken Rule Publisher »).
+python3 publication/yt_upload.py &lt;video.mp4&gt; &lt;meta.json&gt; [miniature.jpg]
+meta.json : {&quot;title&quot;, &quot;description&quot;, &quot;tags&quot;: [...], &quot;publishAt&quot;: &quot;2027-01-05T18:00:00Z&quot; (optionnel)}
+Le jeton de rafraichissement vient de publication/yt_jeton.enc (cf. yt_auth.py).
+Tant que l&#x27;audit YouTube n&#x27;est pas accepte, Google force les videos en prive.&quot;&quot;&quot;
+import os, sys, json, requests
+sys.path.insert(0, os.path.dirname(__file__))
+from yt_auth import acces
+
+API = &#x27;https://www.googleapis.com/upload/youtube/v3&#x27;
+
+def envoyer(video, meta, miniature=None):
+    m = json.load(open(meta))
+    jeton = acces(); h = {&#x27;Authorization&#x27;: f&#x27;Bearer {jeton}&#x27;}
+    statut = {&#x27;privacyStatus&#x27;: &#x27;private&#x27; if m.get(&#x27;publishAt&#x27;) else &#x27;public&#x27;, &#x27;selfDeclaredMadeForKids&#x27;: False,
+              &#x27;containsSyntheticMedia&#x27;: True}
+    if m.get(&#x27;publishAt&#x27;): statut[&#x27;publishAt&#x27;] = m[&#x27;publishAt&#x27;]
+    corps = {&#x27;snippet&#x27;: {&#x27;title&#x27;: m[&#x27;title&#x27;][:100], &#x27;description&#x27;: m.get(&#x27;description&#x27;, &#x27;&#x27;)[:5000],
+                         &#x27;tags&#x27;: m.get(&#x27;tags&#x27;, [])[:30], &#x27;categoryId&#x27;: &#x27;24&#x27;, &#x27;defaultLanguage&#x27;: &#x27;en&#x27;,
+                         &#x27;defaultAudioLanguage&#x27;: &#x27;en&#x27;}, &#x27;status&#x27;: statut}
+    taille = os.path.getsize(video)
+    r = requests.post(f&#x27;{API}/videos&#x27;, params={&#x27;uploadType&#x27;: &#x27;resumable&#x27;, &#x27;part&#x27;: &#x27;snippet,status&#x27;},
+                      headers={**h, &#x27;Content-Type&#x27;: &#x27;application/json; charset=UTF-8&#x27;, &#x27;X-Upload-Content-Type&#x27;: &#x27;video/mp4&#x27;,
+                               &#x27;X-Upload-Content-Length&#x27;: str(taille)}, data=json.dumps(corps), timeout=60)
+    r.raise_for_status(); url = r.headers[&#x27;Location&#x27;]
+    with open(video, &#x27;rb&#x27;) as f:
+        r = requests.put(url, headers={**h, &#x27;Content-Type&#x27;: &#x27;video/mp4&#x27;, &#x27;Content-Length&#x27;: str(taille)}, data=f, timeout=3600)
+    r.raise_for_status(); vid = r.json()[&#x27;id&#x27;]
+    print(f&#x27;::notice title=Video envoyee::https://youtu.be/{vid} ({statut[&quot;privacyStatus&quot;]}, sortie {m.get(&quot;publishAt&quot;, &quot;immediate&quot;)})&#x27;, flush=True)
+    if miniature and os.path.exists(miniature):
+        t = requests.post(f&#x27;{API}/thumbnails/set&#x27;, params={&#x27;videoId&#x27;: vid}, headers={**h, &#x27;Content-Type&#x27;: &#x27;image/jpeg&#x27;},
+                          data=open(miniature, &#x27;rb&#x27;).read(), timeout=120)
+        print((&#x27;::notice::miniature posee&#x27; if t.ok else f&#x27;::warning::miniature refusee : {t.status_code} {t.text[:200]}&#x27;), flush=True)
+    return vid
+
+if __name__ == &#x27;__main__&#x27;:
+    envoyer(*sys.argv[1:4])
+</pre>
+<h2>Authorization script</h2><pre>&quot;&quot;&quot;Autorisation YouTube par code (device flow) pour l&#x27;appli « One Broken Rule Publisher ».
+python3 publication/yt_auth.py code      -&gt; demande un code et l&#x27;affiche (annotation)
+python3 publication/yt_auth.py attendre  -&gt; attend que le code soit saisi, puis chiffre le jeton dans publication/yt_jeton.enc
+python3 publication/yt_auth.py chaine    -&gt; verifie le jeton : affiche le nom de la chaine reliee
+Le jeton de rafraichissement est chiffre avec YT_CLIENT_SECRET (jamais en clair, jamais affiche).&quot;&quot;&quot;
+import os, sys, json, time, subprocess, requests
+
+SCOPE = &#x27;https://www.googleapis.com/auth/youtube&#x27;  # youtube.upload n&#x27;est pas permis en device flow ; youtube couvre l&#x27;envoi
+ETAT = &#x27;/tmp/yt_device.json&#x27;
+ENC = &#x27;publication/yt_jeton.enc&#x27;
+CID, SEC = os.environ[&#x27;YT_CLIENT_ID&#x27;].strip(), os.environ[&#x27;YT_CLIENT_SECRET&#x27;].strip()
+
+def code():
+    r = requests.post(&#x27;https://oauth2.googleapis.com/device/code&#x27;, data={&#x27;client_id&#x27;: CID, &#x27;scope&#x27;: SCOPE}, timeout=30)
+    d = r.json()
+    if &#x27;user_code&#x27; not in d:
+        print(f&#x27;::error::Google refuse la demande de code : {r.status_code} {r.text[:300]}&#x27;); return False
+    json.dump(d, open(ETAT, &#x27;w&#x27;))
+    if os.environ.get(&#x27;GITHUB_OUTPUT&#x27;):
+        open(os.environ[&#x27;GITHUB_OUTPUT&#x27;], &#x27;a&#x27;).write(f&quot;device={json.dumps({k: d[k] for k in (&#x27;device_code&#x27;, &#x27;expires_in&#x27;, &#x27;interval&#x27;) if k in d})}\n&quot;)
+    print(f&quot;::notice title=CODE A SAISIR::{d[&#x27;user_code&#x27;]}  sur {d[&#x27;verification_url&#x27;]}  (valable {d[&#x27;expires_in&#x27;] // 60} min)&quot;, flush=True)
+    return True
+
+def chiffrer(jeton):
+    subprocess.run([&#x27;openssl&#x27;, &#x27;enc&#x27;, &#x27;-aes-256-cbc&#x27;, &#x27;-pbkdf2&#x27;, &#x27;-salt&#x27;, &#x27;-pass&#x27;, &#x27;env:YT_CLIENT_SECRET&#x27;, &#x27;-out&#x27;, ENC],
+                   input=jeton.encode(), check=True)
+
+def dechiffrer():
+    return subprocess.run([&#x27;openssl&#x27;, &#x27;enc&#x27;, &#x27;-d&#x27;, &#x27;-aes-256-cbc&#x27;, &#x27;-pbkdf2&#x27;, &#x27;-pass&#x27;, &#x27;env:YT_CLIENT_SECRET&#x27;, &#x27;-in&#x27;, ENC],
+                          capture_output=True, check=True).stdout.decode().strip()
+
+def acces():
+    r = requests.post(&#x27;https://oauth2.googleapis.com/token&#x27;, data={&#x27;client_id&#x27;: CID, &#x27;client_secret&#x27;: SEC,
+                      &#x27;refresh_token&#x27;: dechiffrer(), &#x27;grant_type&#x27;: &#x27;refresh_token&#x27;}, timeout=30).json()
+    if &#x27;access_token&#x27; not in r:
+        raise SystemExit(f&quot;::error::jeton refuse ({r.get(&#x27;error&#x27;)}) : relancer le workflow « Autoriser YouTube »&quot;)
+    return r[&#x27;access_token&#x27;]
+
+def attendre():
+    d = json.loads(os.environ[&#x27;YT_DEVICE&#x27;]) if os.environ.get(&#x27;YT_DEVICE&#x27;) else json.load(open(ETAT)); fin = time.time() + d[&#x27;expires_in&#x27;]; pas = d.get(&#x27;interval&#x27;, 5)
+    while time.time() &lt; fin:
+        time.sleep(pas)
+        r = requests.post(&#x27;https://oauth2.googleapis.com/token&#x27;, data={&#x27;client_id&#x27;: CID, &#x27;client_secret&#x27;: SEC,
+                          &#x27;device_code&#x27;: d[&#x27;device_code&#x27;], &#x27;grant_type&#x27;: &#x27;urn:ietf:params:oauth:grant-type:device_code&#x27;}, timeout=30).json()
+        e = r.get(&#x27;error&#x27;)
+        if e == &#x27;authorization_pending&#x27;: continue
+        if e == &#x27;slow_down&#x27;: pas += 5; continue
+        if e:
+            print(f&#x27;::error::autorisation refusee ou expiree : {e}&#x27;); return False
+        if &#x27;refresh_token&#x27; not in r:
+            print(&#x27;::error::Google n\&#x27;a pas donne de jeton de rafraichissement&#x27;); return False
+        chiffrer(r[&#x27;refresh_token&#x27;]); print(&#x27;::notice::Autorisation reussie, jeton chiffre range.&#x27;); return True
+    print(&#x27;::error::code expire sans saisie&#x27;); return False
+
+def chaine():
+    r = requests.get(&#x27;https://www.googleapis.com/youtube/v3/channels&#x27;, params={&#x27;part&#x27;: &#x27;snippet&#x27;, &#x27;mine&#x27;: &#x27;true&#x27;},
+                     headers={&#x27;Authorization&#x27;: f&#x27;Bearer {acces()}&#x27;}, timeout=30).json()
+    noms = [c[&#x27;snippet&#x27;][&#x27;title&#x27;] for c in r.get(&#x27;items&#x27;, [])]
+    if r.get(&#x27;error&#x27;): print(f&quot;::error::{json.dumps(r[&#x27;error&#x27;])[:300]}&quot;)
+    else: print(f&quot;::notice title=Chaine reliee::{&#x27;, &#x27;.join(noms) or &#x27;aucune chaine sur ce compte&#x27;}&quot;)
+    return bool(noms)
+
+if __name__ == &#x27;__main__&#x27;:
+    sys.exit(0 if {&#x27;code&#x27;: code, &#x27;attendre&#x27;: attendre, &#x27;chaine&#x27;: chaine}[sys.argv[1]]() else 1)
+</pre>
+<p><a href="/one-broken-rule/">Back to One Broken Rule Publisher</a></p></main></body></html>
